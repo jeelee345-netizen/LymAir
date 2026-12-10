@@ -1112,31 +1112,6 @@ button:active:not(:disabled) {
 }
 
 /* Splash emblem shimmer & pulse */
-@keyframes lymLogoTwinkle {
-  0%, 100% {
-    transform: scale(1);
-    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.32), 0 0 0 6px rgba(60, 179, 113, 0.16), 0 0 18px rgba(167, 243, 208, 0.2);
-  }
-  50% {
-    transform: scale(1.06);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.36), 0 0 0 14px rgba(60, 179, 113, 0.32), 0 0 32px rgba(167, 243, 208, 0.55);
-  }
-}
-
-@keyframes lymLogoGlint {
-  0% {
-    transform: translateX(-140%) rotate(25deg);
-    opacity: 0;
-  }
-  25% {
-    opacity: 0.85;
-  }
-  65%, 100% {
-    transform: translateX(180%) rotate(25deg);
-    opacity: 0;
-  }
-}
-
 @keyframes lymSnowflakeGlow {
   0%, 100% {
     opacity: 0.85;
@@ -1150,22 +1125,6 @@ button:active:not(:disabled) {
 
 .lym-splash-logo {
   position: relative;
-  overflow: hidden;
-  animation: lymLogoTwinkle 1.5s ease-in-out infinite;
-}
-
-.lym-splash-logo::after {
-  content: "";
-  position: absolute;
-  inset: -40%;
-  width: 55%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.78), transparent);
-  animation: lymLogoGlint 1.8s ease-in-out infinite;
-  pointer-events: none;
-}
-
-.lym-splash-logo svg {
-  animation: lymSnowflakeGlow 1.5s ease-in-out infinite;
 }
 
 /* Top Greeting Popup on Login */
@@ -1640,8 +1599,13 @@ button:active:not(:disabled) {
 }
 
 @keyframes lymSplashLogoPulse {
-  0%, 100% { transform: scale(1) translateZ(0); box-shadow: 0 18px 44px rgba(0,0,0,.32), 0 0 0 8px rgba(60,179,113,.14); }
-  50% { transform: scale(1.075) translateZ(18px); box-shadow: 0 22px 52px rgba(0,0,0,.38), 0 0 0 13px rgba(60,179,113,.20), 0 0 32px rgba(167,243,208,.28); }
+  0%, 100% { transform: scale(1) translateZ(0); }
+  50% { transform: scale(1.075) translateZ(18px); }
+}
+
+@keyframes lymSplashGlowPulse {
+  0%, 100% { opacity: .38; transform: scale(.96); }
+  50% { opacity: .72; transform: scale(1.08); }
 }
 
 @keyframes lymSplashLogoSpin {
@@ -1673,14 +1637,34 @@ button:active:not(:disabled) {
 .lym-splash-logo {
   width: 112px;
   height: 112px;
-  border-radius: 30px;
+  border-radius: 28%;
+  overflow: visible;
   transform-style: preserve-3d;
   perspective: 700px;
   animation: lymSplashLogoPulse 2.2s ease-in-out infinite;
-  will-change: transform, box-shadow;
+  box-shadow: 0 18px 44px rgba(0,0,0,.32);
+  isolation: isolate;
+  will-change: transform;
+}
+
+.lym-splash-logo::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid rgba(93, 220, 159, .7);
+  background: transparent;
+  box-shadow: 0 0 20px 8px rgba(93, 220, 159, .5);
+  filter: blur(2px);
+  opacity: .38;
+  pointer-events: none;
+  animation: lymSplashGlowPulse 2.2s ease-in-out infinite;
 }
 
 .lym-splash-logo svg {
+  position: relative;
+  z-index: 1;
   width: 68px;
   height: 68px;
   transform-origin: center;
@@ -1724,7 +1708,7 @@ button:active:not(:disabled) {
   .lym-splash-logo {
     width: 96px;
     height: 96px;
-    border-radius: 26px;
+    border-radius: 28%;
   }
 
   .lym-splash-logo svg {
@@ -1743,6 +1727,7 @@ button:active:not(:disabled) {
   }
 
   .lym-splash-logo,
+  .lym-splash-logo::before,
   .lym-splash-logo svg,
   .lym-splash-bg-slide,
   .lym-splash-fill,
