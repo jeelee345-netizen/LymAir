@@ -1,126 +1,9 @@
-const CITIES = {
-      SCW: 'Сыктывкар',
-      UCT: 'Ухта',
-      VKT: 'Воркута',
-      PEX: 'Печора',
-      USK: 'Усинск',
-      DME: 'Москва (Домодедово)',
-      LED: 'Санкт-Петербург',
-      SVX: 'Екатеринбург',
-      CEK: 'Челябинск',
-      NNM: 'Нарьян-Мар',
-      ARH: 'Архангельск',
-      PKV: 'Псков'
-    };
-
-    const AIRCRAFT_CABINS = {
-      ssj100: { label: 'SSJ-100 «Сыктывкар» (Эконом 2+3)', shortName: 'SSJ-100', cols: ['A', 'B', '', 'C', 'D', 'E'], gridClass: 'grid-cols-6', rows: 10, occupied: new Set(['1A', '1D', '2B', '3C', '4A', '5D', '6B', '7E']) },
-      ssj100_biz: { label: 'SSJ-100 «Ухта» (Бизнес 2+2 + Эконом 2+3)', shortName: 'SSJ-100 Бизнес', bizRows: 3, bizCols: ['A', 'B', '', 'C', 'D'], bizGridClass: 'grid-cols-5', cols: ['A', 'B', '', 'C', 'D', 'E'], gridClass: 'grid-cols-6', rows: 10, occupied: new Set(['1A', '2C', '4B', '5E', '6C', '8A']) },
-      e175: { label: 'Embraer 175 «Воркута» (Эконом 2+2)', shortName: 'E175', cols: ['A', 'B', '', 'C', 'D'], gridClass: 'grid-cols-5', rows: 10, occupied: new Set(['1A', '1C', '2B', '3C', '5A', '6D', '7B']) },
-      e175_biz: { label: 'Embraer 175 «Усинск» (Бизнес 1+2 + Эконом 2+2)', shortName: 'E175 Бизнес', bizRows: 3, bizCols: ['A', '', 'B', 'C'], bizGridClass: 'grid-cols-4', cols: ['A', 'B', '', 'C', 'D'], gridClass: 'grid-cols-5', rows: 10, occupied: new Set(['1B', '2A', '4C', '5D', '7A', '8B']) },
-      an24: { label: 'Ан-24 «Печора» (2+2)', shortName: 'Ан-24', cols: ['A', 'B', '', 'C', 'D'], gridClass: 'grid-cols-5', rows: 9, occupied: new Set(['1B', '2A', '2C', '4D', '5B', '7A']) },
-      let410: { label: 'L-410 «Сосногорск» (1+2)', shortName: 'L-410', cols: ['A', '', 'B', 'C'], gridClass: 'grid-cols-4', rows: 7, occupied: new Set(['1B', '2A', '3C', '5B']) }
-    };
-
-    const TARIFFS = {
-      light: {
-        id: 'light', name: 'Лёгкий', extra: 0, badge: 'Базовый тариф',
-        carryOn: '1 место до 10 кг (55×40×25 см) + личная сумка до 5 кг',
-        baggage: 'Не включён (оформляется отдельно от 1 800 ₽)',
-        onboard: 'Таёжный чай с морошкой или брусникой, питьевая вода',
-        privileges: 'Возврат и обмен билета (с доплатой); стандартный выбор мест',
-        zone: '2'
-      },
-      standard: {
-        id: 'standard', name: 'Стандарт', extra: 1400, badge: 'Оптимальный выбор',
-        carryOn: '1 место до 10 кг (55×40×25 см) + личная сумка до 5 кг',
-        baggage: '1 место до 23 кг (до 203 см по сумме трёх измерений)',
-        onboard: 'Горячий северный чай, вода, лёгкий перекус на борту',
-        privileges: 'Возврат и обмен билета без штрафа за 24 ч до вылета; +180 миль',
-        zone: '2'
-      },
-      premium: {
-        id: 'premium', name: 'Премиум', extra: 2900, badge: 'Повышенный комфорт',
-        carryOn: '1 место до 10 кг (55×40×25 см) + портплед или рюкзак до 5 кг',
-        baggage: '1 место до 23 кг (до 203 см) + 1 комплект лыж или сноуборда',
-        onboard: 'Премиальное обслуживание: горячее северное питание, напитки, плед и дорожный набор',
-        privileges: 'Возврат и обмен без штрафа; бесплатный выбор мест в первых рядах',
-        zone: '1'
-      },
-      business: {
-        id: 'business', name: 'Бизнес', extra: 5500, badge: 'Максимум привилегий',
-        carryOn: '1 место до 15 кг (55×40×25 см) + личная сумка до 5 кг',
-        baggage: '2 места до 32 кг каждое (до 203 см по сумме трёх измерений)',
-        onboard: 'Премиальное обслуживание: авторское меню Коми, напитки, плед и подушка',
-        privileges: 'Возврат и обмен без ограничений; VIP-залы, приоритет при регистрации и посадке',
-        zone: 'VIP'
-      }
-    };
-
-    const ROUTE_TEMPLATES = {
-      'SCW-VKT': [
-        { id: 'LY-011', aircraft: 'an24', dep: '08:20', arr: '10:15', dur: '1 ч 55 мин', price: 4900, gate: 'G4', boarding: '07:40' },
-        { id: 'LY-012', aircraft: 'let410', dep: '17:45', arr: '20:10', dur: '2 ч 25 мин', price: 5300, gate: 'G2', boarding: '17:05' }
-      ],
-      'SCW-DME': [
-        { id: 'LY-013', aircraft: 'ssj100', dep: '07:10', arr: '09:05', dur: '1 ч 55 мин', price: 5400, gate: 'G1', boarding: '06:30' },
-        { id: 'LY-014', aircraft: 'ssj100_biz', dep: '19:30', arr: '21:25', dur: '1 ч 55 мин', price: 6200, gate: 'G5', boarding: '18:50' }
-      ],
-      'SCW-SVX': [{ id: 'LY-015', aircraft: 'e175', dep: '09:40', arr: '13:20', dur: '1 ч 40 мин', price: 5800, gate: 'G3', boarding: '09:00' }],
-      'SCW-CEK': [{ id: 'LY-016', aircraft: 'e175_biz', dep: '13:15', arr: '17:10', dur: '1 ч 55 мин', price: 6300, gate: 'G2', boarding: '12:35' }],
-      'SCW-ARH': [{ id: 'LY-017', aircraft: 'e175', dep: '10:30', arr: '12:10', dur: '1 ч 40 мин', price: 4600, gate: 'B1', boarding: '09:50' }],
-      'SCW-NNM': [{ id: 'LY-018', aircraft: 'e175', dep: '12:00', arr: '13:55', dur: '1 ч 55 мин', price: 5100, gate: 'B3', boarding: '11:20' }],
-      'SCW-PKV': [{ id: 'LY-019', aircraft: 'e175', dep: '14:20', arr: '16:50', dur: '2 ч 30 мин', price: 5900, gate: 'B2', boarding: '13:40' }],
-      'UCT-LED': [{ id: 'LY-020', aircraft: 'ssj100', dep: '11:00', arr: '13:15', dur: '2 ч 15 мин', price: 6100, gate: 'B2', boarding: '10:20' }]
-    };
-
-    const FLEET_DATA = [
-      {
-        id: 'ssj100',
-        img: 'images/ssj100.jpg',
-        model: 'Sukhoi Superjet 100', count: 2, category: 'main',
-        names: '«Сыктывкар» (RA-89140), «Ухта» (RA-89141)',
-        seats: '98 / 87 мест (Бизнес)', range: '3 048 км', speed: '840 км/ч',
-        routes: 'Москва (Домодедово), С.-Петербург',
-        desc: 'Магистральные борта для быстрых межрегиональных рейсов за пределы республики.',
-        details: 'Современный ближнемагистральный лайнер с просторным салоном, увеличенными багажными полками и низким уровнем шума. Выполняет рейсы в Москву (Домодедово) и Санкт-Петербург.'
-      },
-      {
-        id: 'e175',
-        img: 'images/e175.jpg',
-        model: 'Embraer 175', count: 2, category: 'main',
-        names: '«Воркута» (RA-02175), «Усинск» (RA-02176)',
-        seats: '78 / 73 мест (Бизнес)', range: '3 700 км', speed: '870 км/ч',
-        routes: 'Екатеринбург, Челябинск, Архангельск, Нарьян-Мар, Псков',
-        desc: 'Комфортные региональные лайнеры для вылетов за пределы Республики Коми.',
-        details: 'Компоновка 2+2 без среднего кресла обеспечивает каждому пассажиру место у окна или у прохода. Оптимален для полётов на Урал и Северо-Запад.'
-      },
-      {
-        id: 'an24',
-        img: 'images/an24.jpg',
-        model: 'Ан-24', count: 2, category: 'regional',
-        names: '«Печора» (RA-46511), «Инта» (RA-46512)',
-        seats: '48 мест (2+2)', range: '1 850 км', speed: '460 км/ч',
-        routes: 'Сыктывкар ↔ Воркута, Ухта, Усинск',
-        desc: 'Проверенные турбовинтовые самолёты для регулярных рейсов внутри республики.',
-        details: 'Надёжный северный труженик, приспособленный к коротким и заснеженным ВПП. Соединяет Сыктывкар с Воркутой, Ухтой и Усинском.'
-      },
-      {
-        id: 'let410',
-        img: 'images/let410.jpg',
-        model: 'L-410 (Let 410)', count: 4, category: 'regional',
-        names: '«Сосногорск», «Емва», «Микунь», «Вуктыл»',
-        seats: '19 мест (1+2)', range: '1 520 км', speed: '405 км/ч',
-        routes: 'Полёты по республике и короткие ВПП',
-        desc: 'Маневренные самолёты для местных воздушных линий Республики Коми.',
-        details: 'Компактный двухмоторный самолёт с широкими окнами и компоновкой 1+2, способный садиться на небольшие аэродромы и грунтовые полосы.'
-      }
-    ];
-
     const state = {
       from: 'SCW', to: 'VKT', date: '2026-12-15',
+      tripType: 'oneway', returnDate: '2026-12-18', pick: { out: null, ret: null },
+      selectedReturn: null, selectedSeatRet: '4A', activeLeg: 'out', passLeg: 'out',
       passengers: 1, children: 0, gender: 'male',
-      selectedFlight: { id: 'LY-011', aircraft: 'an24', from: 'SCW', to: 'VKT', dep: '08:20', arr: '10:15', dur: '1 ч 55 мин', price: 4900, gate: 'G4', boarding: '07:40' },
+      selectedFlight: { id: 'LY-011', aircraft: 'an24', from: 'SCW', to: 'VKT', dep: '08:20', arr: '10:15', dur: '1 ч 55 мин', price: 23890, gate: 'G4', boarding: '07:40' },
       tariff: 'light', tariffInfoTab: 'selected', selectedSeat: '4A',
       passengerName: 'Алексей Морозов', birthDate: '1992-05-14', docNumber: '8714 523910',
       phone: '+7 (912) 555-01-42', email: 'morozov@komi.ru',
@@ -154,34 +37,86 @@ const CITIES = {
       return p.length === 3 ? `${parseInt(p[2], 10)} ${months[parseInt(p[1], 10) - 1] || ''}` : iso;
     }
 
+    // ---------- время и расстояния ----------
+    function toMin(t) { const p = t.split(':').map(Number); return p[0] * 60 + p[1]; }
+    function fromMin(x) {
+      const v = ((Math.round(x) % 1440) + 1440) % 1440;
+      return String(Math.floor(v / 60)).padStart(2, '0') + ':' + String(v % 60).padStart(2, '0');
+    }
+    function parseDur(str) {
+      const h = /(\d+)\s*ч/.exec(str), m = /(\d+)\s*мин/.exec(str);
+      return (h ? parseInt(h[1], 10) * 60 : 0) + (m ? parseInt(m[1], 10) : 0);
+    }
+    function fmtDur(min) { const h = Math.floor(min / 60), m = min % 60; return `${h} ч ${String(m).padStart(2, '0')} мин`; }
+    function distKm(a, b) {
+      const R = 6371, rad = (x) => x * Math.PI / 180;
+      const [la1, lo1] = CITY_COORDS[a], [la2, lo2] = CITY_COORDS[b];
+      const h = Math.sin(rad(la2 - la1) / 2) ** 2 + Math.cos(rad(la1)) * Math.cos(rad(la2)) * Math.sin(rad(lo2 - lo1) / 2) ** 2;
+      return R * 2 * Math.asin(Math.sqrt(h));
+    }
+    // Базовый тариф «Лёгкий» в одну сторону: внутри Коми — дороже за километр, магистрали — по рыночной ставке
+    function baseFare(from, to) {
+      const km = distKm(from, to);
+      const loc = FARE_MODEL.localAirports.includes(from) && FARE_MODEL.localAirports.includes(to);
+      const m = loc ? FARE_MODEL.local : FARE_MODEL.trunk;
+      return Math.floor((m.base + m.perKm * km) / 100) * 100 - 10;
+    }
+
+    // Обратный рейс по шаблону прямого: вылет через ~50 минут после прилёта, то же время в пути, учёт часовых поясов
+    function mirrorTemplate(list, from, to) {
+      return list.map((f) => {
+        const durMin = parseDur(f.dur);
+        const dep = Math.ceil((toMin(f.arr) + 50) / 5) * 5;
+        const arr = dep + durMin + (CITY_TZ[to] - CITY_TZ[from]) * 60;
+        const num = parseInt(f.id.replace('LY-', ''), 10) + 100;
+        return { ...f, id: `LY-${String(num).padStart(3, '0')}`, from, to, dep: fromMin(dep), arr: fromMin(arr), boarding: fromMin(dep - 40) };
+      });
+    }
+
     function getFlightsForRoute(from, to) {
       if (from === to) return [];
       const key = `${from}-${to}`;
       if (ROUTE_TEMPLATES[key]) return ROUTE_TEMPLATES[key].map((f) => ({ ...f, from, to }));
+      const rev = `${to}-${from}`;
+      if (ROUTE_TEMPLATES[rev]) return mirrorTemplate(ROUTE_TEMPLATES[rev], from, to);
       const seed = (from.charCodeAt(0) + to.charCodeAt(1)) % 5;
-      const basePrice = 4200 + seed * 650;
+      const basePrice = baseFare(from, to);
       const isLong = ['DME', 'LED', 'SVX', 'CEK'].includes(from) || ['DME', 'LED', 'SVX', 'CEK'].includes(to);
       const isShort = from === 'PEX' || to === 'PEX';
+      const km = distKm(from, to);
+      const mk = (ac, dep, price, idNum, gateN) => {
+        const kmh = (ac === 'an24' || ac === 'let410') ? FARE_MODEL.propKmh : FARE_MODEL.jetKmh;
+        const durMin = Math.round((FARE_MODEL.groundMin + km / kmh * 60) / 5) * 5;
+        const depM = toMin(dep);
+        const arrM = depM + durMin + (CITY_TZ[to] - CITY_TZ[from]) * 60;
+        return { id: `LY-${String(idNum).padStart(3, '0')}`, aircraft: ac, from, to, dep, arr: fromMin(arrM), dur: fmtDur(durMin), price, gate: `G${gateN}`, boarding: fromMin(depM - 40) };
+      };
       return [
-        { id: `LY-${String(21 + seed * 2).padStart(3, '0')}`, aircraft: isLong ? 'ssj100' : (isShort ? 'let410' : 'an24'), from, to, dep: '09:15', arr: '11:05', dur: '1 ч 50 мин', price: basePrice, gate: `G${(seed % 5) + 1}`, boarding: '08:35' },
-        { id: `LY-${String(22 + seed * 2).padStart(3, '0')}`, aircraft: isLong ? 'e175' : (isShort ? 'an24' : 'let410'), from, to, dep: '18:10', arr: '20:00', dur: '1 ч 50 мин', price: basePrice + 750, gate: `G${((seed + 2) % 5) + 1}`, boarding: '17:30' }
+        mk(isLong ? 'ssj100' : (isShort ? 'let410' : 'an24'), '09:15', basePrice, 21 + seed * 2, (seed % 5) + 1),
+        mk(isLong ? 'e175' : (isShort ? 'an24' : 'let410'), '18:10', basePrice + FARE_MODEL.eveningMarkup, 22 + seed * 2, ((seed + 2) % 5) + 1)
       ];
     }
 
-    function renderFlights() {
-      const container = $('flightsContainer');
-      const flights = getFlightsForRoute(state.from, state.to);
-      if (flights.length === 0) {
-        $('resultsCount').textContent = '0 рейсов';
-        container.innerHTML = `<div class="md:col-span-2 bg-white rounded-2xl p-6 border border-[#D6E8FF] text-center text-sm font-bold">Города отправления и прилёта совпадают — выберите другой маршрут.</div>`;
-        return;
-      }
-      $('resultsCount').textContent = `${flights.length} ${flights.length === 1 ? 'рейс' : 'рейса'}`;
-      container.innerHTML = flights.map((fl) => {
-        const total = Math.round(fl.price * (state.passengers + state.children * 0.7));
-        const cab = AIRCRAFT_CABINS[fl.aircraft || 'an24'];
-        return `
-          <div class="bg-white rounded-2xl p-5 border border-[#D6E8FF] shadow-sm hover:border-[#1D4ED8] transition space-y-4">
+    // ---------- поиск: «туда» / «туда и обратно» ----------
+    function flightsWord(n) {
+      const a = n % 10, b = n % 100;
+      if (a === 1 && b !== 11) return 'рейс';
+      return (a >= 2 && a <= 4 && (b < 12 || b > 14)) ? 'рейса' : 'рейсов';
+    }
+    function isRound() { return state.tripType === 'round'; }
+    function resetPicks() { state.pick = { out: null, ret: null }; state.selectedReturn = null; }
+    function pickedOut(flights) { return flights.find((f) => f.id === state.pick.out) || null; }
+
+    function flightCardHtml(fl, leg, isPicked, blockedNote) {
+      const total = Math.round(fl.price * (state.passengers + state.children * 0.7));
+      const cab = AIRCRAFT_CABINS[fl.aircraft || 'an24'];
+      const round = isRound();
+      const btnText = !round ? 'Выбрать рейс и место' : (isPicked ? 'Выбрано ✓' : 'Выбрать');
+      const btnCls = blockedNote
+        ? 'bg-slate-200 text-slate-500 cursor-not-allowed'
+        : (isPicked ? 'bg-[#1D4ED8] text-white' : 'bg-[#111827] hover:bg-[#1F2937] text-white');
+      return `
+          <div class="bg-white rounded-2xl p-5 border ${isPicked ? 'border-[#1D4ED8] ring-2 ring-[#1D4ED8]/30' : 'border-[#D6E8FF]'} shadow-sm hover:border-[#1D4ED8] transition space-y-4">
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold px-3 py-1 rounded-full bg-[#D6E8FF] text-[#111827]">${fl.id} • ${cab.shortName}</span>
               <span class="text-lg font-extrabold text-[#111827]">${formatRub(total)}</span>
@@ -204,20 +139,76 @@ const CITIES = {
                 <div class="text-xs font-semibold text-[#1D4ED8]">${fl.to} • ${CITIES[fl.to]}</div>
               </div>
             </div>
-            <button type="button" data-flight-id="${fl.id}" class="choose-flight-btn w-full py-2.5 rounded-xl bg-[#111827] hover:bg-[#1F2937] text-white text-xs font-bold transition">
-              Выбрать рейс и место
+            ${blockedNote ? `<div class="text-[11px] font-semibold text-[#B45309]">${blockedNote}</div>` : ''}
+            <button type="button" data-flight-id="${fl.id}" data-leg="${leg}" ${blockedNote ? 'disabled' : ''} class="choose-flight-btn w-full py-2.5 rounded-xl ${btnCls} text-xs font-bold transition">
+              ${btnText}
             </button>
           </div>
         `;
-      }).join('');
+    }
 
-      container.querySelectorAll('.choose-flight-btn').forEach((btn) => {
+    function legHeading(text, sub) {
+      return `<div class="md:col-span-2 flex items-baseline justify-between pt-2"><h3 class="font-display text-xl text-[#111827]">${text}</h3><span class="text-xs font-bold text-[#1D4ED8]">${sub}</span></div>`;
+    }
+
+    function renderFlights() {
+      const container = $('flightsContainer');
+      const outFlights = getFlightsForRoute(state.from, state.to);
+      if (outFlights.length === 0) {
+        $('resultsCount').textContent = '0 рейсов';
+        container.innerHTML = `<div class="md:col-span-2 bg-white rounded-2xl p-6 border border-[#D6E8FF] text-center text-sm font-bold">Города отправления и прилёта совпадают — выберите другой маршрут.</div>`;
+        return;
+      }
+      const round = isRound();
+      if (!round) {
+        $('resultsCount').textContent = `${outFlights.length} ${flightsWord(outFlights.length)}`;
+        container.innerHTML = outFlights.map((fl) => flightCardHtml(fl, 'out', false, '')).join('');
+      } else {
+        const retFlights = getFlightsForRoute(state.to, state.from);
+        const out = pickedOut(outFlights);
+        const retOk = (r) => {
+          if (!out || state.returnDate !== state.date) return '';
+          return toMin(r.dep) < toMin(out.arr) + 60 ? 'Вылет слишком рано после прилёта рейса «туда»' : '';
+        };
+        const total = outFlights.length + retFlights.length;
+        $('resultsCount').textContent = `${total} ${flightsWord(total)}`;
+        const retPicked = retFlights.find((r) => r.id === state.pick.ret && !retOk(r)) || null;
+        if (state.pick.ret && !retPicked) state.pick.ret = null;
+        const sum = out && retPicked
+          ? Math.round((out.price + retPicked.price) * (state.passengers + state.children * 0.7)) : 0;
+        container.innerHTML =
+          legHeading(`Туда: ${CITIES[state.from]} → ${CITIES[state.to]}`, formatShortDate(state.date)) +
+          outFlights.map((fl) => flightCardHtml(fl, 'out', fl.id === state.pick.out, '')).join('') +
+          legHeading(`Обратно: ${CITIES[state.to]} → ${CITIES[state.from]}`, formatShortDate(state.returnDate)) +
+          retFlights.map((fl) => flightCardHtml(fl, 'ret', fl.id === state.pick.ret, retOk(fl))).join('') +
+          `<div class="md:col-span-2 bg-[#111827] text-white rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+             <div class="text-xs">
+               <div class="font-bold text-[#93C5FD] uppercase tracking-wider text-[10px]">Ваш выбор</div>
+               <div class="mt-1 font-bold">${out ? `Туда ${out.id}, ${out.dep}` : 'Выберите рейс «туда»'} &nbsp;•&nbsp; ${retPicked ? `Обратно ${retPicked.id}, ${retPicked.dep}` : 'выберите рейс «обратно»'}</div>
+             </div>
+             <div class="flex items-center gap-3">
+               <div class="text-lg font-extrabold">${sum ? formatRub(sum) : '—'}</div>
+               <button id="roundContinueBtn" type="button" ${sum ? '' : 'disabled'} class="px-5 py-2.5 rounded-xl ${sum ? 'bg-[#1D4ED8] hover:bg-[#1E40AF] text-white' : 'bg-white/15 text-white/50 cursor-not-allowed'} text-xs font-extrabold transition">Выбрать места и оформить</button>
+             </div>
+           </div>`;
+        const cont = $('roundContinueBtn');
+        if (cont && sum) cont.addEventListener('click', () => {
+          state.selectedFlight = out; state.selectedReturn = retPicked; state.activeLeg = 'out'; state.passLeg = 'out';
+          openBookingModal(1);
+        });
+      }
+
+      container.querySelectorAll('.choose-flight-btn:not(:disabled)').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const picked = flights.find((f) => f.id === btn.dataset.flightId);
-          if (picked) {
-            state.selectedFlight = picked;
-            openBookingModal(1);
+          const leg = btn.dataset.leg;
+          if (!isRound()) {
+            const picked = outFlights.find((f) => f.id === btn.dataset.flightId);
+            if (picked) { state.selectedFlight = picked; state.activeLeg = 'out'; state.passLeg = 'out'; openBookingModal(1); }
+            return;
           }
+          if (leg === 'out') { state.pick.out = btn.dataset.flightId; state.pick.ret = null; }
+          else state.pick.ret = btn.dataset.flightId;
+          renderFlights();
         });
       });
     }
@@ -253,7 +244,7 @@ const CITIES = {
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <div class="font-bold text-[#111827]">Бронирование ${pnr} • ${f.id} (${CITIES[f.from]} → ${CITIES[f.to]})</div>
-            <div class="text-[11px] text-[#1D4ED8] mt-0.5">Пассажир: ${state.passengerName} • Место ${state.selectedSeat} • Тариф «${tObj.name}»</div>
+            <div class="text-[11px] text-[#1D4ED8] mt-0.5">Пассажир: ${state.passengerName} • Место ${state.selectedSeat} • Тариф «${tObj.name}»${isRound() && state.selectedReturn ? ` • Обратно ${state.selectedReturn.id}, место ${state.selectedSeatRet}` : ''}</div>
           </div>
           <button id="completeCheckinBtn" type="button" class="shrink-0 px-4 py-2 rounded-xl ${state.checkedIn ? 'bg-[#111827] text-white' : 'bg-[#009B3A] text-white'} font-bold text-xs transition">
             ${state.checkedIn ? 'Открыть талон' : 'Подтвердить регистрацию'}
@@ -407,23 +398,44 @@ const CITIES = {
     }
 
     function getOrderTotal() {
-      const f = state.selectedFlight;
-      const row = parseInt(state.selectedSeat, 10) || 4;
       const freeFront = state.tariff === 'premium' || state.tariff === 'business';
-      const seatExtra = (row <= 2 && !freeFront) ? 600 : 0;
       const tariffExtra = (TARIFFS[state.tariff] || TARIFFS.light).extra;
-      const baseTotal = Math.round((f.price + tariffExtra + seatExtra) * (state.passengers + state.children * 0.7));
+      const k = state.passengers + state.children * 0.7;
+      const legs = [{ f: state.selectedFlight, seat: state.selectedSeat }];
+      if (isRound() && state.selectedReturn) legs.push({ f: state.selectedReturn, seat: state.selectedSeatRet });
+      let sum = 0;
+      const seatExtras = [];
+      legs.forEach((l) => {
+        const row = parseInt(l.seat, 10) || 4;
+        const se = (row <= 2 && !freeFront) ? 600 : 0;
+        seatExtras.push(se);
+        sum += (l.f.price + tariffExtra + se) * k;
+      });
+      const baseTotal = Math.round(sum);
       const milesDiscount = state.paymentMethod === 'miles' ? Math.min(state.miles, baseTotal) : 0;
-      return { baseTotal, milesDiscount, finalTotal: Math.max(0, baseTotal - milesDiscount), seatExtra };
+      return { baseTotal, milesDiscount, finalTotal: Math.max(0, baseTotal - milesDiscount), seatExtra: seatExtras[0], seatExtras };
+    }
+
+    function renderLegTabs(elId, active, onPick) {
+      const el = $(elId);
+      if (!el) return;
+      if (!isRound() || !state.selectedReturn) { el.classList.add('hidden'); el.innerHTML = ''; return; }
+      el.classList.remove('hidden');
+      const mk = (l, label) => `<button type="button" data-leg="${l}" class="leg-tab px-3 py-1.5 rounded-lg text-xs font-bold ${l === active ? 'bg-[#111827] text-white' : 'bg-[#D6E8FF] text-[#111827]'}">${label}</button>`;
+      el.innerHTML = mk('out', `Туда • ${state.from} → ${state.to}`) + mk('ret', `Обратно • ${state.to} → ${state.from}`);
+      el.querySelectorAll('.leg-tab').forEach((b) => b.addEventListener('click', () => onPick(b.dataset.leg)));
     }
 
     function renderModalStep1() {
-      const f = state.selectedFlight;
+      const leg = (state.activeLeg === 'ret' && isRound() && state.selectedReturn) ? 'ret' : 'out';
+      const f = leg === 'ret' ? state.selectedReturn : state.selectedFlight;
+      const seatKey = leg === 'ret' ? 'selectedSeatRet' : 'selectedSeat';
+      renderLegTabs('legTabs', leg, (l) => { state.activeLeg = l; renderModalStep1(); });
       const cabin = AIRCRAFT_CABINS[f.aircraft || 'an24'];
       $('mFlightCode').textContent = `Рейс ${f.id} • ${cabin.shortName}`;
       $('mFrom').textContent = f.from;
       $('mTo').textContent = f.to;
-      $('mDate').textContent = `${formatShortDate(state.date)} 2026`;
+      $('mDate').textContent = `${formatShortDate(leg === 'ret' ? state.returnDate : state.date)} 2026`;
       $('mTime').textContent = `${f.dep} — ${f.arr}`;
       $('seatAircraftLabel').textContent = `Салон • ${cabin.label}`;
 
@@ -473,8 +485,8 @@ const CITIES = {
         `;
       }
 
-      if (parseInt(state.selectedSeat, 10) > cabin.rows || !cabin.cols.includes(state.selectedSeat.slice(-1)) || cabin.occupied.has(state.selectedSeat)) {
-        state.selectedSeat = cabin.occupied.has('3A') ? '4A' : '3A';
+      if (parseInt(state[seatKey], 10) > cabin.rows || !cabin.cols.includes(state[seatKey].slice(-1)) || cabin.occupied.has(state[seatKey])) {
+        state[seatKey] = cabin.occupied.has('3A') ? '4A' : '3A';
       }
 
       $('seatColHeaders').className = `grid ${cabin.gridClass} gap-1.5 text-center text-[11px] font-bold text-[#1D4ED8] max-w-xs mx-auto`;
@@ -489,7 +501,7 @@ const CITIES = {
             if (!c) { gridHtml += `<div class="text-center text-[11px] font-bold text-[#111827]">${r}</div>`; continue; }
             const code = `${r}${c}`;
             const occ = cabin.occupied.has(code);
-            const sel = state.selectedSeat === code;
+            const sel = state[seatKey] === code;
             const cls = occ ? 'bg-slate-200 text-slate-400 cursor-not-allowed' : (sel ? 'bg-[#1D4ED8] text-white' : 'bg-[#111827] text-[#F0F7FF] hover:bg-[#1F2937]');
             gridHtml += `<button type="button" data-seat="${code}" ${occ ? 'disabled' : ''} class="seat-btn h-8 rounded-lg text-[11px] font-bold ${cls}">${occ ? '×' : code}</button>`;
           }
@@ -504,7 +516,7 @@ const CITIES = {
           if (!c) { gridHtml += `<div class="text-center text-[11px] font-bold text-[#1D4ED8]">${r}</div>`; continue; }
           const code = `${r}${c}`;
           const occ = cabin.occupied.has(code);
-          const sel = state.selectedSeat === code;
+          const sel = state[seatKey] === code;
           const cls = occ ? 'bg-slate-200 text-slate-400 cursor-not-allowed' : (sel ? 'bg-[#1D4ED8] text-white' : 'bg-[#D6E8FF] text-[#111827] hover:bg-[#BFDBFE]');
           gridHtml += `<button type="button" data-seat="${code}" ${occ ? 'disabled' : ''} class="seat-btn h-8 rounded-lg text-[11px] font-bold ${cls}">${occ ? '×' : code}</button>`;
         }
@@ -512,11 +524,12 @@ const CITIES = {
       }
       $('seatGrid').innerHTML = gridHtml;
       $('seatGrid').querySelectorAll('.seat-btn:not(:disabled)').forEach((b) => {
-        b.addEventListener('click', () => { state.selectedSeat = b.dataset.seat; renderModalStep1(); });
+        b.addEventListener('click', () => { state[seatKey] = b.dataset.seat; renderModalStep1(); });
       });
 
-      const { baseTotal, seatExtra } = getOrderTotal();
-      $('selectedSeatLabel').textContent = `${state.selectedSeat}${seatExtra ? ' (+600 ₽)' : ''}`;
+      const { baseTotal, seatExtras } = getOrderTotal();
+      const seatExtra = seatExtras[leg === 'ret' ? 1 : 0] || 0;
+      $('selectedSeatLabel').textContent = `${state[seatKey]}${seatExtra ? ' (+600 ₽)' : ''}`;
       $('totalPriceLabel').textContent = formatRub(baseTotal);
     }
 
@@ -540,7 +553,10 @@ const CITIES = {
     }
 
     function renderModalStep3() {
-      const f = state.selectedFlight;
+      const leg = (state.passLeg === 'ret' && isRound() && state.selectedReturn) ? 'ret' : 'out';
+      const f = leg === 'ret' ? state.selectedReturn : state.selectedFlight;
+      const seat = leg === 'ret' ? state.selectedSeatRet : state.selectedSeat;
+      renderLegTabs('passLegTabs', leg, (l) => { state.passLeg = l; renderModalStep3(); });
       const tObj = TARIFFS[state.tariff];
       $('passFlightNum').textContent = f.id;
       $('passFromCode').textContent = f.from;
@@ -548,15 +564,15 @@ const CITIES = {
       $('passToCode').textContent = f.to;
       $('passToCity').textContent = CITIES[f.to];
       $('passDuration').textContent = f.dur;
-      $('passDate').textContent = formatShortDate(state.date);
+      $('passDate').textContent = formatShortDate(leg === 'ret' ? state.returnDate : state.date);
       $('passDepTime').textContent = f.dep;
       $('passBoardingTime').textContent = f.boarding;
       $('passPassenger').textContent = state.passengerName;
       $('passTariff').textContent = tObj.name;
       $('passGate').textContent = f.gate;
-      $('passSeat').textContent = state.selectedSeat;
+      $('passSeat').textContent = seat;
       $('passZone').textContent = tObj.zone;
-      const code = `LYM-${f.id.replace('LY-', '')}-${f.from}-${f.to}-${state.selectedSeat}`;
+      const code = `LYM-${f.id.replace('LY-', '')}-${f.from}-${f.to}-${seat}`;
       $('passCodeText').textContent = code;
       const svg = $('qrSvg');
       let hash = 0;
@@ -675,23 +691,50 @@ const CITIES = {
     // Event Bindings
     $('mobileMenuBtn').addEventListener('click', () => $('mobileMenu').classList.toggle('hidden'));
     document.querySelectorAll('.mobile-nav-link').forEach((a) => a.addEventListener('click', () => $('mobileMenu').classList.add('hidden')));
-    $('fromSelect').addEventListener('change', (e) => { state.from = e.target.value; renderFlights(); });
-    $('toSelect').addEventListener('change', (e) => { state.to = e.target.value; renderFlights(); });
-    $('dateInput').addEventListener('change', (e) => { state.date = e.target.value; });
+    $('fromSelect').addEventListener('change', (e) => { state.from = e.target.value; resetPicks(); renderFlights(); });
+    $('toSelect').addEventListener('change', (e) => { state.to = e.target.value; resetPicks(); renderFlights(); });
+    $('dateInput').addEventListener('change', (e) => {
+      state.date = e.target.value;
+      $('returnDateInput').min = state.date;
+      if (state.returnDate < state.date) { state.returnDate = state.date; $('returnDateInput').value = state.date; }
+      renderFlights();
+    });
+    $('returnDateInput').addEventListener('change', (e) => {
+      state.returnDate = e.target.value < state.date ? state.date : e.target.value;
+      $('returnDateInput').value = state.returnDate;
+      state.pick.ret = null;
+      renderFlights();
+    });
+    function setTripType(t) {
+      state.tripType = t;
+      resetPicks();
+      const round = t === 'round';
+      $('tripOneWayBtn').className = 'px-3.5 py-1.5 rounded-lg ' + (round ? 'text-[#111827]' : 'bg-[#111827] text-white');
+      $('tripRoundBtn').className = 'px-3.5 py-1.5 rounded-lg ' + (round ? 'bg-[#111827] text-white' : 'text-[#111827]');
+      $('tripOneWayBtn').setAttribute('aria-pressed', String(!round));
+      $('tripRoundBtn').setAttribute('aria-pressed', String(round));
+      $('returnDateWrap').classList.toggle('hidden', !round);
+      $('returnDateWrap').classList.toggle('flex', round);
+      renderFlights();
+    }
+    $('tripOneWayBtn').addEventListener('click', () => setTripType('oneway'));
+    $('tripRoundBtn').addEventListener('click', () => setTripType('round'));
     $('swapBtn').addEventListener('click', () => {
       [state.from, state.to] = [state.to, state.from];
       $('fromSelect').value = state.from; $('toSelect').value = state.to;
+      resetPicks();
       renderFlights();
     });
     $('paxMinus').addEventListener('click', () => { if (state.passengers > 1) { state.passengers--; $('paxCount').textContent = state.passengers; renderFlights(); } });
     $('paxPlus').addEventListener('click', () => { if (state.passengers < 4) { state.passengers++; $('paxCount').textContent = state.passengers; renderFlights(); } });
     $('childMinus').addEventListener('click', () => { if (state.children > 0) { state.children--; $('childCount').textContent = state.children; renderFlights(); } });
     $('childPlus').addEventListener('click', () => { if (state.children < 3) { state.children++; $('childCount').textContent = state.children; renderFlights(); } });
-    $('searchBtn').addEventListener('click', () => { renderFlights(); showToast(`Найдены рейсы ${state.from} → ${state.to}`); });
+    $('searchBtn').addEventListener('click', () => { renderFlights(); showToast(isRound() ? `Найдены рейсы ${state.from} ⇄ ${state.to}` : `Найдены рейсы ${state.from} → ${state.to}`); });
     document.querySelectorAll('.quick-route').forEach((b) => b.addEventListener('click', () => {
       const [from, to] = b.dataset.quick.split('-');
       state.from = from; state.to = to;
       $('fromSelect').value = from; $('toSelect').value = to;
+      resetPicks();
       renderFlights();
     }));
 

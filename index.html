@@ -118,6 +118,16 @@
 
         <!-- Search Form Card -->
         <div class="bg-white text-[#111827] rounded-3xl p-4 sm:p-6 shadow-2xl border border-[#D6E8FF] space-y-4">
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="inline-flex rounded-xl bg-[#F0F7FF] border border-[#D6E8FF] p-1 text-xs font-bold" role="group" aria-label="Тип поездки">
+              <button id="tripOneWayBtn" type="button" aria-pressed="true" class="px-3.5 py-1.5 rounded-lg bg-[#111827] text-white">Туда</button>
+              <button id="tripRoundBtn" type="button" aria-pressed="false" class="px-3.5 py-1.5 rounded-lg text-[#111827]">Туда и обратно</button>
+            </div>
+            <div id="returnDateWrap" class="hidden items-center gap-2 bg-[#F0F7FF] border border-[#D6E8FF] rounded-xl px-3 py-1.5">
+              <label for="returnDateInput" class="text-[10px] font-bold uppercase tracking-wider text-[#1D4ED8]">Дата возвращения</label>
+              <input id="returnDateInput" type="date" value="2026-12-18" min="2026-12-15" class="bg-transparent text-xs font-bold text-[#111827] focus:outline-none" />
+            </div>
+          </div>
           <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
             <!-- From -->
             <div class="md:col-span-3 bg-[#F0F7FF] border border-[#D6E8FF] rounded-2xl px-3.5 py-2.5">
@@ -385,6 +395,7 @@
       <div id="bookingModalBody" class="p-5 overflow-y-auto space-y-4">
         <!-- STEP 1: TARIFFS & SEATS -->
         <div id="modalStep1" class="space-y-4">
+          <div id="legTabs" class="hidden flex flex-wrap gap-2"></div>
           <div class="bg-[#111827] text-white rounded-2xl p-4 flex items-center justify-between">
             <div>
               <div id="mFlightCode" class="text-xs font-bold text-[#93C5FD]">Рейс LY-011 • Ан-24</div>
@@ -426,7 +437,7 @@
           <div class="bg-white rounded-2xl p-4 border border-[#D6E8FF] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <div class="text-[11px] text-[#1D4ED8]">Выбрано место: <span id="selectedSeatLabel" class="font-bold text-[#111827]">4A</span></div>
-              <div class="text-base font-extrabold text-[#111827]">Итого: <span id="totalPriceLabel">4 900 ₽</span></div>
+              <div class="text-base font-extrabold text-[#111827]">Итого: <span id="totalPriceLabel">23 890 ₽</span></div>
             </div>
             <button id="toStep2Btn" type="button" class="px-6 py-3 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white font-extrabold text-xs transition">
               Перейти к данным и оплате →
@@ -494,6 +505,7 @@
 
         <!-- STEP 3: BOARDING PASS WITH FULL KOMI FLAG HEADER -->
         <div id="modalStep3" class="hidden space-y-4">
+          <div id="passLegTabs" class="hidden flex flex-wrap gap-2 justify-center"></div>
           <div class="bg-white text-[#111827] rounded-3xl overflow-hidden shadow-lg border border-[#D6E8FF] max-w-md mx-auto">
             <!-- Full Komi Flag Header -->
             <div>
@@ -590,6 +602,7 @@
     </div>
   </div>
 
+  <script src="data.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
