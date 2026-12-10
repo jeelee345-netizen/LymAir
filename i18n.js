@@ -214,9 +214,14 @@
     kv: {}
   };
 
-  const state = {
-    language: localStorage.getItem('lymair-language') || 'ru'
-  };
+  let savedLanguage = 'ru';
+  try {
+    savedLanguage = localStorage.getItem('lymair-language') || 'ru';
+  } catch (error) {
+    savedLanguage = 'ru';
+  }
+
+  const state = { language: savedLanguage };
 
   function getDictionary(language) {
     if (language === 'en') return Object.assign({}, cityTranslations.en, translations.en);
@@ -279,7 +284,9 @@
   function setLanguage(language) {
     if (!['ru', 'en', 'kv'].includes(language)) return;
     state.language = language;
-    localStorage.setItem('lymair-language', language);
+    try {
+      localStorage.setItem('lymair-language', language);
+    } catch (error) {}
     document.documentElement.lang = language === 'kv' ? 'kv' : language;
 
     document.querySelectorAll('.lym-language-switch button').forEach((button) => {

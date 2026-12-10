@@ -13,7 +13,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=lymair-fleet-top-views-v7-20261211" />
+  <link rel="stylesheet" href="styles.css?v=lymair-fleet-top-views-v8-20261211" />
+  <script>
+    window.addEventListener('DOMContentLoaded', function () {
+      window.setTimeout(function () {
+        var splash = document.getElementById('lymSplash');
+        if (splash) splash.remove();
+      }, 5000);
+    });
+  </script>
   
 </head>
 <body class="min-h-screen flex flex-col">
@@ -842,9 +850,9 @@
     </div>
   </div>
 
-  <script src="data.js?v=lymair-fleet-top-views-v7-20261211"></script>
-  <script src="i18n.js?v=lymair-i18n-v1"></script>
-  <script src="app.js?v=lymair-fleet-top-views-v7-20261211"></script>
+  <script src="data.js?v=lymair-fleet-top-views-v8-20261211"></script>
+  <script src="i18n.js?v=lymair-i18n-v2"></script>
+  <script src="app.js?v=lymair-fleet-top-views-v8-20261211"></script>
   <!-- Top Greeting Popup -->
   <div id="lymGreetingBanner" role="status" aria-live="polite" class="lym-greeting-banner">
     <span id="lymGreetingIcon" class="lym-greeting-icon" aria-hidden="true">☀️</span>
