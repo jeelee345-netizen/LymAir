@@ -373,3 +373,155 @@ footer a:hover { color: #FFFFFF !important; }
     transition-duration: .01ms !important;
   }
 }
+
+
+/* ==========================================================
+   LymAir palette refresh — LightCyan / Silver / MediumSeaGreen
+   ========================================================== */
+:root {
+  --bg-snow: #E0FFFF;
+  --brand-graphite: #10243A;
+  --frost: #C0C0C0;
+  --ice-blue: #3CB371;
+  --lym-ink: #10243A;
+  --lym-muted: #526879;
+  --lym-line: #C0C0C0;
+  --lym-surface: #F9FFFF;
+  --lym-surface-soft: #E0FFFF;
+  --lym-accent: #3CB371;
+  --lym-accent-dark: #287A50;
+  --lym-green: #3CB371;
+}
+body { background-color: #E0FFFF !important; }
+
+/* Pale-cyan canvas, silver separators and green interaction accents */
+header.sticky {
+  background: rgba(224,255,255,.95) !important;
+  border-bottom-color: #C0C0C0 !important;
+}
+header a > div:first-child {
+  background: linear-gradient(145deg, #E0FFFF, #F8FFFF) !important;
+  border-color: #C0C0C0 !important;
+}
+header a .font-display .text-\[\#1D4ED8\],
+header .text-\[\#1D4ED8\],
+header nav a:hover { color: #287A50 !important; }
+#profileOpenBtn {
+  background: #10243A !important;
+  color: #E0FFFF !important;
+}
+#mobileMenuBtn { background: #E0FFFF !important; border: 1px solid #C0C0C0; }
+#mobileMenu { border-color: #C0C0C0 !important; }
+
+#search-section {
+  background: linear-gradient(118deg, #10243A 0%, #174B43 58%, #287A50 100%) !important;
+}
+#search-section > div.absolute.inset-0 {
+  background: linear-gradient(90deg, rgba(8,24,40,.86) 0%, rgba(12,42,39,.64) 50%, rgba(26,91,59,.28) 100%) !important;
+}
+#search-section .relative.z-10 > div:first-child > div:first-child {
+  border-color: rgba(192,192,192,.55) !important;
+  color: #D5F5E4 !important;
+}
+#search-section .relative.z-10 > .bg-white .bg-\[\#F0F7FF\] {
+  background: #E0FFFF !important;
+  border-color: #C0C0C0 !important;
+}
+#search-section label { color: #287A50 !important; }
+#tripOneWayBtn {
+  background: #10243A !important;
+  color: #E0FFFF !important;
+}
+#swapBtn { background: #E0FFFF !important; border: 1px solid #C0C0C0; color: #287A50 !important; }
+#swapBtn:hover { background: #CFF5E8 !important; }
+.quick-route {
+  background: #E0FFFF !important;
+  border-color: #C0C0C0 !important;
+  color: #31556B !important;
+}
+.quick-route:hover { background: #D3F5EB !important; border-color: #3CB371 !important; }
+#searchBtn {
+  background: #3CB371 !important;
+  color: #10243A !important;
+  box-shadow: 0 8px 18px rgba(60,179,113,.24) !important;
+}
+#searchBtn:hover { background: #2F9D61 !important; color: #FFFFFF !important; }
+
+#resultsCount {
+  background: #E0FFFF !important;
+  border: 1px solid #C0C0C0;
+  color: #287A50 !important;
+}
+#flightsContainer > div { border-color: #C0C0C0 !important; }
+#flightsContainer > div:hover { border-color: #3CB371 !important; }
+.choose-flight-btn { background: #3CB371 !important; color: #10243A !important; }
+.choose-flight-btn:hover { background: #2F9D61 !important; color: #FFFFFF !important; }
+
+#board-section > div { background: #E0FFFF !important; border-color: #C0C0C0 !important; }
+#board-section > div > div:first-child { border-color: #C0C0C0 !important; }
+.board-tabs { border-color: #C0C0C0 !important; }
+.board-tab-btn.active::after { background: #3CB371 !important; }
+.board-date-btn { background: #F8FFFF !important; border-color: #C0C0C0 !important; }
+.board-date-btn:hover { border-color: #3CB371 !important; }
+.board-date-btn.active {
+  background: #3CB371 !important;
+  border-color: #3CB371 !important;
+  color: #10243A !important;
+}
+.board-card { border-color: #C0C0C0 !important; }
+.board-card:hover { border-color: #3CB371 !important; }
+.badge-in_air, .badge-boarding {
+  background: #3CB371 !important;
+  color: #10243A !important;
+}
+.badge-arrived { background: #CFF5E0 !important; color: #205D3D !important; }
+.board-chevron.open { color: #287A50 !important; }
+
+#tariffs-section { border-color: #C0C0C0 !important; }
+#tariffsOverviewGrid > div { background: #F8FFFF !important; border-color: #C0C0C0 !important; }
+#tariffsOverviewGrid > div:hover { border-color: #3CB371 !important; }
+#checkin-section, #fleet-section, #about-section { background-color: #E0FFFF; }
+#toast { border-color: rgba(60,179,113,.55) !important; }
+input, select, textarea { accent-color: #3CB371 !important; }
+.seat-btn:not(:disabled):hover { border-color: #3CB371 !important; }
+
+/* Re-map legacy utility classes emitted by the existing HTML and JS.
+   This keeps dynamically rendered flight/seat cards on the new palette. */
+.bg-\[\#D6E8FF\] { background-color: #E0FFFF !important; }
+.bg-\[\#F0F7FF\] { background-color: #F5FFFF !important; }
+.bg-\[\#EFF6FF\] { background-color: #E0FFFF !important; }
+.border-\[\#D6E8FF\],
+.border-\[\#93C5FD\],
+.border-\[\#BFDBFE\] { border-color: #C0C0C0 !important; }
+.text-\[\#1D4ED8\] { color: #287A50 !important; }
+.text-\[\#93C5FD\],
+.text-\[\#60A5FA\] { color: #BDEBD0 !important; }
+.bg-\[\#1D4ED8\],
+.bg-\[\#009B3A\] {
+  background-color: #3CB371 !important;
+  color: #10243A !important;
+}
+.hover\:bg-\[\#1E40AF\]:hover { background-color: #287A50 !important; color: #FFFFFF !important; }
+.hover\:bg-\[\#BFDBFE\]:hover { background-color: #CFF5E8 !important; }
+.hover\:border-\[\#1D4ED8\]:hover { border-color: #3CB371 !important; }
+.hover\:text-\[\#1D4ED8\]:hover { color: #287A50 !important; }
+.ring-\[\#1D4ED8\]\/15,
+.ring-\[\#1D4ED8\]\/30 { --tw-ring-color: rgba(60,179,113,.3) !important; }
+[stroke="#1D4ED8"] { stroke: #3CB371 !important; }
+
+/* Keep interactive selection readable against the green brand color */
+button.bg-\[\#1D4ED8\],
+button.bg-\[\#009B3A\],
+.choose-flight-btn,
+#searchBtn {
+  color: #10243A !important;
+  font-weight: 700 !important;
+}
+button.bg-\[\#1D4ED8\]:hover,
+button.bg-\[\#009B3A\]:hover,
+.choose-flight-btn:hover,
+#searchBtn:hover { color: #FFFFFF !important; }
+
+@media (max-width: 767px) {
+  header.sticky { background: rgba(224,255,255,.97) !important; }
+}
