@@ -251,6 +251,7 @@ const CITIES = {
       {
         id: 'ssj100',
         img: 'images/ssj100.jpg',
+        topImg: 'images/fleet-top/ssj100-top.webp',
         model: 'Sukhoi Superjet 100', count: 2, category: 'main',
         names: '«Сыктывкар» (RA-89140), «Ухта» (RA-89141)',
         seats: '98 / 87 мест (Бизнес)', range: '3 048 км', speed: '840 км/ч',
@@ -261,6 +262,7 @@ const CITIES = {
       {
         id: 'e175',
         img: 'images/e175.jpg',
+        topImg: 'images/fleet-top/e175-top.webp',
         model: 'Embraer 175', count: 2, category: 'main',
         names: '«Воркута» (RA-02175), «Усинск» (RA-02176)',
         seats: '78 / 76 мест (Бизнес)', range: '3 700 км', speed: '870 км/ч',
@@ -271,6 +273,7 @@ const CITIES = {
       {
         id: 'e145',
         img: 'e145.jpg',
+        topImg: 'images/fleet-top/e145-top.webp',
         model: 'Embraer 145', count: 4, category: 'main',
         names: '«Усть-Цильма» (RA-02145), «Ижма» (RA-02146), «Кослан» (RA-02147), «Троицко-Печорск» (RA-02148)',
         seats: '50 мест (1+2)', range: '2 873 км', speed: '833 км/ч',
@@ -281,6 +284,7 @@ const CITIES = {
       {
         id: 'an24',
         img: 'images/an24.jpg',
+        topImg: 'images/fleet-top/an24-top.webp',
         model: 'Ан-24', count: 2, category: 'regional',
         names: '«Печора» (RA-46511), «Инта» (RA-46512)',
         seats: '48 мест (2+2)', range: '1 850 км', speed: '460 км/ч',
@@ -291,6 +295,7 @@ const CITIES = {
       {
         id: 'let410',
         img: 'images/let410.jpg',
+        topImg: 'images/fleet-top/let410-top.webp',
         model: 'L-410 (Let 410)', count: 4, category: 'regional',
         names: '«Сосногорск» (RA-67611), «Емва» (RA-67612), «Микунь» (RA-67613), «Вуктыл» (RA-67614)',
         seats: '19 мест (1+2)', range: '1 520 км', speed: '405 км/ч',

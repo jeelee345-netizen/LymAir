@@ -1967,3 +1967,36 @@ select:focus-visible {
     margin-right: -2px;
   }
 }
+
+
+/* Fleet aircraft view switch: cross-fade side and overhead livery renders */
+.fleet-aircraft-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  transition: aspect-ratio .35s ease;
+}
+.fleet-aircraft-frame[data-aircraft="ssj100"],
+.fleet-aircraft-frame[data-aircraft="e175"],
+.fleet-aircraft-frame[data-aircraft="e145"] {
+  --fleet-top-ratio: 4 / 5;
+}
+.fleet-aircraft-frame[data-aircraft="an24"],
+.fleet-aircraft-frame[data-aircraft="let410"] {
+  --fleet-top-ratio: 5 / 4;
+}
+.fleet-aircraft-frame.is-expanded { aspect-ratio: var(--fleet-top-ratio, 4 / 5); }
+.fleet-aircraft-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity .32s ease;
+}
+.fleet-aircraft-image-side { object-fit: cover; }
+.fleet-aircraft-image.is-visible { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .fleet-aircraft-frame, .fleet-aircraft-image { transition: none !important; }
+}

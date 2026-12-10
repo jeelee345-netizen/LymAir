@@ -649,7 +649,7 @@
         const isOpen = state.expandedFleetId === a.id;
         return `
         <div class="bg-white rounded-3xl p-5 border ${isOpen ? 'border-[#1D4ED8] ring-2 ring-[#1D4ED8]/15' : 'border-[#D6E8FF]'} shadow-sm space-y-3 transition">
-          <button type="button" data-fleet-toggle="${a.id}" class="fleet-toggle-btn w-full text-left space-y-3 cursor-pointer">
+          <button type="button" data-fleet-toggle="${a.id}" aria-expanded="${isOpen}" class="fleet-toggle-btn w-full text-left space-y-3 cursor-pointer">
             <div class="flex items-start justify-between gap-2">
               <div>
                 <div class="font-display text-xl text-[#111827]">${a.model}</div>
@@ -657,8 +657,9 @@
               </div>
               <span class="shrink-0 px-3 py-1 rounded-full bg-[#111827] text-white text-xs font-bold">${a.count} ${a.count === 1 ? 'борт' : 'борта'}</span>
             </div>
-            <div class="bg-[#F0F7FF] border border-[#D6E8FF] rounded-2xl overflow-hidden">
-              <img src="${a.img}" alt="Ливрея LymAir — ${a.model}" class="w-full h-auto block" />
+            <div class="fleet-aircraft-frame bg-[#F0F7FF] border border-[#D6E8FF] rounded-2xl overflow-hidden" data-view="${isOpen ? 'top' : 'side'}" data-aircraft="${a.id}">
+              <img src="${a.img}" alt="${a.model} в ливрее LymAir, вид сбоку" class="fleet-aircraft-image fleet-aircraft-image-side" ${isOpen ? 'aria-hidden="true"' : ''} />
+              <img src="${a.topImg}" alt="${a.model} в ливрее LymAir, вид сверху" class="fleet-aircraft-image fleet-aircraft-image-top" loading="lazy" decoding="async" ${isOpen ? '' : 'aria-hidden="true"'} />
             </div>
           </button>
           <p class="text-xs text-[#111827]/85">${a.desc}</p>
@@ -674,13 +675,22 @@
             </div>
           ` : ''}
           <div class="flex items-center justify-between gap-2 pt-1">
-            <button type="button" data-fleet-toggle="${a.id}" class="fleet-toggle-btn px-3 py-1.5 rounded-xl bg-[#D6E8FF] hover:bg-[#BFDBFE] text-[#111827] text-xs font-bold transition">
+            <button type="button" data-fleet-toggle="${a.id}" aria-expanded="${isOpen}" class="fleet-toggle-btn px-3 py-1.5 rounded-xl bg-[#D6E8FF] hover:bg-[#BFDBFE] text-[#111827] text-xs font-bold transition">
               ${isOpen ? 'Скрыть схему ▲' : 'Описание и схема мест ▼'}
             </button>
             <button type="button" data-fleet-pick="${a.id}" class="fleet-pick-btn shrink-0 px-3.5 py-1.5 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-bold transition">Найти рейс</button>
           </div>
         </div>
       `;}).join('');
+
+      requestAnimationFrame(() => {
+        $('fleetContainer').querySelectorAll('.fleet-aircraft-frame').forEach((frame) => {
+          const showTop = frame.dataset.view === 'top';
+          frame.classList.toggle('is-expanded', showTop);
+          frame.querySelector('.fleet-aircraft-image-side').classList.toggle('is-visible', !showTop);
+          frame.querySelector('.fleet-aircraft-image-top').classList.toggle('is-visible', showTop);
+        });
+      });
 
       $('fleetContainer').querySelectorAll('.fleet-var-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -1579,4 +1589,3 @@
         clearTimeout(greetingTimer);
       });
     }
-
