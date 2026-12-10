@@ -1458,7 +1458,7 @@
 
       if (skipBtn) skipBtn.addEventListener('click', finishSplash);
 
-      const duration = 2100;
+      const duration = 1500;
       const start = performance.now();
 
       const tick = (now) => {
@@ -1505,7 +1505,7 @@
       };
 
       requestAnimationFrame(tick);
-      setTimeout(finishSplash, 3200);
+      setTimeout(finishSplash, 2400);
     }
 
     initSplash();
