@@ -1628,6 +1628,74 @@ button:active:not(:disabled) {
   .lym-splash-bg-slide { transition: none !important; transform: none !important; }
 }
 
+/* 3D Komi snowflake splash logo */
+@keyframes lymSplashLogoPulse {
+  0%, 100% { transform: scale(1) translateZ(0); box-shadow: 0 18px 44px rgba(0,0,0,.32), 0 0 0 8px rgba(60,179,113,.14); }
+  50% { transform: scale(1.075) translateZ(18px); box-shadow: 0 22px 52px rgba(0,0,0,.38), 0 0 0 13px rgba(60,179,113,.20), 0 0 32px rgba(167,243,208,.28); }
+}
+
+@keyframes lymSplashLogoSpin {
+  0% { transform: rotateY(0deg) rotateZ(0deg); }
+  25% { transform: rotateY(90deg) rotateZ(3deg); }
+  50% { transform: rotateY(180deg) rotateZ(0deg); }
+  75% { transform: rotateY(270deg) rotateZ(-3deg); }
+  100% { transform: rotateY(360deg) rotateZ(0deg); }
+}
+
+.lym-splash-center {
+  perspective: 900px;
+  transform-style: preserve-3d;
+}
+
+.lym-splash-logo {
+  transform-style: preserve-3d;
+  perspective: 700px;
+  animation: lymSplashLogoPulse 2.2s ease-in-out infinite;
+  will-change: transform, box-shadow;
+}
+
+.lym-splash-logo svg {
+  transform-origin: center;
+  backface-visibility: visible;
+  animation: lymSplashLogoSpin 5.4s linear infinite, lymSnowflakeGlow 1.5s ease-in-out infinite;
+  will-change: transform, filter;
+}
+
+.lym-splash-bg-slide {
+  filter: saturate(.74) contrast(1.04) brightness(.78);
+  transition: opacity 1.35s ease-in-out, transform 10s ease-out;
+}
+
+.lym-splash-bg-slide.is-active {
+  transform: scale(1.015);
+}
+
+.lym-splash-overlay {
+  background:
+    radial-gradient(circle at 50% 43%, rgba(15,70,75,.08) 0%, rgba(7,20,34,.28) 43%, rgba(5,16,28,.72) 100%),
+    linear-gradient(0deg, rgba(5,16,28,.58) 0%, transparent 46%, rgba(5,16,28,.18) 100%) !important;
+}
+
+@media (max-width: 640px) {
+  .lym-splash-logo {
+    width: 76px;
+    height: 76px;
+  }
+
+  .lym-splash-logo svg {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lym-splash-logo,
+  .lym-splash-logo svg,
+  .lym-splash-bg-slide {
+    animation: none !important;
+  }
+}
+
 /* Modern LymAir visual system */
 :root {
   --lym-ink: #14233a;

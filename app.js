@@ -1468,7 +1468,7 @@
 
       if (skipBtn) skipBtn.addEventListener('click', finishSplash);
 
-      const duration = 900;
+      const duration = 3400;
       const start = performance.now();
 
       const tick = (now) => {
@@ -1515,8 +1515,10 @@
       };
 
       requestAnimationFrame(tick);
-      setTimeout(finishSplash, 1600);
+      setTimeout(finishSplash, 4500);
     }
+
+    initSplash();
 
     // ---- Микро-анимация счётчиков и времени обновления табло ----
     function popElement(el) {
