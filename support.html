@@ -31,13 +31,27 @@
     .support-notice-icon { flex: 0 0 34px; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 11px; background: #E8F2FB; color: #286895; font-weight: 800; }
     .support-notice strong { display: block; color: #10243A; font-size: 14px; }
     .support-notice p { margin-top: 4px; color: #64768A; font-size: 13px; line-height: 1.6; }
+    @keyframes supportFadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .support-intro { animation: supportFadeUp .62s cubic-bezier(.22, 1, .36, 1) both; }
+    .support-notice { animation: supportFadeUp .66s cubic-bezier(.22, 1, .36, 1) .08s both; }
     .channel-section { margin-top: 38px; }
+    .channel-section:nth-of-type(2) { animation: supportFadeUp .66s cubic-bezier(.22, 1, .36, 1) .14s both; }
+    .channel-section:nth-of-type(3) { animation: supportFadeUp .66s cubic-bezier(.22, 1, .36, 1) .2s both; }
     .channel-section-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
     .channel-section h2 { color: #10243A; font: 800 22px/1.2 Manrope, Inter, sans-serif; letter-spacing: -.035em; }
     .channel-section-note { color: #7A8B9D; font-size: 12px; }
     .channel-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-    .channel-card { display: flex; align-items: center; gap: 13px; min-height: 82px; padding: 14px; border: 1px solid #E1E9F1; border-radius: 16px; background: rgba(255,255,255,.9); box-shadow: 0 5px 20px rgba(16,36,58,.035); }
-    .channel-icon { flex: 0 0 44px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 14px; background: #EDF3F8; color: #286895; font-size: 14px; font-weight: 800; letter-spacing: -.03em; }
+    .channel-card { display: flex; align-items: center; gap: 13px; min-height: 82px; padding: 14px; border: 1px solid #E1E9F1; border-radius: 16px; background: rgba(255,255,255,.9); box-shadow: 0 5px 20px rgba(16,36,58,.035); animation: supportFadeUp .54s cubic-bezier(.22, 1, .36, 1) both; transition: transform .22s cubic-bezier(.22, 1, .36, 1), border-color .2s ease, box-shadow .22s ease; }
+    .channel-card:nth-child(2) { animation-delay: 45ms; }
+    .channel-card:nth-child(3) { animation-delay: 90ms; }
+    .channel-card:nth-child(4) { animation-delay: 135ms; }
+    .channel-card:nth-child(5) { animation-delay: 180ms; }
+    .channel-card:hover { transform: translateY(-3px); border-color: #C6D9E9; box-shadow: 0 12px 26px rgba(16,36,58,.09); }
+    .channel-icon { flex: 0 0 44px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 14px; background: #EDF3F8; color: #286895; font-size: 14px; font-weight: 800; letter-spacing: -.03em; transition: transform .22s cubic-bezier(.22, 1, .36, 1); }
+    .channel-card:hover .channel-icon { transform: rotate(-4deg) scale(1.06); }
     .channel-icon.vk { background: #E8F1FC; color: #2787F5; }
     .channel-icon.telegram { background: #E7F5FB; color: #168AC4; }
     .channel-icon.ok { background: #FFF3E2; color: #E87916; }
@@ -76,7 +90,8 @@
       .support-footer-row { align-items: flex-start; flex-direction: column; }
     }
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
+      .channel-card:hover, .channel-card:hover .channel-icon { transform: none !important; }
     }
   </style>
 </head>
