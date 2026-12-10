@@ -604,6 +604,56 @@ button.bg-\[\#009B3A\]:hover,
   .lym-news-photo-label { left: 12px; bottom: 12px; font-size: 8px; }
 }
 
+/* Compact language switcher */
+.lym-language-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid #dbe5ed;
+  border-radius: 10px;
+  background: #f7f9fb;
+}
+
+.lym-language-switch button {
+  min-width: 32px;
+  height: 30px;
+  padding: 0 7px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #66758a;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 30px;
+  text-align: center;
+  cursor: pointer;
+  transition: background .16s ease, color .16s ease, box-shadow .16s ease;
+}
+
+.lym-language-switch button:hover {
+  color: #14233a;
+}
+
+.lym-language-switch button.is-active {
+  background: #14233a;
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(20,35,58,.12);
+}
+
+.support-page .lym-language-switch {
+  margin-left: auto;
+}
+
+@media (max-width: 520px) {
+  .lym-language-switch button {
+    min-width: 30px;
+    height: 28px;
+    padding: 0 6px;
+    line-height: 28px;
+  }
+}
+
 
 /* Wide news layout + uncropped full-aircraft photo */
 #news-section {

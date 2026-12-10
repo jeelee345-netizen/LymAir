@@ -1,0 +1,317 @@
+(function () {
+  'use strict';
+
+  const translations = {
+    en: {},
+    kv: {}
+  };
+
+  const en = translations.en;
+  const kv = translations.kv;
+
+  Object.assign(en, {
+    'Региональные авиалинии • Коми': 'Regional airline • Komi',
+    'Купить билет': 'Book a flight',
+    'Онлайн-табло': 'Flight information',
+    'Онлайн-регистрация': 'Online check-in',
+    'Тарифы': 'Fares',
+    'Новости': 'News',
+    'Наш флот': 'Our fleet',
+    'О компании': 'About us',
+    'Поддержка': 'Support',
+    'Кабинет': 'Account',
+    'Меню': 'Menu',
+    'Республика Коми • Базовый аэропорт Сыктывкар (SCW)': 'Komi Republic • Home airport Syktyvkar (SCW)',
+    'Авиаперелёты по Республике Коми': 'Air travel across the Komi Republic',
+    'Соединяем города Республики Коми с крупнейшими городами России. Комфортные перелёты по Северу и за его пределы.':
+      'Connecting cities of the Komi Republic with major Russian cities. Reliable air travel within and beyond the north.',
+    'В одну сторону': 'One way',
+    'В обе стороны': 'Round trip',
+    'Дата вылета': 'Departure date',
+    'Дата возвращения': 'Return date',
+    'Откуда': 'From',
+    'Куда': 'To',
+    'Взрослые': 'Adults',
+    'Дети': 'Children',
+    'Найти рейсы': 'Search flights',
+    'Популярные направления': 'Popular destinations',
+    'Москва': 'Moscow',
+    'Санкт-Петербург': 'Saint Petersburg',
+    'Екатеринбург': 'Yekaterinburg',
+    'Архангельск': 'Arkhangelsk',
+    'Воркута': 'Vorkuta',
+    'Ухта': 'Ukhta',
+    'Усинск': 'Usinsk',
+    'Печора': 'Pechora',
+    'ДОСТУПНЫЕ РЕЙСЫ': 'AVAILABLE FLIGHTS',
+    'Онлайн-табло': 'Flight information',
+    'Вылет': 'Departures',
+    'Прилёт': 'Arrivals',
+    'Сегодня': 'Today',
+    'Вчера': 'Yesterday',
+    'Завтра': 'Tomorrow',
+    'Аэропорт': 'Airport',
+    'Все аэропорты': 'All airports',
+    'Скрыть совершённые рейсы': 'Hide completed flights',
+    'Обновить': 'Refresh',
+    '№ рейса или город': 'Flight number or city',
+    'ТАРИФЫ ПЕРЕЛЁТА': 'FARES',
+    'Единые стандарты провоза багажа и ручной клади. Возврат и обмен билета доступен на всех тарифах.':
+      'Standard baggage and carry-on rules apply. Ticket refund and exchange are available for all fares.',
+    'Базовый': 'Basic',
+    'Расширенный': 'Extended',
+    'Премиум': 'Premium',
+    'Бизнес': 'Business',
+    'Базовые услуги': 'Basic services',
+    'Расширенный набор': 'Extended package',
+    'Повышенный уровень': 'Enhanced level',
+    'Бизнес-класс': 'Business class',
+    'Выбрать рейс': 'Select flight',
+    'Выбрать места и оформить': 'Select seats and continue',
+    'Оформить билет': 'Purchase ticket',
+    'Результаты поиска': 'Search results',
+    'ОНЛАЙН-РЕГИСТРАЦИЯ': 'ONLINE CHECK-IN',
+    'Открывается за 24 часа': 'Available 24 hours before departure',
+    'Зарегистрируйтесь на рейс заранее, выберите удобное место в салоне и получите электронный посадочный талон с QR-кодом.':
+      'Check in in advance, select a seat and receive an electronic boarding pass with a QR code.',
+    'Код брони (PNR)': 'Booking code (PNR)',
+    'Фамилия пассажира': 'Passenger surname',
+    'Найти и зарегистрироваться': 'Find and check in',
+    'НОВОСТИ ФЛОТА · LYMAIR': 'FLEET NEWS · LYMAIR',
+    'Размещение подтверждено': 'Order confirmed',
+    'LymAir разместила заказ на Ту-204': 'LymAir has ordered a Tu-204',
+    'Авиакомпания объявляет о размещении заказа на один самолёт Ту-204.':
+      'The airline announces an order for one Tu-204 aircraft.',
+    'Познакомиться с флотом': 'Explore the fleet',
+    'НАШ ФЛОТ': 'OUR FLEET',
+    '14 воздушных судов в единой ливрее, названных в честь городов Республики Коми':
+      '14 aircraft in a unified livery, named after cities of the Komi Republic',
+    'Все (14)': 'All (14)',
+    'По Коми (6)': 'Komi (6)',
+    'За пределы (8)': 'International (8)',
+    'О КОМПАНИИ LYMAIR': 'ABOUT LYMAIR',
+    'Базовый аэропорт: Сыктывкар (SCW)': 'Home airport: Syktyvkar (SCW)',
+    'СЕРВИС НА БОРТУ': 'IN-FLIGHT SERVICE',
+    'Напитки на борту': 'Onboard drinks',
+    'Горячий чай и вода предоставляются пассажирам на каждом рейсе.': 'Hot tea and drinking water are provided to passengers on every flight.',
+    'Комфорт в полёте': 'Comfort onboard',
+    'Пледы в салоне и отдельный порядок обслуживания для пассажиров с детьми.': 'Blankets and dedicated assistance are available for passengers travelling with children.',
+    'Электронные услуги': 'Electronic services',
+    'Онлайн-регистрация и программа накопления бонусных баллов по результатам перелёта.': 'Online check-in and a mileage rewards programme based on completed flights.',
+    'Поиск рейсов': 'Flight search',
+    'Вернуться на главную': 'Back to home',
+    'На главную': 'Home',
+    'Мы на связи': 'Contact us',
+    'Поддержка LymAir': 'LymAir support',
+    'Официальные каналы готовятся к запуску': 'Official channels are being prepared',
+    'Каналы в России': 'Channels in Russia',
+    'Международные каналы': 'International channels',
+    'Скоро': 'Coming soon'
+  });
+
+  Object.assign(kv, {
+    'Региональные авиалинии • Коми': 'Региональнӧй авиакомпания • Коми',
+    'Купить билет': 'Билет ньӧбны',
+    'Онлайн-табло': 'Онлайн-табло',
+    'Онлайн-регистрация': 'Онлайн-регистрируйтны',
+    'Тарифы': 'Тарифъяс',
+    'Новости': 'Новости',
+    'Наш флот': 'Миян флот',
+    'О компании': 'Компания йылысь',
+    'Поддержка': 'Отсӧг',
+    'Кабинет': 'Кабинет',
+    'Меню': 'Меню',
+    'Республика Коми • Базовый аэропорт Сыктывкар (SCW)': 'Коми Республика • Сыктывкар аэродром (SCW)',
+    'Авиаперелёты по Республике Коми': 'Коми Республиса ордӧн авиалётъяс',
+    'Соединяем города Республики Коми с крупнейшими городами России. Комфортные перелёты по Северу и за его пределы.':
+      'Йитам Коми Республиса каръяс Россиысь ыджыд каръяскӧд. Удобнӧй авиалётъяс ӧдвавысь да сайӧ.',
+    'В одну сторону': 'Ӧтпырся',
+    'В обе стороны': 'Мӧдӧдчӧм да бергӧдчӧм',
+    'Дата вылета': 'Лыддьӧм лун',
+    'Дата возвращения': 'Бергӧдчӧм лун',
+    'Откуда': 'Кытысь',
+    'Куда': 'Кытысь',
+    'Взрослые': 'Ыджыд йӧз',
+    'Дети': 'Челядь',
+    'Найти рейсы': 'Рейсъяс корсьны',
+    'Популярные направления': 'Важнаӧй направлениемъяс',
+    'Москва': 'Москва',
+    'Санкт-Петербург': 'Санкт-Петербург',
+    'Екатеринбург': 'Екатеринбург',
+    'Архангельск': 'Архангельск',
+    'Воркута': 'Воркута',
+    'Ухта': 'Ухта',
+    'Усинск': 'Усинск',
+    'Печора': 'Печора',
+    'ДОСТУПНЫЕ РЕЙСЫ': 'СУТШКАСЬ РЕЙСЪЯС',
+    'Вылет': 'Лёт',
+    'Прилёт': 'Сюрем',
+    'Сегодня': 'Талун',
+    'Вчера': 'Тӧрыт',
+    'Завтра': 'Война',
+    'Аэропорт': 'Аэропорт',
+    'Все аэропорты': 'Став аэропортъяс',
+    'Скрыть совершённые рейсы': 'Пӧртӧм рейсъяс дзебны',
+    'Обновить': 'Вылӧдны',
+    '№ рейса или город': 'Рейс номер или кар',
+    'ТАРИФЫ ПЕРЕЛЁТА': 'ЛЁТ ТАРИФЪЯС',
+    'Единые стандарты провоза багажа и ручной клади. Возврат и обмен билета доступен на всех тарифах.':
+      'Багаж да ручнӧй кладь провоз стандартъяс. Билет бӧр вайӧм да вежӧм став тарифъясын.',
+    'Базовый': 'Базовый',
+    'Расширенный': 'Пасьтала',
+    'Премиум': 'Премиум',
+    'Бизнес': 'Бизнес',
+    'Базовые услуги': 'Базовый услугаяс',
+    'Расширенный набор': 'Пасьтала набор',
+    'Повышенный уровень': 'Ыджыд уровень',
+    'Бизнес-класс': 'Бизнес-класс',
+    'Выбрать рейс': 'Рейс бӧрйыны',
+    'Выбрать места и оформить': 'Важӧн бӧрйыны да оформитны',
+    'Оформить билет': 'Билет оформитны',
+    'ОНЛАЙН-РЕГИСТРАЦИЯ': 'ОНЛАЙН-РЕГИСТРАЦИЯ',
+    'Открывается за 24 часа': 'Лётсянь 24 часӧдз пондылӧ',
+    'Зарегистрируйтесь на рейс заранее, выберите удобное место в салоне и получите электронный посадочный талон с QR-кодом.':
+      'Рейс вылын водзын регистрируйся, салонын удобнӧй важӧн бӧрйы да QR-кодӧн электроннӧй посадочнӧй талон босьт.',
+    'Код брони (PNR)': 'Бронь код (PNR)',
+    'Фамилия пассажителя': 'Пассажир фамилия',
+    'Найти и зарегистрироваться': 'Корсьны да регистрируйтчыны',
+    'НОВОСТИ ФЛОТА · LYMAIR': 'ФЛОТ НОВОСТЬЯС · LYMAIR',
+    'Размещение подтверждено': 'Заказын эскӧдӧма',
+    'LymAir разместила заказ на Ту-204': 'LymAir Ту-204 заказ ӧшъя',
+    'Познакомиться с флотом': 'Флот видзӧдны',
+    'НАШ ФЛОТ': 'МИЯН ФЛОТ',
+    'О КОМПАНИИ LYMAIR': 'LYMAIR КОМПАНИЯ ЙЫЛЫСЬ',
+    'Базовый аэропорт: Сыктывкар (SCW)': 'Базовый аэропорт: Сыктывкар (SCW)',
+    'СЕРВИС НА БОРТУ': 'САМОЛЁТЫН СЕРВИС',
+    'Напитки на борту': 'Самолётын юантор',
+    'Комфорт в полёте': 'Лётын удобно',
+    'Электронные услуги': 'Электроннӧй услугаяс',
+    'Поиск рейсов': 'Рейсъяс корсьӧм',
+    'Вернуться на главную': 'Медшӧр лист бокӧ',
+    'На главную': 'Медшӧр лист бокӧ',
+    'Мы на связи': 'Ми йитӧдӧн',
+    'Поддержка LymAir': 'LymAir отсӧг',
+    'Каналы в России': 'Россиысь каналъяс',
+    'Международные каналы': 'Интернациональнӧй каналъяс',
+    'Скоро': 'Сӧнӧ'
+  });
+
+  const cityTranslations = {
+    en: {
+      'Сыктывкар': 'Syktyvkar',
+      'Ухта': 'Ukhta',
+      'Воркута': 'Vorkuta',
+      'Печора': 'Pechora',
+      'Усинск': 'Usinsk',
+      'Москва': 'Moscow',
+      'Санкт-Петербург': 'Saint Petersburg',
+      'Екатеринбург': 'Yekaterinburg',
+      'Челябинск': 'Chelyabinsk',
+      'Архангельск': 'Arkhangelsk',
+      'Нарьян-Мар': 'Naryan-Mar',
+      'Псков': 'Pskov'
+    },
+    kv: {}
+  };
+
+  const state = {
+    language: localStorage.getItem('lymair-language') || 'ru'
+  };
+
+  function getDictionary(language) {
+    if (language === 'en') return Object.assign({}, cityTranslations.en, translations.en);
+    if (language === 'kv') return Object.assign({}, cityTranslations.kv, translations.kv);
+    return {};
+  }
+
+  function applyToNode(node, dictionary) {
+    if (!node || node.nodeType !== Node.ELEMENT_NODE) return;
+    const original = node.textContent.replace(/\s+/g, ' ').trim();
+    if (node.children.length === 0 && original && dictionary[original]) {
+      node.textContent = dictionary[original];
+    }
+
+    ['placeholder', 'title', 'aria-label'].forEach((attribute) => {
+      const value = node.getAttribute(attribute);
+      if (value && dictionary[value]) node.setAttribute(attribute, dictionary[value]);
+    });
+  }
+
+  function applyTranslations() {
+    const dictionary = getDictionary(state.language);
+    document.querySelectorAll('button, a, label, span, strong, h1, h2, h3, p, option, div, kbd').forEach((node) => applyToNode(node, dictionary));
+  }
+
+  function restoreRussianText() {
+    if (state.language === 'ru') {
+      document.querySelectorAll('[data-lymair-original]').forEach((node) => {
+        node.textContent = node.getAttribute('data-lymair-original');
+        node.removeAttribute('data-lymair-original');
+      });
+    }
+  }
+
+  function createSwitcher() {
+    if (document.querySelector('.lym-language-switch')) return;
+    const switcher = document.createElement('div');
+    switcher.className = 'lym-language-switch';
+    switcher.setAttribute('aria-label', 'Выбор языка');
+    switcher.innerHTML = [
+      ['ru', 'RU'],
+      ['en', 'EN'],
+      ['kv', 'КОМ']
+    ].map(([value, label]) =>
+      `<button type="button" data-language="${value}" aria-label="${value === 'ru' ? 'Русский язык' : value === 'en' ? 'English' : 'Коми кыв'}">${label}</button>`
+    ).join('');
+
+    const host = document.querySelector('header.sticky > div:first-child > div.flex:last-child');
+    if (host) host.prepend(switcher);
+    else {
+      const supportRow = document.querySelector('.support-header-row');
+      if (supportRow) supportRow.appendChild(switcher);
+    }
+
+    switcher.querySelectorAll('button').forEach((button) => {
+      button.addEventListener('click', () => setLanguage(button.dataset.language));
+    });
+  }
+
+  function setLanguage(language) {
+    if (!['ru', 'en', 'kv'].includes(language)) return;
+    state.language = language;
+    localStorage.setItem('lymair-language', language);
+    document.documentElement.lang = language === 'kv' ? 'kv' : language;
+
+    document.querySelectorAll('.lym-language-switch button').forEach((button) => {
+      button.classList.toggle('is-active', button.dataset.language === language);
+      button.setAttribute('aria-pressed', String(button.dataset.language === language));
+    });
+
+    if (language === 'ru') {
+      window.location.reload();
+      return;
+    }
+    applyTranslations();
+  }
+
+  function initialize() {
+    createSwitcher();
+    document.querySelectorAll('.lym-language-switch button').forEach((button) => {
+      const active = button.dataset.language === state.language;
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+    if (state.language !== 'ru') applyTranslations();
+
+    const observer = new MutationObserver(() => {
+      if (state.language !== 'ru') applyTranslations();
+    });
+    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initialize);
+  } else {
+    initialize();
+  }
+})();
