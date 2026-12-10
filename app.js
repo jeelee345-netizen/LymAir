@@ -5,9 +5,10 @@
       passengers: 1, children: 0, gender: 'male',
       selectedFlight: { id: 'LY-011', aircraft: 'an24', from: 'SCW', to: 'VKT', dep: '08:20', arr: '10:15', dur: '1 ч 55 мин', price: 23890, gate: 'G4', boarding: '07:40' },
       tariff: 'light', tariffInfoTab: 'selected', selectedSeat: '4A',
-      passengerName: 'Алексей Морозов', birthDate: '1992-05-14', docNumber: '8714 523910',
-      phone: '+7 (912) 555-01-42', email: 'morozov@komi.ru',
+      passengerName: 'Сидоров Леонид Алексеевич', birthDate: '1992-05-14', docNumber: '8714 523910',
+      phone: '+7 (912) 555-01-42', email: 'sidorov@komi.ru',
       paymentMethod: 'sbp', checkedIn: false, fleetFilter: 'all', expandedFleetId: null, fleetLayoutChoice: { ssj100: 'ssj100_biz', e175: 'e175_biz' },
+      boardDir: 'dep', boardDate: 'today', boardAirport: 'SCW', boardHideCompleted: false, boardSort: 'asc', boardQuery: '', expandedBoardId: null, boardSpinDeg: 0,
       profileLoggedIn: false, miles: 2450,
       pastFlights: [
         { id: 'LY-013', from: 'SCW', to: 'DME', date: '18 ноя 2026', seat: '7A', tariff: 'Стандарт', milesEarned: 220 },
@@ -213,6 +214,164 @@
       });
     }
 
+
+    function updateBoardTimestamp() {
+      const el = $('boardUpdatedAt');
+      if (!el) return;
+      let nowStr = '';
+      try {
+        nowStr = new Date().toLocaleTimeString('ru-RU', { timeZone: 'Europe/Moscow', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      } catch (_) {
+        const d = new Date();
+        nowStr = [d.getHours(), d.getMinutes(), d.getSeconds()].map((n) => String(n).padStart(2, '0')).join(':');
+      }
+      el.textContent = nowStr;
+    }
+
+    function getBoardItemsForDate() {
+      return FLIGHT_BOARD_DATA.map((item) => {
+        if (state.boardDate === 'yesterday') {
+          if (item.status === 'cancelled') return { ...item };
+          return {
+            ...item,
+            status: 'arrived',
+            statusLabel: 'Прибыл',
+            actualDep: item.schedDep,
+            actualArr: item.schedArr,
+            progress: 100,
+            location: `Прибыл в ${CITIES[item.to]} (${item.to}) в ${item.schedArr}`,
+            reason: ''
+          };
+        }
+        if (state.boardDate === 'tomorrow') {
+          return {
+            ...item,
+            status: 'scheduled',
+            statusLabel: 'По расписанию',
+            actualDep: item.schedDep,
+            actualArr: item.schedArr,
+            progress: 0,
+            location: `Борт ${item.reg} запланирован в аэропорту ${CITIES[item.from]} (${item.from})`,
+            reason: ''
+          };
+        }
+        return item;
+      });
+    }
+
+    function renderFlightBoard() {
+      const ap = state.boardAirport;
+      const q = state.boardQuery.trim().toLowerCase();
+      const isArr = state.boardDir === 'arr';
+
+      document.querySelectorAll('.board-tab-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.boardDir === state.boardDir);
+      });
+      document.querySelectorAll('.board-date-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.boardDate === state.boardDate);
+      });
+
+      const hideBtn = $('boardHideCompletedBtn');
+      if (hideBtn) {
+        hideBtn.classList.toggle('on', state.boardHideCompleted);
+        hideBtn.setAttribute('aria-checked', String(state.boardHideCompleted));
+      }
+
+      const sortSel = $('boardSortSelect');
+      if (sortSel) {
+        sortSel.options[0].textContent = isArr ? 'Время прибытия по возрастанию' : 'Время отправления по возрастанию';
+        sortSel.options[1].textContent = isArr ? 'Время прибытия по убыванию' : 'Время отправления по убыванию';
+      }
+
+      let filtered = getBoardItemsForDate().filter((item) => {
+        if (ap !== 'ALL') {
+          if (!isArr && item.from !== ap) return false;
+          if (isArr && item.to !== ap) return false;
+        }
+        if (state.boardHideCompleted && item.status === 'arrived') return false;
+        if (!q) return true;
+        const hay = `${item.id} ${item.from} ${item.to} ${CITIES[item.from]} ${CITIES[item.to]} ${item.aircraft} ${item.reg}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      filtered.sort((a, b) => {
+        const ta = toMin(isArr ? a.schedArr : a.schedDep);
+        const tb = toMin(isArr ? b.schedArr : b.schedDep);
+        return state.boardSort === 'desc' ? tb - ta : ta - tb;
+      });
+
+      const container = $('boardContainer');
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="bg-white border border-[#D6E8FF] rounded-2xl p-6 text-center text-xs font-bold text-[#111827]">По выбранным параметрам рейсов нет — измените дату, аэропорт или фильтр.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map((item) => {
+        const sched = isArr ? item.schedArr : item.schedDep;
+        const actual = isArr ? item.actualArr : item.actualDep;
+        const planLabel = isArr ? 'Прибытие по плану:' : 'Отправление по плану:';
+        const factLabel = isArr
+          ? (item.status === 'arrived' ? 'Прибытие по факту:' : 'Расчётное прибытие:')
+          : (item.status === 'in_air' || item.status === 'arrived' ? 'Отправление по факту:' : 'Расчётное отправление:');
+        const isOpen = state.expandedBoardId === item.id;
+        const inFlight = item.progress > 0 && item.progress < 100;
+        const badgeText = (!isArr && item.status === 'in_air') ? 'Отправлен • в воздухе' : item.statusLabel;
+
+        return `
+          <div data-board-card="${item.id}" class="board-card">
+            <div class="flex items-start justify-between gap-3">
+              <div class="space-y-1.5 min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-sm font-extrabold text-[#111827]">${item.id}</span>
+                  <span class="board-badge badge-${item.status}">${badgeText}</span>
+                </div>
+                <div class="text-sm font-bold text-[#111827]">
+                  ${CITIES[item.from]} <span class="text-[#1D4ED8]">→</span> ${CITIES[item.to]}
+                </div>
+                <div class="text-xs text-[#64748B] space-y-0.5 pt-0.5">
+                  <div>${planLabel} <span class="font-bold text-[#111827]">${sched}</span></div>
+                  <div>${factLabel} <span class="font-bold ${item.status === 'cancelled' ? 'text-[#991B1B]' : (actual !== sched ? 'text-[#92400E]' : 'text-[#111827]')}">${actual}</span></div>
+                </div>
+              </div>
+              <svg class="board-chevron ${isOpen ? 'open' : ''} shrink-0 mt-1" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </div>
+
+            ${isOpen ? `
+              <div class="mt-3 pt-3 border-t border-[#D6E8FF] space-y-2 text-xs">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-bold text-[#111827]">${item.aircraft}</span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-[#F0F7FF] border border-[#D6E8FF] text-[#1D4ED8]">${item.reg} • Выход ${item.gate}</span>
+                </div>
+                <div class="text-[#111827]">${item.location}</div>
+                ${inFlight ? `
+                  <div class="flex items-center gap-2 pt-0.5">
+                    <span class="text-[10px] font-bold text-[#1D4ED8]">${item.from}</span>
+                    <div class="flex-1 h-1.5 bg-[#D6E8FF] rounded-full overflow-hidden">
+                      <div class="h-full bg-[#1D4ED8] rounded-full" style="width:${item.progress}%"></div>
+                    </div>
+                    <span class="text-[10px] font-bold text-[#1D4ED8]">${item.progress}%</span>
+                    <span class="text-[10px] font-bold text-[#1D4ED8]">${item.to}</span>
+                  </div>
+                ` : ''}
+                <div class="text-[11px] text-[#1D4ED8]">${item.prevLeg}</div>
+                ${item.reason ? `<div class="text-[11px] font-semibold ${item.status === 'cancelled' ? 'text-[#991B1B] bg-[#FEE2E2]/50' : 'text-[#92400E] bg-[#FEF3C7]/60'} rounded-lg px-2.5 py-1.5">Причина: ${item.reason}</div>` : ''}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('[data-board-card]').forEach((card) => {
+        card.addEventListener('click', () => {
+          const id = card.dataset.boardCard;
+          state.expandedBoardId = state.expandedBoardId === id ? null : id;
+          renderFlightBoard();
+        });
+      });
+    }
+
     function renderTariffsOverview() {
       $('tariffsOverviewGrid').innerHTML = Object.values(TARIFFS).map((t) => `
         <div class="bg-[#F0F7FF] rounded-2xl p-5 border border-[#D6E8FF] flex flex-col justify-between space-y-4">
@@ -239,7 +398,7 @@
       const tObj = TARIFFS[state.tariff] || TARIFFS.light;
       const pnr = `LYM${f.id.replace('LY-', '')}`;
       $('checkinPnrInput').value = pnr;
-      $('checkinSurnameInput').value = state.passengerName.trim().split(/\s+/).pop() || 'Морозов';
+      $('checkinSurnameInput').value = state.passengerName.trim().split(/\s+/)[0] || 'Сидоров';
       $('checkinResultBox').innerHTML = `
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
@@ -282,7 +441,7 @@
         </div>
       ` : '';
 
-      let rowsHtml = '';
+      let rowsHtml = `<div class="text-[9px] font-bold uppercase text-[#1D4ED8] text-center pb-1">▲ Нос / Кабина пилотов</div>`;
       if (cab.bizRows) {
         rowsHtml += `<div class="text-[10px] font-bold uppercase text-[#111827] text-center bg-[#111827]/10 rounded py-0.5 mb-1">Бизнес-класс (ряды 1–${cab.bizRows})</div>`;
         rowsHtml += `<div class="grid ${cab.bizGridClass} gap-1 text-center text-[10px] font-bold text-[#1D4ED8] mb-1">${cab.bizCols.map((c) => `<div>${c}</div>`).join('')}</div>`;
@@ -294,19 +453,28 @@
           }
           rowsHtml += `</div>`;
         }
-        rowsHtml += `<div class="text-[10px] font-bold uppercase text-[#1D4ED8] text-center pt-1.5">Эконом-класс</div>`;
+        rowsHtml += `<div class="text-[9px] font-bold uppercase text-[#1D4ED8] text-center border-t border-dashed border-[#93C5FD] pt-1.5 mt-1">Перегородка / Кухня</div>`;
       }
 
-      const startRow = cab.bizRows ? cab.bizRows + 1 : 1;
+      const startRow = cab.ecoRowStart || (cab.bizRows ? cab.bizRows + 1 : 1);
+      if (cab.bizRows) {
+        rowsHtml += `<div class="text-[10px] font-bold uppercase text-[#1D4ED8] text-center">Эконом-класс (ряды ${startRow}–${cab.rows})</div>`;
+      }
       rowsHtml += `<div class="grid ${cab.gridClass} gap-1 text-center text-[10px] font-bold text-[#1D4ED8] mb-1">${cab.cols.map((c) => `<div>${c}</div>`).join('')}</div>`;
       for (let r = startRow; r <= cab.rows; r++) {
+        if (cab.exitRows && cab.exitRows.includes(r)) {
+          rowsHtml += `<div class="text-[9px] font-bold uppercase text-[#009B3A] text-center bg-[#009B3A]/10 rounded py-0.5">◀ Аварийный выход (ряд ${r}) ▶</div>`;
+        }
+        const allowed = cab.rowOverrides && cab.rowOverrides[r];
         rowsHtml += `<div class="grid ${cab.gridClass} gap-1 items-center">`;
         for (const c of cab.cols) {
           if (!c) rowsHtml += `<div class="text-center text-[10px] font-bold text-[#1D4ED8]">${r}</div>`;
+          else if (allowed && !allowed.includes(c)) rowsHtml += `<div class="h-6"></div>`;
           else rowsHtml += `<div class="h-6 rounded text-[9px] font-bold flex items-center justify-center border bg-white border-[#93C5FD] text-[#111827]">${r}${c}</div>`;
         }
         rowsHtml += `</div>`;
       }
+      rowsHtml += `<div class="text-[9px] font-bold uppercase text-[#1D4ED8]/80 text-center pt-1">WC / Хвостовая часть</div>`;
 
       return `
         <div class="bg-[#F0F7FF] border border-[#D6E8FF] rounded-2xl p-3.5 space-y-2.5">
@@ -387,6 +555,7 @@
           const id = btn.dataset.fleetPick;
           if (id === 'ssj100') { state.from = 'SCW'; state.to = 'DME'; }
           else if (id === 'e175') { state.from = 'SCW'; state.to = 'SVX'; }
+          else if (id === 'e145') { state.from = 'SCW'; state.to = 'ARH'; }
           else if (id === 'an24') { state.from = 'SCW'; state.to = 'VKT'; }
           else { state.from = 'SCW'; state.to = 'PEX'; }
           $('fromSelect').value = state.from;
@@ -406,8 +575,11 @@
       let sum = 0;
       const seatExtras = [];
       legs.forEach((l) => {
-        const row = parseInt(l.seat, 10) || 4;
-        const se = (row <= 2 && !freeFront) ? 600 : 0;
+        const cab = AIRCRAFT_CABINS[l.f.aircraft || 'an24'];
+        const ecoStart = cab.ecoRowStart || 1;
+        const row = parseInt(l.seat, 10) || ecoStart;
+        const isFront = cab.bizRows ? (row <= cab.bizRows || row <= ecoStart) : (row <= 2);
+        const se = (isFront && !freeFront) ? 600 : 0;
         seatExtras.push(se);
         sum += (l.f.price + tariffExtra + se) * k;
       });
@@ -485,8 +657,22 @@
         `;
       }
 
-      if (parseInt(state[seatKey], 10) > cabin.rows || !cabin.cols.includes(state[seatKey].slice(-1)) || cabin.occupied.has(state[seatKey])) {
-        state[seatKey] = cabin.occupied.has('3A') ? '4A' : '3A';
+      const validSeats = [];
+      if (cabin.bizRows) {
+        for (let r = 1; r <= cabin.bizRows; r++) {
+          for (const c of cabin.bizCols) if (c) validSeats.push(`${r}${c}`);
+        }
+      }
+      const startRow = cabin.ecoRowStart || (cabin.bizRows ? cabin.bizRows + 1 : 1);
+      for (let r = startRow; r <= cabin.rows; r++) {
+        const allowed = cabin.rowOverrides && cabin.rowOverrides[r];
+        for (const c of cabin.cols) {
+          if (c && (!allowed || allowed.includes(c))) validSeats.push(`${r}${c}`);
+        }
+      }
+      if (!validSeats.includes(state[seatKey]) || cabin.occupied.has(state[seatKey])) {
+        const ecoPref = validSeats.find((s) => parseInt(s, 10) >= startRow && !cabin.occupied.has(s));
+        state[seatKey] = ecoPref || validSeats.find((s) => !cabin.occupied.has(s)) || validSeats[0];
       }
 
       $('seatColHeaders').className = `grid ${cabin.gridClass} gap-1.5 text-center text-[11px] font-bold text-[#1D4ED8] max-w-xs mx-auto`;
@@ -494,7 +680,8 @@
 
       let gridHtml = '';
       if (cabin.bizRows) {
-        gridHtml += `<div class="text-[10px] font-bold uppercase text-[#111827] text-center bg-[#111827]/10 rounded py-0.5 mb-1">Бизнес-класс</div>`;
+        gridHtml += `<div class="text-[10px] font-bold uppercase text-[#111827] text-center bg-[#111827]/10 rounded py-0.5 mb-1">Бизнес-класс (ряды 1–${cabin.bizRows})</div>`;
+        gridHtml += `<div class="grid ${cabin.bizGridClass} gap-1.5 text-center text-[10px] font-bold text-[#1D4ED8] mb-1">${cabin.bizCols.map((c) => `<div>${c}</div>`).join('')}</div>`;
         for (let r = 1; r <= cabin.bizRows; r++) {
           gridHtml += `<div class="grid ${cabin.bizGridClass} gap-1.5 items-center">`;
           for (const c of cabin.bizCols) {
@@ -507,13 +694,17 @@
           }
           gridHtml += `</div>`;
         }
-        gridHtml += `<div class="text-[10px] font-bold uppercase text-[#1D4ED8] text-center pt-1.5">Эконом-класс</div>`;
+        gridHtml += `<div class="text-[10px] font-bold uppercase text-[#1D4ED8] text-center border-t border-dashed border-[#93C5FD] pt-1.5 mt-1">Эконом-класс (ряды ${startRow}–${cabin.rows})</div>`;
       }
-      const startRow = cabin.bizRows ? cabin.bizRows + 1 : 1;
       for (let r = startRow; r <= cabin.rows; r++) {
+        if (cabin.exitRows && cabin.exitRows.includes(r)) {
+          gridHtml += `<div class="text-[9px] font-bold uppercase text-[#009B3A] text-center bg-[#009B3A]/10 rounded py-0.5">◀ Аварийный выход (ряд ${r}) ▶</div>`;
+        }
+        const allowed = cabin.rowOverrides && cabin.rowOverrides[r];
         gridHtml += `<div class="grid ${cabin.gridClass} gap-1.5 items-center">`;
         for (const c of cabin.cols) {
           if (!c) { gridHtml += `<div class="text-center text-[11px] font-bold text-[#1D4ED8]">${r}</div>`; continue; }
+          if (allowed && !allowed.includes(c)) { gridHtml += `<div class="h-8"></div>`; continue; }
           const code = `${r}${c}`;
           const occ = cabin.occupied.has(code);
           const sel = state[seatKey] === code;
@@ -567,7 +758,7 @@
       $('passDate').textContent = formatShortDate(leg === 'ret' ? state.returnDate : state.date);
       $('passDepTime').textContent = f.dep;
       $('passBoardingTime').textContent = f.boarding;
-      $('passPassenger').textContent = state.passengerName;
+      const _np = state.passengerName.trim().split(/\s+/); $('passPassenger').textContent = _np.length >= 2 ? `${_np[0]} ${_np[1]}` : (state.passengerName || 'Сидоров Леонид');
       $('passTariff').textContent = tObj.name;
       $('passGate').textContent = f.gate;
       $('passSeat').textContent = seat;
@@ -771,3 +962,28 @@
     renderTariffsOverview();
     renderCheckinBox();
     renderFleet();
+
+    // ---- Онлайн-табло ----
+          document.querySelectorAll('.board-tab-btn').forEach((b) => b.addEventListener('click', () => { state.boardDir = b.dataset.boardDir; state.expandedBoardId = null; renderFlightBoard(); }));
+    document.querySelectorAll('.board-date-btn').forEach((b) => b.addEventListener('click', () => { state.boardDate = b.dataset.boardDate; state.expandedBoardId = null; renderFlightBoard(); }));
+    $('boardAirportSelect').addEventListener('change', (e) => { state.boardAirport = e.target.value; renderFlightBoard(); });
+    $('boardSearchInput').addEventListener('input', (e) => { state.boardQuery = e.target.value; renderFlightBoard(); });
+    $('boardHideCompletedBtn').addEventListener('click', () => { state.boardHideCompleted = !state.boardHideCompleted; renderFlightBoard(); });
+    $('boardSortSelect').addEventListener('change', (e) => { state.boardSort = e.target.value; renderFlightBoard(); });
+    $('boardRefreshBtn').addEventListener('click', () => {
+      state.boardSpinDeg += 360;
+      const icon = $('boardRefreshIcon');
+      if (icon) {
+        icon.style.transition = 'transform 0.45s ease';
+        icon.style.transform = `rotate(${state.boardSpinDeg}deg)`;
+      }
+      FLIGHT_BOARD_DATA.forEach((item) => {
+        if (item.progress > 0 && item.progress < 97) item.progress = Math.min(97, item.progress + 1);
+      });
+      updateBoardTimestamp();
+      renderFlightBoard();
+      showToast('Онлайн-табло обновлено');
+    });
+
+    updateBoardTimestamp();
+    renderFlightBoard();
