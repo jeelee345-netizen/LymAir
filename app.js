@@ -1432,10 +1432,27 @@
       const skipBtn = $('lymSplashSkip');
       if (!splash || !fill || !plane) return;
 
+      const bgSlides = Array.from(splash.querySelectorAll('.lym-splash-bg-slide'));
+      let bgIndex = bgSlides.findIndex((slide) => slide.classList.contains('is-active'));
+      if (bgIndex < 0 && bgSlides.length) {
+        bgIndex = 0;
+        bgSlides[0].classList.add('is-active');
+      }
+      const reduceMotion = window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const bgTimer = (!reduceMotion && bgSlides.length > 1)
+        ? window.setInterval(() => {
+            bgSlides[bgIndex].classList.remove('is-active');
+            bgIndex = (bgIndex + 1) % bgSlides.length;
+            bgSlides[bgIndex].classList.add('is-active');
+          }, 1250)
+        : null;
+
       let finished = false;
       const finishSplash = () => {
         if (finished) return;
         finished = true;
+        if (bgTimer) window.clearInterval(bgTimer);
         splash.classList.add('is-done');
         setTimeout(() => splash.remove(), 600);
       };
