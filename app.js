@@ -170,7 +170,7 @@
               <div class="flex-1 px-4 flex flex-col items-center">
                 <div class="text-[11px] font-medium text-[#1D4ED8] mb-2">${dur}</div>
                 <div class="w-full h-[2px] bg-[#D6E8FF] relative">
-                  <span class="absolute left-1/2 -top-2.5 -translate-x-1/2 bg-white px-1">
+                  <span class="lym-route-icon absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 bg-white px-1">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2.2" stroke-linecap="square"><line x1="4" y1="12" x2="19" y2="12"/><polyline points="14,7 19,12 14,17"/></svg>
                   </span>
                 </div>
@@ -483,7 +483,7 @@
             </div>
 
             ${isOpen ? `
-              <div class="mt-3 pt-3 border-t border-[#D6E8FF] space-y-2 text-xs">
+              <div class="board-details-anim mt-3 pt-3 border-t border-[#D6E8FF] space-y-2 text-xs">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <span class="font-bold text-[#111827]">${item.aircraft}</span>
                   <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-[#F0F7FF] border border-[#D6E8FF] text-[#1D4ED8]">${item.reg} • Выход ${item.gate}</span>
@@ -932,7 +932,13 @@
     function openBookingModal(step) {
       $('bookingModal').classList.remove('hidden');
       [1, 2, 3].forEach((s) => {
-        $(`modalStep${s}`).classList.toggle('hidden', s !== step);
+        const stepEl = $(`modalStep${s}`);
+        stepEl.classList.toggle('hidden', s !== step);
+        if (s === step) {
+          stepEl.classList.remove('lym-step-enter');
+          void stepEl.offsetWidth;
+          stepEl.classList.add('lym-step-enter');
+        }
         $(`stepBadge${s}`).className = s === step
           ? 'px-2.5 py-1 rounded-lg bg-[#1D4ED8] text-white'
           : 'px-2.5 py-1 rounded-lg bg-[#D6E8FF] text-[#111827]';
@@ -964,6 +970,7 @@
         $('profileLoginBtn').addEventListener('click', () => {
           state.profileLoggedIn = true;
           renderProfileModal();
+          showGreetingPopup();
           showToast('Вы вошли в личный кабинет LymAir');
         });
         return;
@@ -1054,7 +1061,11 @@
     }
     $('tripOneWayBtn').addEventListener('click', () => setTripType('oneway'));
     $('tripRoundBtn').addEventListener('click', () => setTripType('round'));
+    let swapSpinDeg = 0;
     $('swapBtn').addEventListener('click', () => {
+      swapSpinDeg += 180;
+      const swapSvg = $('swapBtn').querySelector('svg');
+      if (swapSvg) swapSvg.style.transform = `rotate(${swapSpinDeg}deg)`;
       [state.from, state.to] = [state.to, state.from];
       $('fromSelect').value = state.from; $('toSelect').value = state.to;
       resetPicks();
@@ -1124,9 +1135,214 @@
       updateBoardTimestamp();
       renderFlightBoard();
       showToast('Онлайн-табло обновлено');
+    
     });
 
     updateBoardTimestamp();
     updateBoardDateLabels();
     renderFlightBoard();
     setInterval(() => { updateBoardTimestamp(); updateBoardDateLabels(); renderFlightBoard(); }, 30000);
+
+// ---- Анимации появления при скролле и рендере ----
+    function initLymAnimations() {
+      const revealSelectors = [
+        '#board-section',
+        '#tariffs-section',
+        '#news-section',
+        '#checkin-section',
+        '#fleet-section',
+        '#about-section',
+        'footer'
+      ];
+      const revealTargets = [];
+      revealSelectors.forEach((sel) => {
+        const el = document.querySelector(sel);
+        if (el) revealTargets.push(el);
+      });
+      document.querySelectorAll('#tariffsOverviewGrid > div').forEach((card, idx) => {
+        card.style.setProperty('--lym-delay', `${idx * 70}ms`);
+        revealTargets.push(card);
+      });
+
+      revealTargets.forEach((el) => el.classList.add('lym-reveal'));
+
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+        revealTargets.forEach((el) => io.observe(el));
+      } else {
+        revealTargets.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      const animateChildren = (containerId, childSelector) => {
+        const box = $(containerId);
+        if (!box) return;
+        const applyStagger = () => {
+          box.querySelectorAll(childSelector).forEach((el, idx) => {
+            if (!el.classList.contains('lym-card-enter')) {
+              el.style.setProperty('--lym-delay', `${Math.min(idx, 8) * 55}ms`);
+              el.classList.add('lym-card-enter');
+            }
+          });
+        };
+        applyStagger();
+        new MutationObserver(applyStagger).observe(box, { childList: true });
+      };
+
+      animateChildren('flightsContainer', ':scope > div');
+      animateChildren('boardList', '.board-card');
+      animateChildren('fleetGrid', ':scope > div');
+    }
+
+    initLymAnimations();
+
+
+    // ---- Заставка (превью загрузки с взлётом и посадкой самолётика) ----
+    function initSplash() {
+      const splash = $('lymSplash');
+      const fill = $('lymSplashFill');
+      const plane = $('lymSplashPlane');
+      const pct = $('lymSplashPct');
+      const status = $('lymSplashStatus');
+      const skipBtn = $('lymSplashSkip');
+      if (!splash || !fill || !plane) return;
+
+      let finished = false;
+      const finishSplash = () => {
+        if (finished) return;
+        finished = true;
+        splash.classList.add('is-done');
+        setTimeout(() => splash.remove(), 600);
+      };
+
+      if (skipBtn) skipBtn.addEventListener('click', finishSplash);
+
+      const duration = 2100;
+      const start = performance.now();
+
+      const tick = (now) => {
+        if (finished) return;
+        const raw = Math.min(1, (now - start) / duration);
+        // Smooth ease-in-out progress
+        const p = raw < 0.5 ? 2 * raw * raw : 1 - Math.pow(-2 * raw + 2, 2) / 2;
+        const percent = Math.round(p * 100);
+
+        fill.style.width = `${p * 100}%`;
+        plane.style.left = `calc(${p * 100}% - 14px)`;
+        if (pct) pct.textContent = `${percent}%`;
+
+        // Takeoff (0..0.22) -> Cruise (0.22..0.78) -> Landing (0.78..1.0)
+        let yOffset = 0;
+        let tilt = 0;
+        if (p < 0.22) {
+          const t = p / 0.22;
+          const easeOut = 1 - Math.pow(1 - t, 2);
+          yOffset = -20 * easeOut;
+          tilt = -20 * Math.sin(t * Math.PI * 0.75);
+          if (status) status.textContent = 'Взлёт из Сыктывкара…';
+        } else if (p < 0.78) {
+          const cruiseT = (p - 0.22) / 0.56;
+          yOffset = -20 - Math.sin(cruiseT * Math.PI) * 4;
+          tilt = -3 + Math.sin(cruiseT * Math.PI * 2) * 2;
+          if (status) status.textContent = 'Загрузка расписания и флота…';
+        } else {
+          const t = (p - 0.78) / 0.22;
+          const easeIn = t * t;
+          yOffset = -20 * (1 - easeIn);
+          tilt = 10 * Math.sin(t * Math.PI);
+          if (status) status.textContent = t > 0.85 ? 'Посадка завершена!' : 'Заход на посадку…';
+        }
+
+        plane.style.transform = `translateY(${yOffset.toFixed(2)}px) rotate(${tilt.toFixed(1)}deg)`;
+
+        if (raw < 1) {
+          requestAnimationFrame(tick);
+        } else {
+          plane.style.transform = 'translateY(0px) rotate(0deg)';
+          setTimeout(finishSplash, 260);
+        }
+      };
+
+      requestAnimationFrame(tick);
+      setTimeout(finishSplash, 3200);
+    }
+
+    initSplash();
+
+    // ---- Микро-анимация счётчиков и времени обновления табло ----
+    function popElement(el) {
+      if (!el) return;
+      el.classList.remove('lym-num-pop');
+      void el.offsetWidth;
+      el.classList.add('lym-num-pop');
+    }
+
+    ['paxMinus', 'paxPlus', 'childMinus', 'childPlus'].forEach((id) => {
+      const btn = $(id);
+      if (btn) btn.addEventListener('click', () => {
+        popElement($('paxCount'));
+        popElement($('childCount'));
+      });
+    });
+
+    const boardRefreshBtnEl = $('boardRefreshBtn');
+    if (boardRefreshBtnEl) {
+      boardRefreshBtnEl.addEventListener('click', () => {
+        const ts = $('boardUpdatedAt');
+        if (ts) {
+          ts.classList.remove('lym-flash');
+          void ts.offsetWidth;
+          ts.classList.add('lym-flash');
+        }
+      });
+    }
+
+    // ---- Приветствие по времени суток при входе в личный кабинет ----
+    let greetingTimer = null;
+    function getFirstName(fullName) {
+      const parts = String(fullName || '').trim().split(/\s+/).filter(Boolean);
+      if (parts.length >= 2) return parts[1];
+      return parts[0] || 'пассажир';
+    }
+
+    function getTimeOfDayGreeting() {
+      const hour = new Date().getHours();
+      if (hour >= 5 && hour < 12) return { text: 'Доброе утро', icon: '🌅' };
+      if (hour >= 12 && hour < 17) return { text: 'Добрый день', icon: '☀️' };
+      if (hour >= 17 && hour < 23) return { text: 'Добрый вечер', icon: '🌆' };
+      return { text: 'Доброй ночи', icon: '🌙' };
+    }
+
+    function showGreetingPopup() {
+      const banner = $('lymGreetingBanner');
+      const textEl = $('lymGreetingText');
+      const iconEl = $('lymGreetingIcon');
+      if (!banner || !textEl) return;
+
+      const { text, icon } = getTimeOfDayGreeting();
+      const firstName = getFirstName(state.passengerName);
+      if (iconEl) iconEl.textContent = icon;
+      textEl.textContent = `${text}, ${firstName}!`;
+
+      banner.classList.add('is-visible');
+      clearTimeout(greetingTimer);
+      greetingTimer = setTimeout(() => {
+        banner.classList.remove('is-visible');
+      }, 4500);
+    }
+
+    const greetingBannerEl = $('lymGreetingBanner');
+    if (greetingBannerEl) {
+      greetingBannerEl.addEventListener('click', () => {
+        greetingBannerEl.classList.remove('is-visible');
+        clearTimeout(greetingTimer);
+      });
+    }
+
