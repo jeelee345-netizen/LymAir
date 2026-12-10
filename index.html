@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=lymair-splash-3d-v13-20261211" />
+  <link rel="stylesheet" href="styles.css?v=lymair-splash-3d-v14-20261211" />
 </head>
 <body class="min-h-screen flex flex-col">
   <!-- Splash Screen -->
@@ -29,7 +29,7 @@
     <button id="lymSplashSkip" type="button" aria-label="Пропустить заставку">Пропустить</button>
     <div class="lym-splash-center">
       <div class="lym-splash-logo" aria-label="LymAir">
-        <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke-linecap="square" aria-hidden="true">
+        <svg width="68" height="68" viewBox="0 0 24 24" fill="none" stroke-linecap="square" aria-hidden="true">
           <g stroke="#3CB371" stroke-width="1.9">
             <line x1="12" y1="2.5" x2="12" y2="21.5"/>
             <polyline points="9.5,5.5 12,8 14.5,5.5"/>
@@ -75,7 +75,17 @@
       if (!splash) return;
       var slides = splash.querySelectorAll('.lym-splash-bg-slide');
       var index = 0;
+      var progress = document.getElementById('lymSplashPct');
+      var status = document.getElementById('lymSplashStatus');
+      var started = Date.now();
+      var finished = false;
+      var progressTimer;
+      var slideTimer;
       var finish = function () {
+        if (finished) return;
+        finished = true;
+        window.clearInterval(progressTimer);
+        window.clearInterval(slideTimer);
         splash.classList.add('is-done');
         window.setTimeout(function () {
           if (splash.parentNode) splash.parentNode.removeChild(splash);
@@ -83,12 +93,22 @@
       };
       var skip = document.getElementById('lymSplashSkip');
       if (skip) skip.addEventListener('click', finish);
-      window.setInterval(function () {
+      slideTimer = window.setInterval(function () {
         if (!splash.parentNode || splash.classList.contains('is-done') || slides.length < 2) return;
         slides[index].classList.remove('is-active');
         index = (index + 1) % slides.length;
         slides[index].classList.add('is-active');
       }, 1800);
+      progressTimer = window.setInterval(function () {
+        var amount = Math.min(100, Math.round((Date.now() - started) / 3400 * 100));
+        if (progress) progress.textContent = amount + '%';
+        if (status) {
+          status.textContent = amount < 24 ? 'Взлёт из Сыктывкара…'
+            : amount < 78 ? 'Подготовка расписания и рейсов…'
+            : amount < 96 ? 'Завершение загрузки…' : 'Готово к работе';
+        }
+        if (amount >= 100) window.clearInterval(progressTimer);
+      }, 50);
       window.setTimeout(finish, 4500);
     })();
   </script>
@@ -862,9 +882,9 @@
     </div>
   </div>
 
-  <script src="data.js?v=lymair-splash-3d-v13-20261211"></script>
-  <script src="i18n.js?v=lymair-i18n-v5"></script>
-  <script src="app.js?v=lymair-splash-3d-v13-20261211"></script>
+  <script src="data.js?v=lymair-splash-3d-v14-20261211"></script>
+  <script src="i18n.js?v=lymair-i18n-v6"></script>
+  <script src="app.js?v=lymair-splash-3d-v14-20261211"></script>
   <!-- Top Greeting Popup -->
   <div id="lymGreetingBanner" role="status" aria-live="polite" class="lym-greeting-banner">
     <span id="lymGreetingIcon" class="lym-greeting-icon" aria-hidden="true">☀️</span>
