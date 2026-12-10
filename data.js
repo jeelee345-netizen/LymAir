@@ -87,7 +87,6 @@ const CITIES = {
       { code: 'NSK', city: 'Норильск', airport: 'Алыкель', region: 'Красноярский край', group: 'Сибирь' },
       { code: 'NUX', city: 'Новый Уренгой', airport: 'Аэропорт Новый Уренгой', region: 'ЯНАО', group: 'Сибирь' },
       { code: 'OMS', city: 'Омск', airport: 'Омск-Центральный', region: 'Омская область', group: 'Сибирь' },
-      { code: 'REN', city: 'Оренбург', airport: 'Центральный', region: 'Оренбургская область', group: 'Поволжье и Урал' },
       { code: 'TOF', city: 'Томск', airport: 'Богашёво', region: 'Томская область', group: 'Сибирь' },
       { code: 'TJM', city: 'Тюмень', airport: 'Рощино', region: 'Тюменская область', group: 'Сибирь' },
       { code: 'SGC', city: 'Сургут', airport: 'Аэропорт Сургут', region: 'ХМАО — Югра', group: 'Сибирь' },
