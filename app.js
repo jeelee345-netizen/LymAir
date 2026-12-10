@@ -55,7 +55,7 @@
       const h = Math.sin(rad(la2 - la1) / 2) ** 2 + Math.cos(rad(la1)) * Math.cos(rad(la2)) * Math.sin(rad(lo2 - lo1) / 2) ** 2;
       return R * 2 * Math.asin(Math.sqrt(h));
     }
-    // Базовый тариф «Лёгкий» в одну сторону: внутри Коми — дороже за километр, магистрали — по рыночной ставке
+    // Базовый тариф в одну сторону: внутри Коми — дороже за километр, магистральные маршруты — по рыночной ставке
     function baseFare(from, to) {
       const km = distKm(from, to);
       const loc = FARE_MODEL.localAirports.includes(from) && FARE_MODEL.localAirports.includes(to);
@@ -83,7 +83,7 @@
       return [];   // прямых рейсов нет: такие маршруты строятся с пересадкой через Сыктывкар (getItineraries)
     }
 
-    // ---------- поиск: «туда» / «туда и обратно» ----------
+    // ---------- поиск: в одну сторону / в обе стороны ----------
     function flightsWord(n) {
       const a = n % 10, b = n % 100;
       if (a === 1 && b !== 11) return 'рейс';
@@ -219,22 +219,22 @@
         const retIts = getItineraries(state.to, state.from);
         const out = outIts.find((i) => i.id === state.pick.out) || null;
         const days = Math.round((new Date(`${state.returnDate}T00:00:00Z`) - new Date(`${state.date}T00:00:00Z`)) / 86400000);
-        const retOk = (r) => (out && r.startAbs + 1440 * days < out.endAbs + 60) ? 'Вылет слишком рано после прилёта рейса «туда»' : '';
+        const retOk = (r) => (out && r.startAbs + 1440 * days < out.endAbs + 60) ? 'Время вылета не позволяет выполнить требуемый интервал после рейса в пункт назначения' : '';
         const total = outIts.length + retIts.length;
         $('resultsCount').textContent = `${total} ${flightsWord(total)}`;
         const retPicked = retIts.find((r) => r.id === state.pick.ret && !retOk(r)) || null;
         if (state.pick.ret && !retPicked) state.pick.ret = null;
         const sum = out && retPicked ? Math.round((out.price + retPicked.price) * (state.passengers + state.children * 0.7)) : 0;
         container.innerHTML =
-          legHeading(`Туда: ${CITIES[state.from]} → ${CITIES[state.to]}`, formatShortDate(state.date)) +
+          legHeading(`В пункт назначения: ${CITIES[state.from]} → ${CITIES[state.to]}`, formatShortDate(state.date)) +
           hubNote(outIts) +
           outIts.map((it) => itinCardHtml(it, 'out', it.id === state.pick.out, '')).join('') +
-          legHeading(`Обратно: ${CITIES[state.to]} → ${CITIES[state.from]}`, formatShortDate(state.returnDate)) +
+          legHeading(`Обратный рейс: ${CITIES[state.to]} → ${CITIES[state.from]}`, formatShortDate(state.returnDate)) +
           retIts.map((it) => itinCardHtml(it, 'ret', it.id === state.pick.ret, retOk(it))).join('') +
           `<div class="md:col-span-2 bg-[#111827] text-white rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
              <div class="text-xs">
-               <div class="font-bold text-[#93C5FD] uppercase tracking-wider text-[10px]">Ваш выбор</div>
-               <div class="mt-1 font-bold">${out ? `Туда ${out.segs.map((x) => x.id).join(' + ')}, ${out.dep}` : 'Выберите рейс «туда»'} &nbsp;•&nbsp; ${retPicked ? `Обратно ${retPicked.segs.map((x) => x.id).join(' + ')}, ${retPicked.dep}` : 'выберите рейс «обратно»'}</div>
+               <div class="font-bold text-[#93C5FD] uppercase tracking-wider text-[10px]">Выбранный маршрут</div>
+               <div class="mt-1 font-bold">${out ? `В пункт назначения ${out.segs.map((x) => x.id).join(' + ')}, ${out.dep}` : 'Выберите рейс в пункт назначения'} &nbsp;•&nbsp; ${retPicked ? `Обратный рейс ${retPicked.segs.map((x) => x.id).join(' + ')}, ${retPicked.dep}` : 'выберите обратный рейс'}</div>
              </div>
              <div class="flex items-center gap-3">
                <div class="text-lg font-extrabold">${sum ? formatRub(sum) : '—'}</div>
@@ -741,7 +741,7 @@
       if (!el) return;
       if (state.segments.length < 2) { el.classList.add('hidden'); el.innerHTML = ''; return; }
       el.classList.remove('hidden');
-      el.innerHTML = state.segments.map((x, i) => `<button type="button" data-seg="${i}" class="leg-tab px-3 py-1.5 rounded-lg text-xs font-bold ${i === active ? 'bg-[#111827] text-white' : 'bg-[#D6E8FF] text-[#111827]'}">${x.tripLeg === 'ret' ? 'Обратно' : 'Туда'} • ${x.flight.from} → ${x.flight.to}</button>`).join('');
+      el.innerHTML = state.segments.map((x, i) => `<button type="button" data-seg="${i}" class="leg-tab px-3 py-1.5 rounded-lg text-xs font-bold ${i === active ? 'bg-[#111827] text-white' : 'bg-[#D6E8FF] text-[#111827]'}">${x.tripLeg === 'ret' ? 'Обратный рейс' : 'Рейс в пункт назначения'} • ${x.flight.from} → ${x.flight.to}</button>`).join('');
       el.querySelectorAll('.leg-tab').forEach((bt) => bt.addEventListener('click', () => onPick(parseInt(bt.dataset.seg, 10))));
     }
 
@@ -792,7 +792,7 @@
         panel.innerHTML = `
           <div class="overflow-x-auto">
             <table class="w-full text-[10px] text-left">
-              <thead><tr class="border-b border-[#D6E8FF]"><th>Услуга</th><th>Лёгкий</th><th>Стандарт</th><th>Премиум</th><th>Бизнес</th></tr></thead>
+              <thead><tr class="border-b border-[#D6E8FF]"><th>Услуга</th><th>Базовый</th><th>Расширенный</th><th>Премиум</th><th>Бизнес</th></tr></thead>
               <tbody class="divide-y divide-[#D6E8FF]/60">
                 <tr><td class="py-1 font-bold">Ручная кладь</td><td>10 кг</td><td>10 кг</td><td>10 кг</td><td>15 кг</td></tr>
                 <tr><td class="py-1 font-bold">Багаж</td><td>—</td><td>1×23 кг</td><td>1×23 кг</td><td>2×32 кг</td></tr>
@@ -986,7 +986,7 @@
       body.innerHTML = `
         <div class="bg-[#111827] text-white rounded-2xl p-4 flex items-center justify-between">
           <div>
-            <div class="text-[10px] uppercase text-[#60A5FA] font-bold">Северные мили</div>
+            <div class="text-[10px] uppercase text-[#60A5FA] font-bold">Бонусные баллы</div>
             <div class="font-display text-3xl">${milesStr}</div>
           </div>
           <div class="text-right">
