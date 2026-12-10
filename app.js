@@ -1518,8 +1518,6 @@
       setTimeout(finishSplash, 1600);
     }
 
-    initSplash();
-
     // ---- Микро-анимация счётчиков и времени обновления табло ----
     function popElement(el) {
       if (!el) return;

@@ -13,74 +13,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=lymair-fleet-top-views-v8-20261211" />
-  <script>
-    window.addEventListener('DOMContentLoaded', function () {
-      window.setTimeout(function () {
-        var splash = document.getElementById('lymSplash');
-        if (splash) splash.remove();
-      }, 5000);
-    });
-  </script>
-  
+  <link rel="stylesheet" href="styles.css?v=lymair-no-splash-v9-20261211" />
 </head>
 <body class="min-h-screen flex flex-col">
-  <!-- Splash Screen -->
-  <div id="lymSplash" role="status" aria-label="Загрузка LymAir">
-    <div class="lym-splash-background" aria-hidden="true">
-      <img class="lym-splash-bg-slide is-active" src="https://images.unsplash.com/photo-1525302220185-c387a117886e?fm=jpg&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&amp;ixlib=rb-4.1.0&amp;q=60&amp;w=2400" alt="" fetchpriority="high" decoding="async" />
-      <img class="lym-splash-bg-slide" src="https://commons.wikimedia.org/wiki/Special:FilePath/Cordon_of_the_Yugyd-Va_National_Park.jpg?width=2000" alt="" loading="eager" decoding="async" />
-      <img class="lym-splash-bg-slide" src="https://commons.wikimedia.org/wiki/Special:FilePath/Ugid_Va.jpg?width=2000" alt="" loading="eager" decoding="async" />
-      <img class="lym-splash-bg-slide" src="https://commons.wikimedia.org/wiki/Special:FilePath/%D0%AE%D0%B3%D1%8B%D0%B4-%D0%92%D0%B0.jpg?width=1800" alt="" loading="eager" decoding="async" />
-      <img class="lym-splash-bg-slide" src="https://commons.wikimedia.org/wiki/Special:FilePath/Ust-Vymsky_District,_Komi_Republic,_Russia_-_panoramio_(4).jpg?width=2000" alt="" loading="eager" decoding="async" />
-    </div>
-    <div class="lym-splash-overlay" aria-hidden="true"></div>
-    <button id="lymSplashSkip" type="button" aria-label="Пропустить заставку">Пропустить</button>
-    <div class="lym-splash-center">
-      <div class="lym-splash-logo">
-        <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke-linecap="square" aria-hidden="true">
-          <g stroke="#3CB371" stroke-width="1.9">
-            <line x1="12" y1="2.5" x2="12" y2="21.5"/>
-            <polyline points="9.5,5.5 12,8 14.5,5.5"/>
-            <polyline points="9.5,18.5 12,16 14.5,18.5"/>
-          </g>
-          <g stroke="#10243A" stroke-width="1.9" transform="rotate(60 12 12)">
-            <line x1="12" y1="2.5" x2="12" y2="21.5"/>
-            <polyline points="9.5,5.5 12,8 14.5,5.5"/>
-            <polyline points="9.5,18.5 12,16 14.5,18.5"/>
-          </g>
-          <g stroke="#3CB371" stroke-width="1.9" transform="rotate(120 12 12)">
-            <line x1="12" y1="2.5" x2="12" y2="21.5"/>
-            <polyline points="9.5,5.5 12,8 14.5,5.5"/>
-            <polyline points="9.5,18.5 12,16 14.5,18.5"/>
-          </g>
-        </svg>
-      </div>
-      <div class="lym-splash-brand">Lym<span>Air</span></div>
-      <div class="lym-splash-sub">Региональные авиалинии • Республика Коми</div>
-    </div>
-
-    <div class="lym-splash-loader">
-      <div class="lym-splash-meta">
-        <span id="lymSplashStatus">Подготовка к взлёту…</span>
-        <span id="lymSplashPct">0%</span>
-      </div>
-      <div class="lym-splash-track">
-        <div id="lymSplashFill" class="lym-splash-fill"></div>
-        <div id="lymSplashPlane" class="lym-splash-plane" aria-hidden="true">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
-          </svg>
-        </div>
-      </div>
-      <div class="lym-splash-runway">
-        <span>ВПП • СТАРТ</span>
-        <span>ПОСАДКА • ГОТОВО</span>
-      </div>
-    </div>
-  </div>
-
-
   <!-- Toast -->
   <div id="toast" class="pointer-events-none opacity-0 transition-all duration-300 fixed top-20 right-4 z-50 bg-[#111827] text-[#F0F7FF] border border-[#60A5FA]/40 rounded-2xl px-4 py-3 shadow-2xl text-xs font-medium flex items-center gap-2.5 max-w-xs">
     <span class="w-2 h-2 rounded-full bg-[#2563EB] shrink-0"></span>
@@ -850,9 +785,9 @@
     </div>
   </div>
 
-  <script src="data.js?v=lymair-fleet-top-views-v8-20261211"></script>
-  <script src="i18n.js?v=lymair-i18n-v2"></script>
-  <script src="app.js?v=lymair-fleet-top-views-v8-20261211"></script>
+  <script src="data.js?v=lymair-no-splash-v9-20261211"></script>
+  <script src="i18n.js?v=lymair-i18n-v3"></script>
+  <script src="app.js?v=lymair-no-splash-v9-20261211"></script>
   <!-- Top Greeting Popup -->
   <div id="lymGreetingBanner" role="status" aria-live="polite" class="lym-greeting-banner">
     <span id="lymGreetingIcon" class="lym-greeting-icon" aria-hidden="true">☀️</span>
