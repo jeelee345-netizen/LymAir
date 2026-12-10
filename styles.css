@@ -43,3 +43,34 @@
     .seat-btn:not(:disabled):active {
       transform: scale(0.94);
     }
+/* --- LymAir Online Board --- */
+.board-tabs { display: flex; gap: 24px; border-bottom: 1px solid #D6E8FF; }
+.board-tab-btn { position: relative; padding: 10px 4px; font-size: 14px; font-weight: 700; color: #64748B; background: none; border: none; cursor: pointer; transition: color 0.15s; }
+.board-tab-btn:hover { color: #111827; }
+.board-tab-btn.active { color: #111827; }
+.board-tab-btn.active::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; border-radius: 999px; background: #1D4ED8; }
+
+.board-date-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.board-date-btn { padding: 8px 10px; border-radius: 14px; background: #F0F7FF; border: 1px solid #D6E8FF; text-align: center; cursor: pointer; transition: all 0.15s; color: #111827; }
+.board-date-btn:hover { border-color: #1D4ED8; }
+.board-date-btn.active { background: #1D4ED8; border-color: #1D4ED8; color: #FFFFFF; }
+.board-date-btn .d-top { font-size: 11px; font-weight: 700; opacity: 0.85; }
+.board-date-btn .d-sub { font-size: 11px; font-weight: 800; margin-top: 1px; }
+
+.board-switch { position: relative; width: 42px; height: 24px; border-radius: 999px; background: #CBD5E1; border: none; cursor: pointer; transition: background 0.2s; shrink: 0; flex-shrink: 0; }
+.board-switch.on { background: #1D4ED8; }
+.board-switch-knob { position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 999px; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,0.2); transition: transform 0.2s; }
+.board-switch.on .board-switch-knob { transform: translateX(18px); }
+
+.board-card { background: #FFFFFF; border: 1px solid #D6E8FF; border-radius: 18px; padding: 14px 16px; transition: border-color 0.15s, box-shadow 0.15s; cursor: pointer; }
+.board-card:hover { border-color: #93C5FD; box-shadow: 0 4px 12px rgba(29,78,216,0.06); }
+.board-badge { display: inline-flex; align-items: center; padding: 2px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; line-height: 1.5; }
+.badge-in_air { background: #1D4ED8; color: #FFFFFF; }
+.badge-arrived { background: #009B3A; color: #FFFFFF; }
+.badge-boarding { background: #0284C7; color: #FFFFFF; }
+.badge-scheduled { background: #D6E8FF; color: #111827; }
+.badge-delayed { background: #FEF3C7; color: #92400E; border: 1px solid rgba(245,158,11,0.45); }
+.badge-rescheduled { background: #EDE9FE; color: #5B21B6; border: 1px solid rgba(139,92,246,0.45); }
+.badge-cancelled { background: #FEE2E2; color: #991B1B; border: 1px solid rgba(239,68,68,0.45); }
+.board-chevron { transition: transform 0.2s; color: #64748B; }
+.board-chevron.open { transform: rotate(180deg); color: #1D4ED8; }

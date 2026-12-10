@@ -228,35 +228,131 @@
       el.textContent = nowStr;
     }
 
-    function getBoardItemsForDate() {
-      return FLIGHT_BOARD_DATA.map((item) => {
-        if (state.boardDate === 'yesterday') {
-          if (item.status === 'cancelled') return { ...item };
-          return {
-            ...item,
-            status: 'arrived',
-            statusLabel: 'Прибыл',
-            actualDep: item.schedDep,
-            actualArr: item.schedArr,
-            progress: 100,
-            location: `Прибыл в ${CITIES[item.to]} (${item.to}) в ${item.schedArr}`,
-            reason: ''
-          };
-        }
-        if (state.boardDate === 'tomorrow') {
-          return {
-            ...item,
-            status: 'scheduled',
-            statusLabel: 'По расписанию',
-            actualDep: item.schedDep,
-            actualArr: item.schedArr,
-            progress: 0,
-            location: `Борт ${item.reg} запланирован в аэропорту ${CITIES[item.from]} (${item.from})`,
-            reason: ''
-          };
-        }
-        return item;
+    // ---------- Онлайн-табло: расписание, борта и статусы считаются из шаблонов рейсов и текущего времени ----------
+    const MSK_MS = 3 * 3600 * 1000;
+    const MONTHS_SHORT = ['Янв', 'Фев', 'Мар', 'Апр', 'Мая', 'Июн', 'Июл', 'Авг', 'Сен', 'Окт', 'Ноя', 'Дек'];
+    const BOARD_OFFSETS = { yesterday: -1, today: 0, tomorrow: 1 };
+    let BOARD_SCHEDULE = null;
+
+    function hash01(str) {                         // детерминированное «случайное» число 0..1: на один день картина стабильна
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+      h ^= h >>> 13; h = Math.imul(h, 1274126177); h ^= h >>> 16;
+      return (h >>> 0) / 4294967296;
+    }
+    function dayInfo(offset) {
+      const m = new Date(Date.now() + MSK_MS);     // «сегодня» по Москве
+      const dt = new Date(Date.UTC(m.getUTCFullYear(), m.getUTCMonth(), m.getUTCDate() + offset));
+      return { key: dt.toISOString().slice(0, 10), y: dt.getUTCFullYear(), mo: dt.getUTCMonth(), d: dt.getUTCDate() };
+    }
+    function dayLabel(offset) { const di = dayInfo(offset); return `${String(di.d).padStart(2, '0')} ${MONTHS_SHORT[di.mo]}`; }
+    function updateBoardDateLabels() {
+      Object.keys(BOARD_OFFSETS).forEach((k) => {
+        const el = document.querySelector(`.board-date-btn[data-board-date="${k}"] .d-sub`);
+        if (el) el.textContent = dayLabel(BOARD_OFFSETS[k]);
       });
+    }
+
+    // Полное суточное расписание: каждый шаблонный рейс из хаба + обратный рейс тем же бортом
+    function buildBoardSchedule() {
+      const list = [];
+      const used = {};
+      Object.keys(ROUTE_TEMPLATES).forEach((key) => {
+        const [from, to] = key.split('-');
+        ROUTE_TEMPLATES[key].forEach((f) => {
+          const tails = AIRCRAFT_TAILS[f.aircraft];
+          const n = used[f.aircraft] || 0;
+          used[f.aircraft] = n + 1;
+          const tail = tails[n % tails.length];
+          const ret = mirrorTemplate([f], to, from)[0];
+          list.push({ ...f, from, to, tail, leg: 'out', pairId: f.id });
+          list.push({ ...ret, tail, leg: 'ret', pairId: f.id });
+        });
+      });
+      return list;
+    }
+
+    function computeBoardDay(offset) {
+      if (!BOARD_SCHEDULE) BOARD_SCHEDULE = buildBoardSchedule();
+      const di = dayInfo(offset);
+      const now = Date.now();
+      const badWx = hash01(di.key + '|wx') < 0.3;  // в ~30% суток над Коми туман или метель
+      const north = ['SCW', 'UCT', 'VKT', 'PEX', 'USK', 'NNM', 'ARH'];
+      const hhmm = (ms, city) => fromMin(ms / 60000 + CITY_TZ[city] * 60);
+
+      const chains = {};
+      BOARD_SCHEDULE.forEach((f) => {
+        const [h, m] = f.dep.split(':').map(Number);
+        const depMs = Date.UTC(di.y, di.mo, di.d, h, m) - CITY_TZ[f.from] * 3600000;
+        (chains[f.tail.reg] = chains[f.tail.reg] || []).push({ f, depMs, durMin: parseDur(f.dur) });
+      });
+
+      const result = [];
+      Object.values(chains).forEach((chain) => {
+        chain.sort((a, b) => a.depMs - b.depMs);
+        let prev = null;
+        chain.forEach((it) => {
+          const f = it.f;
+          let cancelled = hash01(`${f.pairId}|${di.key}|x`) < (badWx ? 0.025 : 0.003);
+          let delay = 0, reason = '';
+          const pDelay = (badWx && (north.includes(f.from) || north.includes(f.to))) ? 0.4 : 0.10;
+          if (!cancelled && hash01(`${f.id}|${di.key}|a`) < pDelay) {
+            const steps = [15, 20, 25, 30, 40, 45, 60, 75, 90];
+            delay = steps[Math.floor(hash01(`${f.id}|${di.key}|b`) * steps.length)];
+            const list = BOARD_REASONS[badWx ? 'bad' : 'normal'];
+            reason = list[Math.floor(hash01(`${f.id}|${di.key}|c`) * list.length)];
+          }
+          let actualDep = it.depMs + delay * 60000;
+          if (prev && !prev.cancelled && prev.actualArr + 40 * 60000 > actualDep) {   // борт не успевает: задержка по цепочке
+            actualDep = prev.actualArr + 40 * 60000;
+            reason = 'Ожидание прибытия воздушного судна по предыдущему рейсу';
+          }
+          if (prev && prev.cancelled) cancelled = true;                            // борт не вылетал — обратный рейс тоже отменён
+          if (cancelled) reason = prev && prev.cancelled ? 'Рейс отменён: воздушное судно не выполнило предыдущий рейс' : (badWx ? 'Отмена по метеоусловиям: туман, видимость ниже минимума' : 'Отмена по техническим причинам');
+          const actualArr = actualDep + it.durMin * 60000;
+          const delayMin = Math.round((actualDep - it.depMs) / 60000);
+
+          const announced = now >= it.depMs - 150 * 60000;             // задержку объявляют за ~2,5 часа до вылета
+          const cancelShown = cancelled && now >= it.depMs - 360 * 60000;
+          let status, label;
+          if (cancelShown) { status = 'cancelled'; label = 'Отменён'; }
+          else if (now >= actualArr) { status = 'arrived'; label = 'Прибыл'; }
+          else if (now >= actualDep) { status = 'in_air'; label = 'В воздухе'; }
+          else if (delayMin >= 15 && announced) { status = 'delayed'; label = `Задержан на +${delayMin} мин`; }
+          else if (now >= actualDep - 40 * 60000) { status = 'boarding'; label = 'Идёт посадка'; }
+          else { status = 'scheduled'; label = 'По расписанию'; }
+
+          const progress = status === 'in_air' ? Math.min(99, Math.max(1, Math.round((now - actualDep) / (actualArr - actualDep) * 100))) : (status === 'arrived' ? 100 : 0);
+          const remain = Math.max(1, Math.round((actualArr - now) / 60000));
+          const aircraft = `${AIRCRAFT_TYPE_NAME[f.aircraft]} «${f.tail.name}»`;
+          const shown = announced || now >= actualDep;                // до объявления задержки показываем плановое время
+          const arrStr = hhmm(shown ? actualArr : it.depMs + it.durMin * 60000, f.to), depStr = hhmm(shown ? actualDep : it.depMs, f.from);
+          let location;
+          if (status === 'cancelled') location = 'Рейс отменён. Пассажирам предлагается перебронирование на ближайший рейс или возврат билета.';
+          else if (status === 'arrived') location = `Прибыл в ${CITIES[f.to]} (${f.to}) в ${arrStr}`;
+          else if (status === 'in_air') location = `В воздухе • пройдено ${progress}% пути, до ${CITIES[f.to]} осталось ~${remain} мин (посадка в ${arrStr})`;
+          else if (status === 'boarding') location = `Идёт посадка в аэропорту ${CITIES[f.from]} (${f.from}), выход ${f.gate}`;
+          else if (status === 'delayed') location = `Борт ${f.tail.reg} в аэропорту ${CITIES[f.from]} (${f.from}) • вылет ожидается в ${depStr}`;
+          else location = `Борт ${f.tail.reg} «${f.tail.name}» готовится к вылету из аэропорта ${CITIES[f.from]} (${f.from})`;
+          const prevLeg = prev
+            ? `Предыдущий рейс борта: ${prev.f.id} ${prev.f.from} → ${prev.f.to}, ${prev.cancelled ? 'отменён' : 'прибытие ' + hhmm(prev.actualArr, prev.f.to)}`
+            : 'Первый рейс борта в этих сутках';
+
+          const rec = {
+            id: f.id, from: f.from, to: f.to, aircraft, reg: f.tail.reg, gate: f.gate,
+            schedDep: f.dep, actualDep: depStr, schedArr: f.arr, actualArr: arrStr,
+            status, statusLabel: label, delayMin: shown ? delayMin : 0, progress, location, prevLeg, reason: (shown || cancelShown) ? reason : '',
+            f, actualArrMs: actualArr, cancelled
+          };
+          prev = rec;
+          result.push(rec);
+        });
+      });
+      return result;
+    }
+
+    function getBoardItemsForDate() {
+      return computeBoardDay(BOARD_OFFSETS[state.boardDate] ?? 0);
     }
 
     function renderFlightBoard() {
@@ -977,13 +1073,12 @@
         icon.style.transition = 'transform 0.45s ease';
         icon.style.transform = `rotate(${state.boardSpinDeg}deg)`;
       }
-      FLIGHT_BOARD_DATA.forEach((item) => {
-        if (item.progress > 0 && item.progress < 97) item.progress = Math.min(97, item.progress + 1);
-      });
       updateBoardTimestamp();
       renderFlightBoard();
       showToast('Онлайн-табло обновлено');
     });
 
     updateBoardTimestamp();
+    updateBoardDateLabels();
     renderFlightBoard();
+    setInterval(() => { updateBoardTimestamp(); updateBoardDateLabels(); renderFlightBoard(); }, 30000);

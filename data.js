@@ -14,12 +14,86 @@ const CITIES = {
     };
 
     const AIRCRAFT_CABINS = {
-      ssj100: { label: 'SSJ-100 «Сыктывкар» (Эконом 2+3)', shortName: 'SSJ-100', cols: ['A', 'B', '', 'C', 'D', 'E'], gridClass: 'grid-cols-6', rows: 10, occupied: new Set(['1A', '1D', '2B', '3C', '4A', '5D', '6B', '7E']) },
-      ssj100_biz: { label: 'SSJ-100 «Ухта» (Бизнес 2+2 + Эконом 2+3)', shortName: 'SSJ-100 Бизнес', bizRows: 3, bizCols: ['A', 'B', '', 'C', 'D'], bizGridClass: 'grid-cols-5', cols: ['A', 'B', '', 'C', 'D', 'E'], gridClass: 'grid-cols-6', rows: 10, occupied: new Set(['1A', '2C', '4B', '5E', '6C', '8A']) },
-      e175: { label: 'Embraer 175 «Воркута» (Эконом 2+2)', shortName: 'E175', cols: ['A', 'B', '', 'C', 'D'], gridClass: 'grid-cols-5', rows: 10, occupied: new Set(['1A', '1C', '2B', '3C', '5A', '6D', '7B']) },
-      e175_biz: { label: 'Embraer 175 «Усинск» (Бизнес 1+2 + Эконом 2+2)', shortName: 'E175 Бизнес', bizRows: 3, bizCols: ['A', '', 'B', 'C'], bizGridClass: 'grid-cols-4', cols: ['A', 'B', '', 'C', 'D'], gridClass: 'grid-cols-5', rows: 10, occupied: new Set(['1B', '2A', '4C', '5D', '7A', '8B']) },
-      an24: { label: 'Ан-24 «Печора» (2+2)', shortName: 'Ан-24', cols: ['A', 'B', '', 'C', 'D'], gridClass: 'grid-cols-5', rows: 9, occupied: new Set(['1B', '2A', '2C', '4D', '5B', '7A']) },
-      let410: { label: 'L-410 «Сосногорск» RA-67611 (1+2)', shortName: 'L-410', cols: ['A', '', 'B', 'C'], gridClass: 'grid-cols-4', rows: 7, occupied: new Set(['1B', '2A', '3C', '5B']) }
+      ssj100: {
+        label: 'SSJ-100 «Сыктывкар» (98 мест • Эконом 2+3)',
+        shortName: 'SSJ-100',
+        cols: ['A', 'C', '', 'D', 'E', 'F'],
+        gridClass: 'grid-cols-6',
+        ecoRowStart: 1,
+        rows: 20,
+        rowOverrides: { 1: ['D', 'E', 'F'] },
+        exitRows: [],
+        occupied: new Set(['1D', '2A', '3F', '4C', '5E', '6D', '8A', '10F', '12C', '14E', '17A', '19D'])
+      },
+      ssj100_biz: {
+        label: 'SSJ-100 «Ухта» (87 мест • Бизнес 2+2 + Эконом 2+3)',
+        shortName: 'SSJ-100 Бизнес',
+        bizRows: 3,
+        bizCols: ['A', 'C', '', 'D', 'F'],
+        bizGridClass: 'grid-cols-5',
+        cols: ['A', 'C', '', 'D', 'E', 'F'],
+        gridClass: 'grid-cols-6',
+        ecoRowStart: 6,
+        rows: 20,
+        exitRows: [],
+        occupied: new Set(['1A', '2F', '6C', '7E', '9A', '11D', '14F', '16C', '18E'])
+      },
+      e175: {
+        label: 'Embraer 175 «Воркута» (78 мест • Эконом 2+2)',
+        shortName: 'E175',
+        cols: ['A', 'B', '', 'C', 'D'],
+        gridClass: 'grid-cols-5',
+        ecoRowStart: 1,
+        rows: 20,
+        rowOverrides: { 1: ['C', 'D'] },
+        exitRows: [],
+        occupied: new Set(['1C', '2B', '4A', '6D', '8C', '11B', '14A', '17D', '19C'])
+      },
+      e175_biz: {
+        label: 'Embraer 175 «Усинск» (76 мест • Бизнес 1+2 + Эконом 2+2)',
+        shortName: 'E175 Бизнес',
+        bizRows: 4,
+        bizCols: ['A', '', 'C', 'D'],
+        bizGridClass: 'grid-cols-4',
+        cols: ['A', 'B', '', 'C', 'D'],
+        gridClass: 'grid-cols-5',
+        ecoRowStart: 7,
+        rows: 22,
+        exitRows: [],
+        occupied: new Set(['1C', '2A', '7B', '9D', '12A', '15C', '18B', '20D'])
+      },
+      e145: {
+        label: 'Embraer 145 «Усть-Цильма» RA-02145 (50 мест • 1+2)',
+        shortName: 'E145',
+        cols: ['A', '', 'B', 'C'],
+        gridClass: 'grid-cols-4',
+        ecoRowStart: 1,
+        rows: 17,
+        rowOverrides: { 1: ['B', 'C'] },
+        exitRows: [12],
+        occupied: new Set(['1B', '3A', '5C', '8B', '11A', '14C', '16B'])
+      },
+      an24: {
+        label: 'Ан-24 «Печора» (48 мест • 2+2)',
+        shortName: 'Ан-24',
+        cols: ['A', 'B', '', 'C', 'D'],
+        gridClass: 'grid-cols-5',
+        ecoRowStart: 1,
+        rows: 12,
+        exitRows: [],
+        occupied: new Set(['1B', '2A', '4D', '6C', '8B', '10A', '11D'])
+      },
+      let410: {
+        label: 'L-410 «Сосногорск» RA-67611 (19 мест • 1+2)',
+        shortName: 'L-410',
+        cols: ['A', '', 'B', 'C'],
+        gridClass: 'grid-cols-4',
+        ecoRowStart: 1,
+        rows: 7,
+        rowOverrides: { 7: ['A'] },
+        exitRows: [],
+        occupied: new Set(['1B', '2A', '4C', '6B'])
+      }
     };
 
     const TARIFFS = {
@@ -68,10 +142,16 @@ const CITIES = {
       ],
       'SCW-SVX': [{ id: 'LY-015', aircraft: 'e175', dep: '09:40', arr: '13:20', dur: '1 ч 40 мин', price: 6390, gate: 'G3', boarding: '09:00' }],
       'SCW-CEK': [{ id: 'LY-016', aircraft: 'e175_biz', dep: '13:15', arr: '17:10', dur: '1 ч 55 мин', price: 7590, gate: 'G2', boarding: '12:35' }],
-      'SCW-ARH': [{ id: 'LY-017', aircraft: 'e175', dep: '10:30', arr: '12:10', dur: '1 ч 40 мин', price: 5490, gate: 'B1', boarding: '09:50' }],
-      'SCW-NNM': [{ id: 'LY-018', aircraft: 'e175', dep: '12:00', arr: '13:55', dur: '1 ч 55 мин', price: 5790, gate: 'B3', boarding: '11:20' }],
-      'SCW-PKV': [{ id: 'LY-019', aircraft: 'e175', dep: '14:20', arr: '16:50', dur: '2 ч 30 мин', price: 8790, gate: 'B2', boarding: '13:40' }],
-      'UCT-LED': [{ id: 'LY-020', aircraft: 'ssj100', dep: '11:00', arr: '13:15', dur: '2 ч 15 мин', price: 8690, gate: 'B2', boarding: '10:20' }]
+      'SCW-ARH': [{ id: 'LY-017', aircraft: 'e145', dep: '10:30', arr: '12:10', dur: '1 ч 40 мин', price: 5490, gate: 'B1', boarding: '09:50' }],
+      'SCW-NNM': [{ id: 'LY-018', aircraft: 'e145', dep: '12:00', arr: '13:55', dur: '1 ч 55 мин', price: 5790, gate: 'B3', boarding: '11:20' }],
+      'SCW-PKV': [{ id: 'LY-019', aircraft: 'e175', dep: '15:10', arr: '17:40', dur: '2 ч 30 мин', price: 8790, gate: 'B2', boarding: '14:30' }],
+      'SCW-UCT': [
+        { id: 'LY-025', aircraft: 'an24', dep: '09:30', arr: '10:30', dur: '1 ч 00 мин', price: 13590, gate: 'G6', boarding: '08:50' },
+        { id: 'LY-026', aircraft: 'let410', dep: '16:10', arr: '17:10', dur: '1 ч 00 мин', price: 14390, gate: 'G3', boarding: '15:30' }
+      ],
+      'SCW-USK': [{ id: 'LY-024', aircraft: 'let410', dep: '11:30', arr: '13:20', dur: '1 ч 50 мин', price: 18790, gate: 'G8', boarding: '10:50' }],
+      'SCW-PEX': [{ id: 'LY-023', aircraft: 'let410', dep: '14:00', arr: '15:35', dur: '1 ч 35 мин', price: 17390, gate: 'G7', boarding: '13:20' }],
+      'UCT-LED': [{ id: 'LY-020', aircraft: 'ssj100_biz', dep: '11:00', arr: '13:15', dur: '2 ч 15 мин', price: 8690, gate: 'B2', boarding: '10:20' }]
     };
 
     const FLEET_DATA = [
@@ -90,10 +170,20 @@ const CITIES = {
         img: 'images/e175.jpg',
         model: 'Embraer 175', count: 2, category: 'main',
         names: '«Воркута» (RA-02175), «Усинск» (RA-02176)',
-        seats: '78 / 73 мест (Бизнес)', range: '3 700 км', speed: '870 км/ч',
+        seats: '78 / 76 мест (Бизнес)', range: '3 700 км', speed: '870 км/ч',
         routes: 'Екатеринбург, Челябинск, Архангельск, Нарьян-Мар, Псков',
         desc: 'Комфортные региональные лайнеры для вылетов за пределы Республики Коми.',
         details: 'Компоновка 2+2 без среднего кресла обеспечивает каждому пассажиру место у окна или у прохода. Оптимален для полётов на Урал и Северо-Запад.'
+      },
+      {
+        id: 'e145',
+        img: 'images/e145.jpg',
+        model: 'Embraer 145', count: 4, category: 'main',
+        names: '«Усть-Цильма» (RA-02145), «Ижма» (RA-02146), «Кослан» (RA-02147), «Троицко-Печорск» (RA-02148)',
+        seats: '50 мест (1+2)', range: '2 873 км', speed: '833 км/ч',
+        routes: 'Архангельск, Нарьян-Мар, Псков, Екатеринбург',
+        desc: 'Реактивные региональные лайнеры для быстрых межрегиональных рейсов средней дальности.',
+        details: 'Узкофюзеляжный реактивный самолёт с компоновкой 1+2 (без среднего кресла) и задним расположением двигателей для тихого салона.'
       },
       {
         id: 'an24',
@@ -134,4 +224,34 @@ const CITIES = {
       trunk: { base: 2800, perKm: 4.6 },
       eveningMarkup: 750,
       jetKmh: 780, propKmh: 420, groundMin: 25
+    };
+
+    // Борта по типам (для табло): регистрация и имя. Ключ — тип салона из AIRCRAFT_CABINS.
+    const AIRCRAFT_TYPE_NAME = {
+      ssj100: 'Sukhoi Superjet 100', ssj100_biz: 'Sukhoi Superjet 100', e175: 'Embraer 175', e175_biz: 'Embraer 175',
+      e145: 'Embraer 145', an24: 'Ан-24', let410: 'L-410'
+    };
+    const AIRCRAFT_TAILS = {
+      ssj100: [{ reg: 'RA-89140', name: 'Сыктывкар' }],
+      ssj100_biz: [{ reg: 'RA-89141', name: 'Ухта' }],
+      e175: [{ reg: 'RA-02175', name: 'Воркута' }],
+      e175_biz: [{ reg: 'RA-02176', name: 'Усинск' }],
+      e145: [{ reg: 'RA-02145', name: 'Усть-Цильма' }, { reg: 'RA-02146', name: 'Ижма' }, { reg: 'RA-02147', name: 'Кослан' }, { reg: 'RA-02148', name: 'Троицко-Печорск' }],
+      an24: [{ reg: 'RA-46511', name: 'Печора' }, { reg: 'RA-46512', name: 'Инта' }],
+      let410: [{ reg: 'RA-67611', name: 'Сосногорск' }, { reg: 'RA-67612', name: 'Емва' }, { reg: 'RA-67613', name: 'Микунь' }, { reg: 'RA-67614', name: 'Вуктыл' }]
+    };
+
+    // Причины задержек на табло: обычная смена и «плохая погода» (туман, метель)
+    const BOARD_REASONS = {
+      normal: [
+        'Противообледенительная обработка воздушного судна',
+        'Очистка перрона и взлётно-посадочной полосы от снега',
+        'Дополнительная подготовка воздушного судна к вылету'
+      ],
+      bad: [
+        'Туман: видимость на аэродроме ниже минимума',
+        'Метель и ограниченная видимость на аэродроме',
+        'Обледенение: повторная противообледенительная обработка',
+        'Метеоусловия на аэродроме назначения'
+      ]
     };
