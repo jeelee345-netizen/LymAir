@@ -13,12 +13,20 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=lymair-komi-slideshow-v5-20261211" />
+  <link rel="stylesheet" href="styles.css?v=lymair-komi-splash-v6-20261211" />
   
 </head>
 <body class="min-h-screen flex flex-col">
   <!-- Splash Screen -->
   <div id="lymSplash" role="status" aria-label="Загрузка LymAir">
+    <div class="lym-splash-background" aria-hidden="true">
+      <img class="lym-splash-bg-slide is-active" src="https://images.unsplash.com/photo-1525302220185-c387a117886e?fm=jpg&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&amp;ixlib=rb-4.1.0&amp;q=60&amp;w=2400" alt="" fetchpriority="high" decoding="async" />
+      <img class="lym-splash-bg-slide" src="https://commons.wikimedia.org/wiki/Special:FilePath/Cordon_of_the_Yugyd-Va_National_Park.jpg?width=2000" alt="" loading="eager" decoding="async" />
+      <img class="lym-splash-bg-slide" src="https://commons.wikimedia.org/wiki/Special:FilePath/Ugid_Va.jpg?width=2000" alt="" loading="eager" decoding="async" />
+      <img class="lym-splash-bg-slide" src="https://commons.wikimedia.org/wiki/Special:FilePath/%D0%AE%D0%B3%D1%8B%D0%B4-%D0%92%D0%B0.jpg?width=1800" alt="" loading="eager" decoding="async" />
+      <img class="lym-splash-bg-slide" src="https://commons.wikimedia.org/wiki/Special:FilePath/Ust-Vymsky_District,_Komi_Republic,_Russia_-_panoramio_(4).jpg?width=2000" alt="" loading="eager" decoding="async" />
+    </div>
+    <div class="lym-splash-overlay" aria-hidden="true"></div>
     <button id="lymSplashSkip" type="button" aria-label="Пропустить заставку">Пропустить</button>
     <div class="lym-splash-center">
       <div class="lym-splash-logo">
@@ -833,7 +841,7 @@
     </div>
   </div>
 
-  <script src="data.js?v=lymair-komi-slideshow-v5-20261211"></script>
+  <script src="data.js?v=lymair-komi-splash-v6-20261211"></script>
   <script src="app.js?v=lymair-board-prev-arrival-v6-20261211"></script>
   <!-- Top Greeting Popup -->
   <div id="lymGreetingBanner" role="status" aria-live="polite" class="lym-greeting-banner">
