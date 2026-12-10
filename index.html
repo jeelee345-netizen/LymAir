@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=lymair-airport-overlap-v4-20261211" />
+  <link rel="stylesheet" href="styles.css?v=lymair-komi-slideshow-v5-20261211" />
   
 </head>
 <body class="min-h-screen flex flex-col">
@@ -154,8 +154,14 @@
 
     <!-- HERO & FLIGHT SEARCH -->
     <section id="search-section" class="relative overflow-hidden text-[#F0F7FF]" style="background: linear-gradient(155deg, #111827 0%, #0F172A 50%, #1E3A8A 100%);">
-      <img src="images/hero.jpg" alt="" aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-35" />
-      <div class="pointer-events-none absolute inset-0 bg-[#0F172A]/45"></div>
+      <div class="lym-hero-slideshow" aria-hidden="true">
+        <img class="lym-hero-slide is-active" src="https://images.unsplash.com/photo-1525302220185-c387a117886e?fm=jpg&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&amp;ixlib=rb-4.1.0&amp;q=60&amp;w=3000" alt="" fetchpriority="high" decoding="async" />
+        <img class="lym-hero-slide" src="https://commons.wikimedia.org/wiki/Special:FilePath/Cordon_of_the_Yugyd-Va_National_Park.jpg?width=2400" alt="" loading="eager" decoding="async" />
+        <img class="lym-hero-slide" src="https://commons.wikimedia.org/wiki/Special:FilePath/Ugid_Va.jpg?width=2400" alt="" loading="eager" decoding="async" />
+        <img class="lym-hero-slide" src="https://commons.wikimedia.org/wiki/Special:FilePath/%D0%AE%D0%B3%D1%8B%D0%B4-%D0%92%D0%B0.jpg?width=2000" alt="" loading="eager" decoding="async" />
+        <img class="lym-hero-slide" src="https://commons.wikimedia.org/wiki/Special:FilePath/Ust-Vymsky_District,_Komi_Republic,_Russia_-_panoramio_(4).jpg?width=2400" alt="" loading="eager" decoding="async" />
+      </div>
+      <div class="lym-hero-shade" aria-hidden="true"></div>
 
       <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-8">
         <div class="max-w-2xl space-y-3">
@@ -312,6 +318,18 @@
             </button>
           </div>
         </div>
+      </div>
+      <div class="lym-hero-credit">
+        Фотографии:
+        <a href="https://unsplash.com/photos/landscape-of-forest-GWggAB8uAlA" target="_blank" rel="noopener">Vladimir Fedotov / Unsplash</a> ·
+        <a href="https://commons.wikimedia.org/wiki/File:Cordon_of_the_Yugyd-Va_National_Park.jpg" target="_blank" rel="noopener">Vsatinet / CC0</a> ·
+        <a href="https://commons.wikimedia.org/wiki/File:Ugid_Va.jpg" target="_blank" rel="noopener">Д. Цимбалистый / CC BY-SA 3.0</a> ·
+        <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">лицензия</a> ·
+        <a href="https://commons.wikimedia.org/wiki/File:Югыд-Ва.jpg" target="_blank" rel="noopener">А. Чазов / CC BY-SA 4.0</a> ·
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">лицензия</a> ·
+        <a href="https://commons.wikimedia.org/wiki/File:Ust-Vymsky_District,_Komi_Republic,_Russia_-_panoramio_(4).jpg" target="_blank" rel="noopener">Alex Sivaev / CC BY 3.0</a> ·
+        <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">лицензия</a>.
+        Изображения кадрированы для фонового слайд-шоу.
       </div>
     </section>
 
@@ -815,8 +833,8 @@
     </div>
   </div>
 
-  <script src="data.js?v=lymair-airport-overlap-v4-20261211"></script>
-  <script src="app.js?v=lymair-airport-overlap-v4-20261211"></script>
+  <script src="data.js?v=lymair-komi-slideshow-v5-20261211"></script>
+  <script src="app.js?v=lymair-komi-slideshow-v5-20261211"></script>
   <!-- Top Greeting Popup -->
   <div id="lymGreetingBanner" role="status" aria-live="polite" class="lym-greeting-banner">
     <span id="lymGreetingIcon" class="lym-greeting-icon" aria-hidden="true">☀️</span>
