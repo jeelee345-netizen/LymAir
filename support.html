@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#10243A" />
+  <meta name="description" content="Страница поддержки LymAir. Официальные каналы связи появятся здесь после запуска." />
+  <title>Поддержка — LymAir</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%88%EF%B8%8F%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=lymair-support-v1" />
+  <style>
+    .support-page { min-height: 100vh; display: flex; flex-direction: column; }
+    .support-shell { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .support-header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.94); backdrop-filter: blur(12px); border-bottom: 1px solid #E1E9F1; }
+    .support-header-row { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .support-brand { display: inline-flex; align-items: center; gap: 12px; color: #10243A; text-decoration: none; }
+    .support-mark { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid #C9DDED; border-radius: 14px; background: #EFF6FF; color: #397FB8; font-size: 24px; font-weight: 800; }
+    .support-brand-name { display: block; font: 800 22px/1 Manrope, Inter, sans-serif; letter-spacing: -.04em; }
+    .support-brand-subtitle { display: block; margin-top: 5px; color: #64768A; font-size: 11px; }
+    .support-home-link { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 0 16px; border: 1px solid #D7E3EE; border-radius: 12px; background: #fff; color: #10243A; font-size: 13px; font-weight: 700; text-decoration: none; transition: .18s ease; }
+    .support-home-link:hover { border-color: #397FB8; color: #286895; transform: translateY(-1px); }
+    .support-main { flex: 1; padding: 54px 0 72px; background: radial-gradient(ellipse at 50% 0%, rgba(210,230,248,.52), transparent 58%); }
+    .support-intro { max-width: 760px; margin: 0 auto 30px; text-align: center; }
+    .support-kicker { color: #397FB8; font-size: 11px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+    .support-title { margin-top: 12px; color: #10243A; font: 800 clamp(34px, 6vw, 56px)/1.08 Manrope, Inter, sans-serif; letter-spacing: -.055em; }
+    .support-lead { max-width: 620px; margin: 16px auto 0; color: #64768A; font-size: 16px; line-height: 1.7; }
+    .support-notice { display: flex; align-items: flex-start; gap: 14px; max-width: 780px; margin: 0 auto 42px; padding: 18px 20px; border: 1px solid #D8E5F0; border-radius: 18px; background: rgba(255,255,255,.84); box-shadow: 0 12px 36px rgba(16,36,58,.05); }
+    .support-notice-icon { flex: 0 0 34px; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 11px; background: #E8F2FB; color: #286895; font-weight: 800; }
+    .support-notice strong { display: block; color: #10243A; font-size: 14px; }
+    .support-notice p { margin-top: 4px; color: #64768A; font-size: 13px; line-height: 1.6; }
+    .channel-section { margin-top: 38px; }
+    .channel-section-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+    .channel-section h2 { color: #10243A; font: 800 22px/1.2 Manrope, Inter, sans-serif; letter-spacing: -.035em; }
+    .channel-section-note { color: #7A8B9D; font-size: 12px; }
+    .channel-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .channel-card { display: flex; align-items: center; gap: 13px; min-height: 82px; padding: 14px; border: 1px solid #E1E9F1; border-radius: 16px; background: rgba(255,255,255,.9); box-shadow: 0 5px 20px rgba(16,36,58,.035); }
+    .channel-icon { flex: 0 0 44px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 14px; background: #EDF3F8; color: #286895; font-size: 14px; font-weight: 800; letter-spacing: -.03em; }
+    .channel-icon.vk { background: #E8F1FC; color: #2787F5; }
+    .channel-icon.telegram { background: #E7F5FB; color: #168AC4; }
+    .channel-icon.ok { background: #FFF3E2; color: #E87916; }
+    .channel-icon.email { background: #EEF2F7; color: #546579; font-size: 21px; }
+    .channel-icon.gmail { background: #FFF0ED; color: #D94A3A; }
+    .channel-icon.facebook { background: #EAF0FE; color: #1877F2; font-size: 22px; }
+    .channel-icon.x { background: #F0F1F2; color: #111; font-size: 19px; }
+    .channel-icon.instagram { background: #F9EAF3; color: #B33879; font-size: 21px; }
+    .channel-icon.youtube { background: #FCEBEC; color: #E62117; }
+    .channel-icon.tiktok { background: #EAF5F5; color: #111; }
+    .channel-icon.whatsapp { background: #E8F7ED; color: #1D9B55; }
+    .channel-copy { min-width: 0; flex: 1; }
+    .channel-name { color: #10243A; font-size: 14px; font-weight: 750; }
+    .channel-description { margin-top: 3px; color: #7A8B9D; font-size: 11px; line-height: 1.4; }
+    .channel-status { flex: 0 0 auto; padding: 6px 8px; border: 1px solid #E5EAF0; border-radius: 999px; background: #F5F7FA; color: #6F7F90; font-size: 10px; font-weight: 800; }
+    .support-footer { padding: 22px 0; background: #10243A; color: #D6E8FF; }
+    .support-footer-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; font-size: 12px; }
+    .support-footer a { color: #D6E8FF; text-decoration: none; font-weight: 700; }
+    .support-footer a:hover { color: #fff; }
+    @media (max-width: 760px) {
+      .support-main { padding: 38px 0 54px; }
+      .channel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .channel-card { gap: 10px; padding: 12px; }
+      .channel-status { font-size: 9px; padding: 5px 7px; }
+    }
+    @media (max-width: 520px) {
+      .support-shell { width: min(100% - 28px, 1120px); }
+      .support-header-row { min-height: 68px; }
+      .support-brand-subtitle { font-size: 10px; }
+      .support-home-link { min-height: 38px; padding: 0 11px; font-size: 12px; }
+      .support-lead { font-size: 14px; }
+      .support-notice { padding: 15px; margin-bottom: 34px; }
+      .channel-section-heading { align-items: flex-start; flex-direction: column; gap: 5px; }
+      .channel-grid { grid-template-columns: 1fr; gap: 9px; }
+      .channel-card { min-height: 72px; }
+      .support-footer-row { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body class="support-page">
+  <header class="support-header">
+    <div class="support-shell support-header-row">
+      <a class="support-brand" href="index.html" aria-label="LymAir — главная страница">
+        <span class="support-mark" aria-hidden="true">✳</span>
+        <span>
+          <span class="support-brand-name">Lym<span style="color:#397FB8">Air</span></span>
+          <span class="support-brand-subtitle">Региональные авиалинии • Коми</span>
+        </span>
+      </a>
+      <a class="support-home-link" href="index.html"><span aria-hidden="true">←</span>&nbsp; На главную</a>
+    </div>
+    <div class="komi-flag-ribbon" aria-label="Цвета флага Республики Коми">
+      <span style="background-color:#0039A6"></span>
+      <span style="background-color:#009B3A"></span>
+      <span style="background-color:#FFFFFF"></span>
+    </div>
+  </header>
+
+  <main class="support-main">
+    <div class="support-shell">
+      <section class="support-intro" aria-labelledby="support-title">
+        <p class="support-kicker">Мы на связи</p>
+        <h1 class="support-title" id="support-title">Поддержка LymAir</h1>
+        <p class="support-lead">Выберите удобный канал связи. Официальные аккаунты и адрес службы поддержки появятся на этой странице после запуска.</p>
+      </section>
+
+      <aside class="support-notice" role="status">
+        <span class="support-notice-icon" aria-hidden="true">i</span>
+        <div>
+          <strong>Официальные каналы готовятся к запуску</strong>
+          <p>Пока все каналы помечены как «Скоро». Как только адреса и профили будут подтверждены, здесь появятся рабочие ссылки.</p>
+        </div>
+      </aside>
+
+      <section class="channel-section" aria-labelledby="russian-channels-title">
+        <div class="channel-section-heading">
+          <h2 id="russian-channels-title">Каналы в России</h2>
+          <span class="channel-section-note">Официальные страницы LymAir</span>
+        </div>
+        <div class="channel-grid">
+          <article class="channel-card" aria-label="ВКонтакте — скоро">
+            <span class="channel-icon vk" aria-hidden="true">VK</span>
+            <div class="channel-copy"><h3 class="channel-name">ВКонтакте</h3><p class="channel-description">Новости и сообщения</p></div>
+            <span class="channel-status">Скоро</span>
+          </article>
+          <article class="channel-card" aria-label="Telegram — скоро">
+            <span class="channel-icon telegram" aria-hidden="true">TG</span>
+            <div class="channel-copy"><h3 class="channel-name">Telegram</h3><p class="channel-description">Новости и поддержка</p></div>
+            <span class="channel-status">Скоро</span>
+          </article>
+          <article class="channel-card" aria-label="Одноклассники — скоро">
+            <span class="channel-icon ok" aria-hidden="true">OK</span>
+            <div class="channel-copy"><h3 class="channel-name">Одноклассники</h3><p class="channel-description">Сообщество LymAir</p></div>
+            <span class="channel-status">Скоро</span>
+          </article>
+          <article class="channel-card" aria-label="Электронная почта — скоро">
+            <span class="channel-icon email" aria-hidden="true">@</span>
+            <div class="channel-copy"><h3 class="channel-name">Электронная почта</h3><p class="channel-description">Адрес поддержки будет опубликован здесь</p></div>
+            <span class="channel-status">Скоро</span>
+          </article>
+          <article class="channel-card" aria-label="Gmail — скоро">
+            <span class="channel-icon gmail" aria-hidden="true">G</span>
+            <div class="channel-copy"><h3 class="channel-name">Gmail</h3><p class="channel-description">Почтовый канал LymAir</p></div>
+            <span class="channel-status">Скоро</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="channel-section" aria-labelledby="international-channels-title">
+        <div class="channel-section-heading">
+          <h2 id="international-channels-title">Международные каналы</h2>
+          <span class="channel-section-note">Популярные платформы</span>
+        </div>
+        <div class="channel-grid">
+          <article class="channel-card" aria-label="Facebook — скоро">
+            <span class="channel-icon facebook" aria-hidden="true">f</span>
+            <div class="channel-copy"><h3 class="channel-name">Facebook</h3><p class="channel-description">Новости и сообщения</p></div>
+            <span class="channel-status">Скоро</span>
+          </article>
+          <article class="channel-card" aria-label="X, ранее Twitter — скоро">
+            <span class="channel-icon x" aria-hidden="true">𝕏</span>
+            <div class="channel-copy"><h3 class="channel-name">X (Twitter)</h3><p class="channel-description">Обновления LymAir</p></div>
+            <span class="channel-status">Скоро</span>
+          </article>
+          <article class="channel-card" aria-label="Instagram — скоро">
+            <span class="channel-icon instagram" aria-hidden="true">◎</span>
+            <div class="channel-copy"><h3 class="channel-name">Instagram</h3><p class="channel-description">Фото и новости</p></div>
+            <span class="channel-status">Скоро</span>
+          </article>
+          <article class="channel-card" aria-label="YouTube — скоро">
+            <span class="channel-icon youtube" aria-hidden="true">▶</span>
+            <div class="channel-copy"><h3 class="channel-name">YouTube</h3><p class="channel-description">Видео о компании и рейсах</p></div>
+            <span class="channel-status">Скоро</span>
+          </article>
+          <article class="channel-card" aria-label="TikTok — скоро">
+            <span class="channel-icon tiktok" aria-hidden="true">♪</span>
+            <div class="channel-copy"><h3 class="channel-name">TikTok</h3><p class="channel-description">Видео и новости LymAir</p></div>
+            <span class="channel-status">Скоро</span>
+          </article>
+          <article class="channel-card" aria-label="WhatsApp — скоро">
+            <span class="channel-icon whatsapp" aria-hidden="true">WA</span>
+            <div class="channel-copy"><h3 class="channel-name">WhatsApp</h3><p class="channel-description">Сообщения службе поддержки</p></div>
+            <span class="channel-status">Скоро</span>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="support-footer">
+    <div class="support-shell support-footer-row">
+      <span>© LymAir • Региональные авиалинии Республики Коми</span>
+      <a href="index.html">Вернуться на главную</a>
+    </div>
+  </footer>
+</body>
+</html>

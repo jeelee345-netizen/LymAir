@@ -1302,7 +1302,6 @@
 
     $('findBookingBtn').addEventListener('click', () => { renderCheckinBox(); showToast('Бронирование найдено'); });
     document.querySelectorAll('.fleet-filter-btn').forEach((b) => b.addEventListener('click', () => { state.fleetFilter = b.dataset.fleetFilter; renderFleet(); }));
-    $('supportBtn').addEventListener('click', () => showToast('Служба поддержки LymAir работает круглосуточно'));
 
     $('closeBookingModal').addEventListener('click', () => $('bookingModal').classList.add('hidden'));
     $('tariffTabSelected').addEventListener('click', () => { state.tariffInfoTab = 'selected'; renderModalStep1(); });
