@@ -705,6 +705,7 @@
           else { state.from = 'SCW'; state.to = 'PEX'; }
           $('fromSelect').value = state.from;
           $('toSelect').value = state.to;
+          syncAirportPickers();
           renderFlights();
           document.getElementById('search-section').scrollIntoView({ behavior: 'smooth' });
         });
@@ -1030,6 +1031,194 @@
       $('profPassBtn').addEventListener('click', () => { $('profileModal').classList.add('hidden'); openBookingModal(3); });
     }
 
+    // ---- Поиск аэропортов: анимированный список с фильтром по городу, аэропорту и IATA ----
+    const airportPickerRefs = {};
+
+    function normalizeAirportQuery(value) {
+      return String(value || '').toLocaleLowerCase('ru').replace(/ё/g, 'е').trim();
+    }
+
+    function syncAirportPicker(key) {
+      const ref = airportPickerRefs[key];
+      if (!ref) return;
+      const airport = ref.airportByCode.get(ref.select.value);
+      if (!airport) return;
+      ref.cityEl.textContent = airport.city;
+      ref.metaEl.textContent = `${airport.airport} · ${airport.code}`;
+      if (!ref.panel.hidden) ref.renderOptions(ref.search.value);
+    }
+
+    function syncAirportPickers() {
+      syncAirportPicker('from');
+      syncAirportPicker('to');
+    }
+
+    function initAirportPickers() {
+      const airportList = Array.isArray(AIRPORTS) ? AIRPORTS : [];
+      const groupOrder = [
+        'Коми и Север',
+        'Москва и Северо-Запад',
+        'Поволжье и Урал',
+        'Юг и Северный Кавказ',
+        'Сибирь',
+        'Дальний Восток'
+      ];
+      const airportByCode = new Map(airportList.map((airport) => [airport.code, airport]));
+
+      const makeGroup = (container, title, records, key, ref) => {
+        if (!records.length) return;
+        const heading = document.createElement('div');
+        heading.className = 'airport-group-label';
+        heading.textContent = title;
+        container.appendChild(heading);
+
+        records.forEach((airport) => {
+          const selected = airport.code === ref.select.value;
+          const option = document.createElement('button');
+          option.type = 'button';
+          option.className = 'airport-option';
+          option.dataset.airportCode = airport.code;
+          option.setAttribute('role', 'option');
+          option.setAttribute('aria-selected', String(selected));
+
+          const main = document.createElement('span');
+          main.className = 'airport-option-main';
+          const city = document.createElement('span');
+          city.className = 'airport-option-city';
+          city.textContent = airport.city;
+          const airportName = document.createElement('span');
+          airportName.className = 'airport-option-airport';
+          airportName.textContent = `${airport.airport} · ${airport.region}`;
+          main.append(city, airportName);
+
+          const side = document.createElement('span');
+          side.className = 'airport-option-side';
+          const code = document.createElement('span');
+          code.className = 'airport-option-code';
+          code.textContent = airport.code;
+          const check = document.createElement('span');
+          check.className = 'airport-option-check';
+          check.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>';
+          side.append(code, check);
+          option.append(main, side);
+          option.addEventListener('click', () => {
+            ref.select.value = airport.code;
+            ref.select.dispatchEvent(new Event('change', { bubbles: true }));
+            ref.close();
+            ref.trigger.focus();
+          });
+          container.appendChild(option);
+        });
+      };
+
+      ['from', 'to'].forEach((key) => {
+        const select = $(`${key}Select`);
+        const picker = document.querySelector(`[data-airport-picker="${key}"]`);
+        const trigger = $(`${key}AirportTrigger`);
+        const panel = $(`${key}AirportPanel`);
+        const search = $(`${key}AirportSearch`);
+        const options = $(`${key}AirportOptions`);
+        const cityEl = $(`${key}AirportValue`);
+        const metaEl = $(`${key}AirportMeta`);
+        if (!select || !picker || !trigger || !panel || !search || !options) return;
+
+        select.innerHTML = '';
+        airportList.forEach((airport) => {
+          const option = document.createElement('option');
+          option.value = airport.code;
+          option.textContent = `${airport.city} — ${airport.airport} (${airport.code})`;
+          select.appendChild(option);
+        });
+        if (!airportByCode.has(select.value)) select.value = key === 'from' ? 'SCW' : 'VKT';
+
+        const ref = {
+          select, picker, trigger, panel, search, options, cityEl, metaEl, airportByCode,
+          close: () => {
+            panel.hidden = true;
+            picker.classList.remove('is-open');
+            trigger.setAttribute('aria-expanded', 'false');
+          },
+          renderOptions: (rawQuery) => {
+            const query = normalizeAirportQuery(rawQuery);
+            const matches = airportList.filter((airport) => {
+              const haystack = normalizeAirportQuery([
+                airport.city, airport.airport, airport.code, airport.region, airport.group
+              ].join(' '));
+              return !query || haystack.includes(query);
+            });
+
+            options.innerHTML = '';
+            if (!matches.length) {
+              const empty = document.createElement('div');
+              empty.className = 'airport-empty';
+              empty.textContent = 'Ничего не найдено. Попробуйте название города, аэропорта или трёхбуквенный код IATA.';
+              options.appendChild(empty);
+              return;
+            }
+
+            if (!query) {
+              const popular = matches.filter((airport) => airport.featured);
+              makeGroup(options, 'Популярные аэропорты', popular, key, ref);
+              const popularCodes = new Set(popular.map((airport) => airport.code));
+              groupOrder.forEach((group) => {
+                const groupItems = matches.filter((airport) => airport.group === group && !popularCodes.has(airport.code));
+                makeGroup(options, group, groupItems, key, ref);
+              });
+            } else {
+              groupOrder.forEach((group) => {
+                const groupItems = matches.filter((airport) => airport.group === group);
+                makeGroup(options, group, groupItems, key, ref);
+              });
+            }
+          }
+        };
+        airportPickerRefs[key] = ref;
+
+        trigger.addEventListener('click', () => {
+          if (!panel.hidden) {
+            ref.close();
+            return;
+          }
+          Object.keys(airportPickerRefs).forEach((otherKey) => {
+            if (otherKey !== key) airportPickerRefs[otherKey].close();
+          });
+          panel.hidden = false;
+          picker.classList.add('is-open');
+          trigger.setAttribute('aria-expanded', 'true');
+          search.value = '';
+          ref.renderOptions('');
+          requestAnimationFrame(() => search.focus());
+        });
+
+        search.addEventListener('input', () => ref.renderOptions(search.value));
+        search.addEventListener('keydown', (event) => {
+          if (event.key === 'Enter') {
+            event.preventDefault();
+            const first = options.querySelector('button[data-airport-code]');
+            if (first) first.click();
+          } else if (event.key === 'ArrowDown') {
+            event.preventDefault();
+            const first = options.querySelector('button[data-airport-code]');
+            if (first) first.focus();
+          } else if (event.key === 'Escape') {
+            ref.close();
+            trigger.focus();
+          }
+        });
+        select.addEventListener('change', () => syncAirportPicker(key));
+      });
+
+      document.addEventListener('pointerdown', (event) => {
+        Object.values(airportPickerRefs).forEach((ref) => {
+          if (!ref.picker.contains(event.target)) ref.close();
+        });
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') Object.values(airportPickerRefs).forEach((ref) => ref.close());
+      });
+      syncAirportPickers();
+    }
+
     // Event Bindings
     $('mobileMenuBtn').addEventListener('click', () => $('mobileMenu').classList.toggle('hidden'));
     document.querySelectorAll('.mobile-nav-link').forEach((a) => a.addEventListener('click', () => $('mobileMenu').classList.add('hidden')));
@@ -1068,6 +1257,7 @@
       if (swapSvg) swapSvg.style.transform = `rotate(${swapSpinDeg}deg)`;
       [state.from, state.to] = [state.to, state.from];
       $('fromSelect').value = state.from; $('toSelect').value = state.to;
+      syncAirportPickers();
       resetPicks();
       renderFlights();
     });
@@ -1080,6 +1270,7 @@
       const [from, to] = b.dataset.quick.split('-');
       state.from = from; state.to = to;
       $('fromSelect').value = from; $('toSelect').value = to;
+      syncAirportPickers();
       resetPicks();
       renderFlights();
     }));
@@ -1113,6 +1304,7 @@
     $('profileOpenBtn').addEventListener('click', () => { $('profileModal').classList.remove('hidden'); renderProfileModal(); });
     $('closeProfileModal').addEventListener('click', () => $('profileModal').classList.add('hidden'));
 
+    initAirportPickers();
     renderFlights();
     renderTariffsOverview();
     renderCheckinBox();
