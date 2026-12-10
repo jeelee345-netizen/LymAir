@@ -1418,3 +1418,18 @@ button:active:not(:disabled) {
     transition: none !important;
   }
 }
+
+
+/* Keep airport dropdowns above the results section.
+   The hero section originally had overflow:hidden, which clipped the popup. */
+#search-section {
+  position: relative !important;
+  z-index: 30 !important;
+  overflow: visible !important;
+}
+#search-section .airport-field:focus-within {
+  z-index: 60 !important;
+}
+#search-section .airport-picker-panel {
+  z-index: 120 !important;
+}
