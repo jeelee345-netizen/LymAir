@@ -1122,6 +1122,7 @@
         const metaEl = $(`${key}AirportMeta`);
         if (!select || !picker || !trigger || !panel || !search || !options) return;
 
+        const previousCode = select.value;
         select.innerHTML = '';
         airportList.forEach((airport) => {
           const option = document.createElement('option');
@@ -1129,7 +1130,7 @@
           option.textContent = `${airport.city} — ${airport.airport} (${airport.code})`;
           select.appendChild(option);
         });
-        if (!airportByCode.has(select.value)) select.value = key === 'from' ? 'SCW' : 'VKT';
+        select.value = airportByCode.has(previousCode) ? previousCode : (key === 'from' ? 'SCW' : 'VKT');
 
         const ref = {
           select, picker, trigger, panel, search, options, cityEl, metaEl, airportByCode,
