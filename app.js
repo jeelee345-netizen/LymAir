@@ -1031,6 +1031,27 @@
       $('profPassBtn').addEventListener('click', () => { $('profileModal').classList.add('hidden'); openBookingModal(3); });
     }
 
+    // ---- Фоновое слайд-шоу пейзажей Республики Коми ----
+    function initHeroSlideshow() {
+      const slides = Array.from(document.querySelectorAll('.lym-hero-slide'));
+      if (slides.length < 2) return;
+      const reduceMotion = window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduceMotion) return;
+
+      let activeIndex = slides.findIndex((slide) => slide.classList.contains('is-active'));
+      if (activeIndex < 0) {
+        activeIndex = 0;
+        slides[0].classList.add('is-active');
+      }
+
+      window.setInterval(() => {
+        slides[activeIndex].classList.remove('is-active');
+        activeIndex = (activeIndex + 1) % slides.length;
+        slides[activeIndex].classList.add('is-active');
+      }, 8000);
+    }
+
     // ---- Поиск аэропортов: анимированный список с фильтром по городу, аэропорту и IATA ----
     const airportPickerRefs = {};
 
@@ -1305,6 +1326,7 @@
     $('profileOpenBtn').addEventListener('click', () => { $('profileModal').classList.remove('hidden'); renderProfileModal(); });
     $('closeProfileModal').addEventListener('click', () => $('profileModal').classList.add('hidden'));
 
+    initHeroSlideshow();
     initAirportPickers();
     renderFlights();
     renderTariffsOverview();
