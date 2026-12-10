@@ -1433,3 +1433,80 @@ button:active:not(:disabled) {
 #search-section .airport-picker-panel {
   z-index: 120 !important;
 }
+
+
+/* LymAir hero: clean, slow landscape slideshow of the Komi Republic */
+.lym-hero-slideshow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #10243A;
+}
+.lym-hero-slide {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center 48%;
+  opacity: 0;
+  transform: scale(1.035);
+  filter: saturate(.88) contrast(1.04);
+  transition: opacity 1.8s ease-in-out, transform 8s ease-out;
+  will-change: opacity, transform;
+}
+.lym-hero-slide.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+.lym-hero-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(7,22,37,.82) 0%, rgba(10,31,49,.62) 46%, rgba(13,42,61,.28) 100%),
+    linear-gradient(0deg, rgba(7,22,37,.28) 0%, transparent 58%);
+}
+.lym-hero-credit {
+  position: absolute;
+  z-index: 3;
+  right: max(16px, calc((100vw - 1152px) / 2));
+  bottom: 10px;
+  max-width: min(940px, calc(100% - 32px));
+  color: rgba(240,247,255,.72);
+  font-size: 8px;
+  line-height: 1.55;
+  text-align: right;
+  text-shadow: 0 1px 5px rgba(0,0,0,.7);
+}
+.lym-hero-credit a {
+  color: rgba(240,247,255,.9);
+  text-decoration: underline;
+  text-decoration-color: rgba(240,247,255,.35);
+  text-underline-offset: 2px;
+}
+.lym-hero-credit a:hover { color: #fff; }
+@media (max-width: 767px) {
+  .lym-hero-slide { object-position: center center; }
+  .lym-hero-shade {
+    background:
+      linear-gradient(90deg, rgba(7,22,37,.78), rgba(10,31,49,.5)),
+      linear-gradient(0deg, rgba(7,22,37,.34), transparent 62%);
+  }
+  .lym-hero-credit {
+    left: 16px;
+    right: 16px;
+    bottom: 7px;
+    max-width: none;
+    font-size: 7px;
+    text-align: left;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lym-hero-slide { transition: none !important; transform: none !important; }
+}
