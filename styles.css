@@ -1629,6 +1629,16 @@ button:active:not(:disabled) {
 }
 
 /* 3D Komi snowflake splash logo */
+@keyframes lymSplashFailSafe {
+  0% { opacity: 1; visibility: visible; }
+  99% { opacity: 0; visibility: visible; }
+  100% { opacity: 0; visibility: hidden; pointer-events: none; }
+}
+
+#lymSplash {
+  animation: lymSplashFailSafe .55s ease 4.5s forwards;
+}
+
 @keyframes lymSplashLogoPulse {
   0%, 100% { transform: scale(1) translateZ(0); box-shadow: 0 18px 44px rgba(0,0,0,.32), 0 0 0 8px rgba(60,179,113,.14); }
   50% { transform: scale(1.075) translateZ(18px); box-shadow: 0 22px 52px rgba(0,0,0,.38), 0 0 0 13px rgba(60,179,113,.20), 0 0 32px rgba(167,243,208,.28); }
@@ -1689,6 +1699,10 @@ button:active:not(:disabled) {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  #lymSplash {
+    animation-duration: .01ms;
+  }
+
   .lym-splash-logo,
   .lym-splash-logo svg,
   .lym-splash-bg-slide {
