@@ -326,7 +326,10 @@
       const now = Date.now();
       const badWx = hash01(di.key + '|wx') < 0.3;  // в ~30% суток над Коми туман или метель
       const north = ['SCW', 'UCT', 'VKT', 'PEX', 'USK', 'NNM', 'ARH'];
-      const hhmm = (ms, city) => fromMin(ms / 60000 + CITY_TZ[city] * 60);
+      const hhmm = (ms, city) => {
+        if (!Number.isFinite(ms) || !Number.isFinite(CITY_TZ[city])) return '—';
+        return fromMin(ms / 60000 + CITY_TZ[city] * 60);
+      };
 
       const chains = {};
       BOARD_SCHEDULE.forEach((f) => {
@@ -383,7 +386,7 @@
           else if (status === 'delayed') location = `Борт ${f.tail.reg} в аэропорту ${CITIES[f.from]} (${f.from}) • вылет ожидается в ${depStr}`;
           else location = `Борт ${f.tail.reg} «${f.tail.name}» готовится к вылету из аэропорта ${CITIES[f.from]} (${f.from})`;
           const prevLeg = prev
-            ? `Предыдущий рейс борта: ${prev.f.id} ${prev.f.from} → ${prev.f.to}, ${prev.cancelled ? 'отменён' : 'прибытие ' + hhmm(prev.actualArr, prev.f.to)}`
+            ? `Предыдущий рейс борта: ${prev.f.id} ${prev.f.from} → ${prev.f.to}, ${prev.cancelled ? 'отменён' : (prev.actualArrMs > now ? 'ожидаемое прибытие ' : 'прибытие ') + hhmm(prev.actualArrMs, prev.f.to)}`
             : 'Первый рейс борта в этих сутках';
 
           const rec = {
