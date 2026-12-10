@@ -145,6 +145,7 @@ const CITIES = {
       'SCW-ARH': [{ id: 'LY-017', aircraft: 'e145', dep: '10:30', arr: '12:10', dur: '1 ч 40 мин', price: 5490, gate: 'B1', boarding: '09:50' }],
       'SCW-NNM': [{ id: 'LY-018', aircraft: 'e145', dep: '12:00', arr: '13:55', dur: '1 ч 55 мин', price: 5790, gate: 'B3', boarding: '11:20' }],
       'SCW-PKV': [{ id: 'LY-019', aircraft: 'e175', dep: '15:10', arr: '17:40', dur: '2 ч 30 мин', price: 8790, gate: 'B2', boarding: '14:30' }],
+      'SCW-LED': [{ id: 'LY-021', aircraft: 'ssj100', dep: '13:30', arr: '15:20', dur: '1 ч 50 мин', price: 7990, gate: 'G2', boarding: '12:50' }],
       'SCW-UCT': [
         { id: 'LY-025', aircraft: 'an24', dep: '09:30', arr: '10:30', dur: '1 ч 00 мин', price: 13590, gate: 'G6', boarding: '08:50' },
         { id: 'LY-026', aircraft: 'let410', dep: '16:10', arr: '17:10', dur: '1 ч 00 мин', price: 14390, gate: 'G3', boarding: '15:30' }
@@ -177,7 +178,7 @@ const CITIES = {
       },
       {
         id: 'e145',
-        img: 'images/e145.jpg',
+        img: 'e145.jpg',
         model: 'Embraer 145', count: 4, category: 'main',
         names: '«Усть-Цильма» (RA-02145), «Ижма» (RA-02146), «Кослан» (RA-02147), «Троицко-Печорск» (RA-02148)',
         seats: '50 мест (1+2)', range: '2 873 км', speed: '833 км/ч',
