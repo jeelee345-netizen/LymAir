@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=lymair-motion-news-20261211" />
+  <link rel="stylesheet" href="styles.css?v=lymair-airport-dropdown-20261211" />
   
 </head>
 <body class="min-h-screen flex flex-col">
@@ -184,9 +184,30 @@
           </div>
           <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
             <!-- From -->
-            <div class="md:col-span-3 bg-[#F0F7FF] border border-[#D6E8FF] rounded-2xl px-3.5 py-2.5">
-              <label for="fromSelect" class="block text-[10px] font-bold uppercase tracking-wider text-[#1D4ED8]">Откуда</label>
-              <select id="fromSelect" class="w-full bg-transparent text-sm font-bold text-[#111827] focus:outline-none mt-0.5 cursor-pointer">
+            <div class="md:col-span-3 airport-field bg-[#F0F7FF] border border-[#D6E8FF] rounded-2xl px-3.5 py-2.5">
+              <label id="fromAirportLabel" class="block text-[10px] font-bold uppercase tracking-wider text-[#1D4ED8]">Откуда</label>
+              <div class="airport-picker" data-airport-picker="from">
+                <button id="fromAirportTrigger" type="button" class="airport-select-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="fromAirportPanel" aria-labelledby="fromAirportLabel fromAirportValue">
+                  <span class="airport-select-copy">
+                    <strong id="fromAirportValue">Сыктывкар</strong>
+                    <small id="fromAirportMeta">Аэропорт Сыктывкар · SCW</small>
+                  </span>
+                  <span class="airport-chevron" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                  </span>
+                </button>
+                <div id="fromAirportPanel" class="airport-picker-panel" hidden>
+                  <div class="airport-picker-search">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+                    <input id="fromAirportSearch" type="search" placeholder="Город, аэропорт или код IATA" autocomplete="off" aria-label="Поиск аэропорта отправления" />
+                    <kbd>ESC</kbd>
+                  </div>
+                  <div class="airport-picker-caption">ВЫБЕРИТЕ АЭРОПОРТ</div>
+                  <div id="fromAirportOptions" class="airport-picker-options" role="listbox" aria-labelledby="fromAirportLabel"></div>
+                  <div class="airport-picker-footer"><span>Поиск по названию города, аэропорта или IATA</span><span>RU</span></div>
+                </div>
+              </div>
+              <select id="fromSelect" class="airport-native-select" tabindex="-1" aria-hidden="true">
                 <option value="SCW">Сыктывкар (SCW)</option>
                 <option value="UCT">Ухта (UCT)</option>
                 <option value="VKT">Воркута (VKT)</option>
@@ -210,9 +231,30 @@
             </div>
 
             <!-- To -->
-            <div class="md:col-span-3 bg-[#F0F7FF] border border-[#D6E8FF] rounded-2xl px-3.5 py-2.5">
-              <label for="toSelect" class="block text-[10px] font-bold uppercase tracking-wider text-[#1D4ED8]">Куда</label>
-              <select id="toSelect" class="w-full bg-transparent text-sm font-bold text-[#111827] focus:outline-none mt-0.5 cursor-pointer">
+            <div class="md:col-span-3 airport-field bg-[#F0F7FF] border border-[#D6E8FF] rounded-2xl px-3.5 py-2.5">
+              <label id="toAirportLabel" class="block text-[10px] font-bold uppercase tracking-wider text-[#1D4ED8]">Куда</label>
+              <div class="airport-picker" data-airport-picker="to">
+                <button id="toAirportTrigger" type="button" class="airport-select-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="toAirportPanel" aria-labelledby="toAirportLabel toAirportValue">
+                  <span class="airport-select-copy">
+                    <strong id="toAirportValue">Воркута</strong>
+                    <small id="toAirportMeta">Аэропорт Воркута · VKT</small>
+                  </span>
+                  <span class="airport-chevron" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                  </span>
+                </button>
+                <div id="toAirportPanel" class="airport-picker-panel" hidden>
+                  <div class="airport-picker-search">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+                    <input id="toAirportSearch" type="search" placeholder="Город, аэропорт или код IATA" autocomplete="off" aria-label="Поиск аэропорта назначения" />
+                    <kbd>ESC</kbd>
+                  </div>
+                  <div class="airport-picker-caption">ВЫБЕРИТЕ АЭРОПОРТ</div>
+                  <div id="toAirportOptions" class="airport-picker-options" role="listbox" aria-labelledby="toAirportLabel"></div>
+                  <div class="airport-picker-footer"><span>Поиск по названию города, аэропорта или IATA</span><span>RU</span></div>
+                </div>
+              </div>
+              <select id="toSelect" class="airport-native-select" tabindex="-1" aria-hidden="true">
                 <option value="VKT">Воркута (VKT)</option>
                 <option value="SCW">Сыктывкар (SCW)</option>
                 <option value="UCT">Ухта (UCT)</option>
