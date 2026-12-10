@@ -603,3 +603,20 @@ button.bg-\[\#009B3A\]:hover,
   .lym-news-facts strong { font-size: 14px; }
   .lym-news-photo-label { left: 12px; bottom: 12px; font-size: 8px; }
 }
+
+
+/* Attribution for the real Tu-204 reference photograph */
+.lym-news-photo-note {
+  margin-top: 12px;
+  color: #627789;
+  font-size: 10px;
+  line-height: 1.65;
+}
+.lym-news-photo-note a {
+  color: #287A50;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: rgba(40,122,80,.35);
+  text-underline-offset: 2px;
+}
+.lym-news-photo-note a:hover { color: #174D34; }
