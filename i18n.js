@@ -215,10 +215,9 @@
       'Йитам Коми Республиса каръяс Россиысь ыджыд каръяскӧд. Удобнӧй авиалётъяс ӧдвавысь да сайӧ.',
     'В одну сторону': 'Ӧтпырся',
     'В обе стороны': 'Мӧдӧдчӧм да бергӧдчӧм',
-    'Дата вылета': 'Лыддьӧм лун',
     'Дата возвращения': 'Бергӧдчӧм лун',
     'Откуда': 'Кытысь',
-    'Куда': 'Кытысь',
+    'Куда': 'Кытчӧ',
     'Взрослые': 'Ыджыд йӧз',
     'Дети': 'Челядь',
     'Найти рейсы': 'Рейсъяс корсьны',
@@ -236,7 +235,7 @@
     'Прилёт': 'Сюрем',
     'Сегодня': 'Талун',
     'Вчера': 'Тӧрыт',
-    'Завтра': 'Война',
+    'Завтра': 'Аски',
     'Аэропорт': 'Аэропорт',
     'Все аэропорты': 'Став аэропортъяс',
     'Скрыть совершённые рейсы': 'Пӧртӧм рейсъяс дзебны',
@@ -261,7 +260,7 @@
     'Зарегистрируйтесь на рейс заранее, выберите удобное место в салоне и получите электронный посадочный талон с QR-кодом.':
       'Рейс вылын водзын регистрируйся, салонын удобнӧй важӧн бӧрйы да QR-кодӧн электроннӧй посадочнӧй талон босьт.',
     'Код брони (PNR)': 'Бронь код (PNR)',
-    'Фамилия пассажителя': 'Пассажир фамилия',
+    'Фамилия пассажира': 'Пассажир фамилия',
     'Найти и зарегистрироваться': 'Корсьны да регистрируйтчыны',
     'НОВОСТИ ФЛОТА · LYMAIR': 'ФЛОТ НОВОСТЬЯС · LYMAIR',
     'Размещение подтверждено': 'Заказын эскӧдӧма',
@@ -309,7 +308,9 @@
     savedLanguage = 'ru';
   }
 
-  const state = { language: savedLanguage };
+  const state = { language: ['ru', 'en', 'kv'].includes(savedLanguage) ? savedLanguage : 'ru' };
+  const originals = new WeakMap();
+  const selector = 'button, a, label, span, strong, h1, h2, h3, p, option, div, kbd, img, input, textarea';
 
   function getDictionary(language) {
     if (language === 'en') return Object.assign({}, cityTranslations.en, translations.en);
@@ -319,29 +320,35 @@
 
   function applyToNode(node, dictionary) {
     if (!node || node.nodeType !== Node.ELEMENT_NODE) return;
-    const original = node.textContent.replace(/\s+/g, ' ').trim();
-    if (node.children.length === 0 && original && dictionary[original]) {
-      node.textContent = dictionary[original];
+    let values = originals.get(node);
+    if (!values) {
+      values = {};
+      originals.set(node, values);
     }
 
+    function translateValue(key, value, write) {
+      if (!value) return;
+      let entry = values[key];
+      if (!entry || value !== entry.rendered) {
+        entry = values[key] = { original: value, rendered: value };
+      }
+      const translated = dictionary[entry.original.replace(/\s+/g, ' ').trim()] || entry.original;
+      entry.rendered = translated;
+      if (value !== translated) write(translated);
+    }
+
+    if (node.children.length === 0) {
+      translateValue('text', node.textContent, (value) => { node.textContent = value; });
+    }
     ['placeholder', 'title', 'aria-label', 'alt'].forEach((attribute) => {
-      const value = node.getAttribute(attribute);
-      if (value && dictionary[value]) node.setAttribute(attribute, dictionary[value]);
+      translateValue(attribute, node.getAttribute(attribute), (value) => node.setAttribute(attribute, value));
     });
   }
 
-  function applyTranslations() {
+  function applyTranslations(root = document) {
     const dictionary = getDictionary(state.language);
-    document.querySelectorAll('button, a, label, span, strong, h1, h2, h3, p, option, div, kbd, img').forEach((node) => applyToNode(node, dictionary));
-  }
-
-  function restoreRussianText() {
-    if (state.language === 'ru') {
-      document.querySelectorAll('[data-lymair-original]').forEach((node) => {
-        node.textContent = node.getAttribute('data-lymair-original');
-        node.removeAttribute('data-lymair-original');
-      });
-    }
+    if (root.nodeType === Node.ELEMENT_NODE && root.matches(selector)) applyToNode(root, dictionary);
+    root.querySelectorAll(selector).forEach((node) => applyToNode(node, dictionary));
   }
 
   function createSwitcher() {
@@ -382,10 +389,6 @@
       button.setAttribute('aria-pressed', String(button.dataset.language === language));
     });
 
-    if (language === 'ru') {
-      window.location.reload();
-      return;
-    }
     applyTranslations();
   }
 
@@ -396,10 +399,18 @@
       button.classList.toggle('is-active', active);
       button.setAttribute('aria-pressed', String(active));
     });
+    document.documentElement.lang = state.language;
     if (state.language !== 'ru') applyTranslations();
 
-    const observer = new MutationObserver(() => {
-      if (state.language !== 'ru') applyTranslations();
+    const observer = new MutationObserver((mutations) => {
+      if (state.language === 'ru') return;
+      mutations.forEach((mutation) => {
+        if (mutation.target.nodeType === Node.TEXT_NODE) {
+          if (mutation.target.parentElement) applyTranslations(mutation.target.parentElement);
+        } else {
+          applyTranslations(mutation.target);
+        }
+      });
     });
     observer.observe(document.body, { childList: true, subtree: true, characterData: true });
   }
