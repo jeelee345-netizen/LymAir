@@ -928,12 +928,12 @@ button:active:not(:disabled) {
   width: 78px;
   height: 78px;
   border-radius: 22px;
-  background: linear-gradient(145deg, #E0FFFF, #F8FFFF);
-  border: 2px solid rgba(60, 179, 113, 0.6);
+  background: linear-gradient(145deg, #173B58, #10243A);
+  border: 2px solid rgba(168, 232, 250, 0.62);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.32), 0 0 0 8px rgba(60, 179, 113, 0.14);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.32), 0 0 0 8px rgba(168, 232, 250, 0.14);
   margin-bottom: 18px;
 }
 
@@ -1115,11 +1115,11 @@ button:active:not(:disabled) {
 @keyframes lymSnowflakeGlow {
   0%, 100% {
     opacity: 0.85;
-    filter: drop-shadow(0 0 2px rgba(60, 179, 113, 0.25));
+    filter: drop-shadow(0 0 2px rgba(168, 232, 250, 0.25));
   }
   50% {
     opacity: 1;
-    filter: drop-shadow(0 0 8px rgba(60, 179, 113, 0.75));
+    filter: drop-shadow(0 0 8px rgba(168, 232, 250, 0.75));
   }
 }
 
@@ -1571,7 +1571,7 @@ button:active:not(:disabled) {
   text-shadow: 0 2px 9px rgba(0,0,0,.4);
 }
 .lym-splash-logo {
-  box-shadow: 0 18px 44px rgba(0,0,0,.34), 0 0 0 8px rgba(60,179,113,.16);
+  box-shadow: 0 18px 44px rgba(0,0,0,.34), 0 0 0 8px rgba(168,232,250,.16);
 }
 #lymSplashSkip {
   background: rgba(8,24,39,.44);
@@ -1653,16 +1653,16 @@ button:active:not(:disabled) {
   z-index: 0;
   inset: 0;
   border-radius: inherit;
-  border: 1px solid rgba(93, 220, 159, .7);
+  border: 1px solid rgba(168, 232, 250, .7);
   background: transparent;
-  box-shadow: 0 0 20px 8px rgba(93, 220, 159, .5);
+  box-shadow: 0 0 20px 8px rgba(168, 232, 250, .5);
   filter: blur(2px);
   opacity: .38;
   pointer-events: none;
   animation: lymSplashGlowPulse 2.2s ease-in-out infinite;
 }
 
-.lym-splash-logo svg {
+.lym-splash-logo img {
   position: relative;
   z-index: 1;
   width: 68px;
@@ -1707,11 +1707,11 @@ button:active:not(:disabled) {
 @media (max-width: 640px) {
   .lym-splash-logo {
     width: 96px;
-    height: 96px;
-    border-radius: 28%;
+  height: 96px;
+  border-radius: 28%;
   }
 
-  .lym-splash-logo svg {
+  .lym-splash-logo img {
     width: 58px;
     height: 58px;
   }
@@ -1728,7 +1728,7 @@ button:active:not(:disabled) {
 
   .lym-splash-logo,
   .lym-splash-logo::before,
-  .lym-splash-logo svg,
+  .lym-splash-logo img,
   .lym-splash-bg-slide,
   .lym-splash-fill,
   .lym-splash-plane {
@@ -2107,4 +2107,20 @@ select:focus-visible {
 .fleet-aircraft-image.is-visible { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
   .fleet-aircraft-frame, .fleet-aircraft-image { transition: none !important; }
+}
+
+
+/* Shared aircraft-tail snowflake brand mark in the header */
+.lym-brand-mark {
+  background: linear-gradient(145deg, #173B58, #10243A);
+  border: 1px solid rgba(168, 232, 250, .62);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .04);
+}
+.lym-brand-mark img {
+  display: block;
+}
+
+header a > .lym-brand-mark {
+  background: linear-gradient(145deg, #173B58, #10243A) !important;
+  border-color: rgba(168, 232, 250, .62) !important;
 }

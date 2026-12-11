@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" role="img" aria-label="LymAir snowflake">
+  <g stroke="#F0F7FF" stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.55">
+    <line x1="12" y1="2.25" x2="12" y2="21.75" />
+    <line x1="3.55" y1="7.125" x2="20.45" y2="16.875" />
+    <line x1="3.55" y1="16.875" x2="20.45" y2="7.125" />
+  </g>
+  <g stroke="#A8E8FA" stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.35">
+    <g>
+      <path d="M12 5.9 9.35 3.65M12 5.9l2.65-2.25M12 8.45 9.35 6.2M12 8.45l2.65-2.25" />
+      <path d="M12 18.1 9.35 20.35M12 18.1l2.65 2.25M12 15.55 9.35 17.8M12 15.55l2.65 2.25" />
+    </g>
+    <g transform="rotate(60 12 12)">
+      <path d="M12 5.9 9.35 3.65M12 5.9l2.65-2.25M12 8.45 9.35 6.2M12 8.45l2.65-2.25" />
+      <path d="M12 18.1 9.35 20.35M12 18.1l2.65 2.25M12 15.55 9.35 17.8M12 15.55l2.65 2.25" />
+    </g>
+    <g transform="rotate(120 12 12)">
+      <path d="M12 5.9 9.35 3.65M12 5.9l2.65-2.25M12 8.45 9.35 6.2M12 8.45l2.65-2.25" />
+      <path d="M12 18.1 9.35 20.35M12 18.1l2.65 2.25M12 15.55 9.35 17.8M12 15.55l2.65 2.25" />
+    </g>
+  </g>
+  <circle cx="12" cy="12" r="1.15" fill="#F0F7FF" />
+</svg>
