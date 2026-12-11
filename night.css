@@ -14,6 +14,9 @@
 .lym-theme-toggle:hover { background: #e5f4eb; }
 .lym-theme-toggle:focus-visible { outline: 3px solid #3cb371; outline-offset: 3px; }
 .lym-theme-sun { display: none; }
+.lym-service-icon { color: #17684d; }
+[data-theme="dark"] .lym-service-icon { color: #a4e7bf; }
+[data-theme="dark"] #about-section .lym-service-icon-box { background: #29473f !important; }
 [data-theme="dark"] .lym-theme-moon { display: none; }
 [data-theme="dark"] .lym-theme-sun { display: inline; }
 
