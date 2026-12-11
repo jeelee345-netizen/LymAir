@@ -84,11 +84,11 @@
       'The airline announces an order for one Tu-204 aircraft.',
     'Познакомиться с флотом': 'Explore the fleet',
     'НАШ ФЛОТ': 'OUR FLEET',
-    '14 воздушных судов в единой ливрее, названных в честь городов Республики Коми':
-      '14 aircraft in a unified livery, named after cities of the Komi Republic',
-    'Все (14)': 'All (14)',
+    '20 воздушных судов в единой ливрее, названных в честь городов Республики Коми':
+      '20 aircraft in a unified livery, named after cities of the Komi Republic',
+    'Все (20)': 'All (20)',
     'По Коми (6)': 'Komi (6)',
-    'За пределы (8)': 'International (8)',
+    'За пределы (14)': 'International (14)',
     'О КОМПАНИИ LYMAIR': 'ABOUT LYMAIR',
     'Базовый аэропорт: Сыктывкар (SCW)': 'Home airport: Syktyvkar (SCW)',
     'СЕРВИС НА БОРТУ': 'IN-FLIGHT SERVICE',

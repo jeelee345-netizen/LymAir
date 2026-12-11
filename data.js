@@ -39,6 +39,7 @@ const CITIES = {
       { code: 'VKO', city: 'Москва', airport: 'Внуково', region: 'Московская область', group: 'Москва и Северо-Запад' },
       { code: 'ZIA', city: 'Жуковский', airport: 'Жуковский', region: 'Московская область', group: 'Москва и Северо-Запад' },
       { code: 'LED', city: 'Санкт-Петербург', airport: 'Пулково', region: 'Ленинградская область', group: 'Москва и Северо-Запад', featured: true },
+      { code: 'KGD', city: 'Калининград', airport: 'Храброво', region: 'Калининградская область', group: 'Москва и Северо-Запад' },
       { code: 'PKV', city: 'Псков', airport: 'Кресты', region: 'Псковская область', group: 'Москва и Северо-Запад' },
       { code: 'IWA', city: 'Иваново', airport: 'Южный', region: 'Ивановская область', group: 'Москва и Северо-Запад' },
       { code: 'KMW', city: 'Кострома', airport: 'Сокеркино', region: 'Костромская область', group: 'Москва и Северо-Запад' },
@@ -47,6 +48,7 @@ const CITIES = {
       { code: 'PES', city: 'Петрозаводск', airport: 'Бесовец', region: 'Республика Карелия', group: 'Москва и Северо-Запад' },
       { code: 'CEE', city: 'Череповец', airport: 'Аэропорт Череповец', region: 'Вологодская область', group: 'Москва и Северо-Запад' },
 
+      { code: 'PEE', city: 'Пермь', airport: 'Большое Савино', region: 'Пермский край', group: 'Поволжье и Урал' },
       { code: 'KZN', city: 'Казань', airport: 'Казань', region: 'Республика Татарстан', group: 'Поволжье и Урал', featured: true },
       { code: 'SVX', city: 'Екатеринбург', airport: 'Кольцово', region: 'Свердловская область', group: 'Поволжье и Урал', featured: true },
       { code: 'CEK', city: 'Челябинск', airport: 'Баландино', region: 'Челябинская область', group: 'Поволжье и Урал' },
@@ -225,37 +227,58 @@ const CITIES = {
 
     const ROUTE_TEMPLATES = {
       'SCW-VKT': [
-        { id: 'LY-011', aircraft: 'an24', dep: '08:20', arr: '10:15', dur: '1 ч 55 мин', price: 23890, gate: 'G4', boarding: '07:40' },
-        { id: 'LY-012', aircraft: 'let410', dep: '17:45', arr: '20:10', dur: '2 ч 25 мин', price: 24990, gate: 'G2', boarding: '17:05' }
+        { id: 'LY-011', aircraft: 'an24', reg: 'RA-46511', dep: '08:20', arr: '10:15', dur: '1 ч 55 мин', price: 23890, gate: 'G4', boarding: '07:40' },
+        { id: 'LY-012', aircraft: 'let410', reg: 'RA-67611', dep: '17:45', arr: '20:10', dur: '2 ч 25 мин', price: 24990, gate: 'G2', boarding: '17:05' }
       ],
       'SCW-DME': [
-        { id: 'LY-013', aircraft: 'ssj100', dep: '07:10', arr: '09:05', dur: '1 ч 55 мин', price: 7390, gate: 'G1', boarding: '06:30' },
-        { id: 'LY-014', aircraft: 'ssj100_biz', dep: '19:30', arr: '21:25', dur: '1 ч 55 мин', price: 8290, gate: 'G5', boarding: '18:50' }
+        { id: 'LY-013', aircraft: 'ssj100', reg: 'RA-89140', dep: '07:10', arr: '09:05', dur: '1 ч 55 мин', price: 7390, gate: 'G1', boarding: '06:30' },
+        { id: 'LY-014', aircraft: 'ssj100_biz', reg: 'RA-89141', dep: '18:30', arr: '20:25', dur: '1 ч 55 мин', price: 8290, gate: 'G5', boarding: '17:50' }
       ],
-      'SCW-SVX': [{ id: 'LY-015', aircraft: 'e175', dep: '09:40', arr: '13:20', dur: '1 ч 40 мин', price: 6390, gate: 'G3', boarding: '09:00' }],
-      'SCW-CEK': [{ id: 'LY-016', aircraft: 'e175_biz', dep: '13:15', arr: '17:10', dur: '1 ч 55 мин', price: 7590, gate: 'G2', boarding: '12:35' }],
-      'SCW-ARH': [{ id: 'LY-017', aircraft: 'e145', dep: '10:30', arr: '12:10', dur: '1 ч 40 мин', price: 5490, gate: 'B1', boarding: '09:50' }],
-      'SCW-NNM': [{ id: 'LY-018', aircraft: 'e145', dep: '12:00', arr: '13:55', dur: '1 ч 55 мин', price: 5790, gate: 'B3', boarding: '11:20' }],
-      'SCW-PKV': [{ id: 'LY-019', aircraft: 'e175', dep: '15:10', arr: '17:40', dur: '2 ч 30 мин', price: 8790, gate: 'B2', boarding: '14:30' }],
-      'SCW-LED': [{ id: 'LY-021', aircraft: 'ssj100', dep: '13:30', arr: '15:20', dur: '1 ч 50 мин', price: 7990, gate: 'G2', boarding: '12:50' }],
+      'SCW-SVX': [{ id: 'LY-015', aircraft: 'e175', reg: 'RA-02175', dep: '09:40', arr: '13:20', dur: '1 ч 40 мин', price: 6390, gate: 'G3', boarding: '09:00' }],
+      'SCW-CEK': [{ id: 'LY-016', aircraft: 'e175_biz', reg: 'RA-02176', dep: '13:15', arr: '17:10', dur: '1 ч 55 мин', price: 7590, gate: 'G2', boarding: '12:35' }],
+      'SCW-ARH': [{ id: 'LY-017', aircraft: 'e145', reg: 'RA-02145', dep: '10:30', arr: '12:10', dur: '1 ч 40 мин', price: 5490, gate: 'B1', boarding: '09:50' }],
+      'SCW-NNM': [{ id: 'LY-018', aircraft: 'e145', reg: 'RA-02146', dep: '12:00', arr: '13:55', dur: '1 ч 55 мин', price: 5790, gate: 'B3', boarding: '11:20' }],
+      'SCW-PKV': [{ id: 'LY-019', aircraft: 'e175', reg: 'RA-02175', dep: '15:10', arr: '17:40', dur: '2 ч 30 мин', price: 8790, gate: 'B2', boarding: '14:30' }],
+      'SCW-LED': [{ id: 'LY-021', aircraft: 'ssj100', reg: 'RA-89140', dep: '13:30', arr: '15:20', dur: '1 ч 50 мин', price: 7990, gate: 'G2', boarding: '12:50' }],
       'SCW-UCT': [
-        { id: 'LY-025', aircraft: 'an24', dep: '09:30', arr: '10:30', dur: '1 ч 00 мин', price: 13590, gate: 'G6', boarding: '08:50' },
-        { id: 'LY-026', aircraft: 'let410', dep: '16:10', arr: '17:10', dur: '1 ч 00 мин', price: 14390, gate: 'G3', boarding: '15:30' }
+        { id: 'LY-025', aircraft: 'an24', reg: 'RA-46512', dep: '09:30', arr: '10:30', dur: '1 ч 00 мин', price: 13590, gate: 'G6', boarding: '08:50' },
+        { id: 'LY-026', aircraft: 'let410', reg: 'RA-67612', dep: '16:10', arr: '17:10', dur: '1 ч 00 мин', price: 14390, gate: 'G3', boarding: '15:30' }
       ],
-      'SCW-USK': [{ id: 'LY-024', aircraft: 'let410', dep: '11:30', arr: '13:20', dur: '1 ч 50 мин', price: 18790, gate: 'G8', boarding: '10:50' }],
-      'SCW-PEX': [{ id: 'LY-023', aircraft: 'let410', dep: '14:00', arr: '15:35', dur: '1 ч 35 мин', price: 17390, gate: 'G7', boarding: '13:20' }],
-      'UCT-LED': [{ id: 'LY-020', aircraft: 'ssj100_biz', dep: '11:00', arr: '13:15', dur: '2 ч 15 мин', price: 8690, gate: 'B2', boarding: '10:20' }]
+      'SCW-USK': [{ id: 'LY-024', aircraft: 'let410', reg: 'RA-67613', dep: '11:30', arr: '13:20', dur: '1 ч 50 мин', price: 18790, gate: 'G8', boarding: '10:50' }],
+      'SCW-PEX': [{ id: 'LY-023', aircraft: 'let410', reg: 'RA-67614', dep: '14:00', arr: '15:35', dur: '1 ч 35 мин', price: 17390, gate: 'G7', boarding: '13:20' }],
+      'UCT-LED': [{ id: 'LY-020', aircraft: 'ssj100_biz', reg: 'RA-89141', dep: '11:00', arr: '13:15', dur: '2 ч 15 мин', price: 8690, gate: 'B2', boarding: '10:20' }],
+      'SCW-AER': [{ id: 'LY-027', aircraft: 'ssj100', reg: 'RA-89142', dep: '08:10', arr: '11:20', dur: '3 ч 10 мин', price: 12590, gate: 'G2', boarding: '07:30' }],
+      'SCW-KRR': [{ id: 'LY-028', aircraft: 'ssj100', reg: 'RA-89143', dep: '15:00', arr: '18:00', dur: '3 ч 00 мин', price: 11890, gate: 'G3', boarding: '14:20' }],
+      'SCW-SVO': [{ id: 'LY-029', aircraft: 'ssj100', reg: 'RA-89142', dep: '17:30', arr: '19:10', dur: '1 ч 40 мин', price: 7490, gate: 'G4', boarding: '16:50' }],
+      'SCW-KGD': [{ id: 'LY-030', aircraft: 'ssj100', reg: 'RA-89143', dep: '06:30', arr: '08:20', dur: '2 ч 50 мин', price: 11490, gate: 'G5', boarding: '05:50' }],
+      'VKT-DME': [{ id: 'LY-031', aircraft: 'ssj100', reg: 'RA-89144', dep: '06:30', arr: '09:20', dur: '2 ч 50 мин', price: 11490, gate: 'G6', boarding: '05:50' }],
+      'UCT-DME': [{ id: 'LY-032', aircraft: 'ssj100', reg: 'RA-89144', dep: '15:00', arr: '17:00', dur: '2 ч 00 мин', price: 8590, gate: 'G7', boarding: '14:20' }],
+      'SCW-KZN': [{ id: 'LY-033', aircraft: 'e175', reg: 'RA-02177', dep: '08:00', arr: '09:15', dur: '1 ч 15 мин', price: 5890, gate: 'G8', boarding: '07:20' }],
+      'SCW-UFA': [{ id: 'LY-034', aircraft: 'e175', reg: 'RA-02177', dep: '13:00', arr: '16:30', dur: '1 ч 30 мин', price: 6590, gate: 'G9', boarding: '12:20' }],
+      'SCW-KUF': [{ id: 'LY-035', aircraft: 'e175_biz', reg: 'RA-02176', dep: '07:30', arr: '10:05', dur: '1 ч 35 мин', price: 7790, gate: 'G1', boarding: '06:50' }],
+      'SCW-PEE': [{ id: 'LY-036', aircraft: 'e145', reg: 'RA-02147', dep: '07:30', arr: '10:35', dur: '1 ч 05 мин', price: 5090, gate: 'G2', boarding: '06:50' }],
+      'SCW-GOJ': [{ id: 'LY-037', aircraft: 'e145', reg: 'RA-02147', dep: '13:30', arr: '14:50', dur: '1 ч 20 мин', price: 6090, gate: 'G3', boarding: '12:50' }],
+      'SCW-MMK': [{ id: 'LY-038', aircraft: 'e145', reg: 'RA-02148', dep: '08:30', arr: '10:25', dur: '1 ч 55 мин', price: 7990, gate: 'G4', boarding: '07:50' }],
+      'SCW-VGD': [{ id: 'LY-039', aircraft: 'e145', reg: 'RA-02148', dep: '15:00', arr: '16:15', dur: '1 ч 15 мин', price: 5790, gate: 'G5', boarding: '14:20' }],
+      'SCW-SLY': [{ id: 'LY-040', aircraft: 'e145', reg: 'RA-02149', dep: '09:30', arr: '13:05', dur: '1 ч 35 мин', price: 7090, gate: 'G6', boarding: '08:50' }],
+      'SCW-SGC': [{ id: 'LY-041', aircraft: 'e145', reg: 'RA-02149', dep: '15:00', arr: '18:55', dur: '1 ч 55 мин', price: 8190, gate: 'G7', boarding: '14:20' }],
+      'SCW-TJM': [{ id: 'LY-042', aircraft: 'e145', reg: 'RA-02150', dep: '08:00', arr: '11:40', dur: '1 ч 40 мин', price: 7090, gate: 'G8', boarding: '07:20' }],
+      'SCW-NUX': [{ id: 'LY-043', aircraft: 'e145', reg: 'RA-02150', dep: '13:30', arr: '17:40', dur: '2 ч 10 мин', price: 8890, gate: 'G9', boarding: '12:50' }],
+      'SCW-KVX': [{ id: 'LY-044', aircraft: 'let410', reg: 'RA-67611', dep: '11:00', arr: '12:15', dur: '1 ч 15 мин', price: 4990, gate: 'G1', boarding: '10:20' }]
     };
+
+    // Сеть: аэропорты, из которых/в которые есть рейсы (выбор в поиске ограничен ими)
+    const NETWORK_CODES = new Set(Object.keys(ROUTE_TEMPLATES).flatMap((k) => k.split('-')));
 
     const FLEET_DATA = [
       {
         id: 'ssj100',
         img: 'images/ssj100.jpg',
         topImg: 'images/fleet-top/ssj100-top.webp',
-        model: 'Sukhoi Superjet 100', count: 2, category: 'main',
-        names: '«Сыктывкар» (RA-89140), «Ухта» (RA-89141)',
+        model: 'Sukhoi Superjet 100', count: 5, category: 'main',
+        names: '«Сыктывкар» (RA-89140), «Ухта» (RA-89141), «Княжпогост» (RA-89142), «Визинга» (RA-89143), «Усть-Кулом» (RA-89144)',
         seats: '98 / 87 мест (Бизнес)', range: '3 048 км', speed: '840 км/ч',
-        routes: 'Москва (Домодедово), С.-Петербург',
+        routes: 'Москва (Домодедово, Шереметьево), С.-Петербург, Сочи, Краснодар, Калининград',
         desc: 'Магистральные самолёты для межрегиональных рейсов за пределы республики.',
         details: 'Современный ближнемагистральный лайнер с просторным салоном, увеличенными багажными полками и низким уровнем шума. Выполняет рейсы в Москву (Домодедово) и Санкт-Петербург.'
       },
@@ -263,10 +286,10 @@ const CITIES = {
         id: 'e175',
         img: 'images/e175.jpg',
         topImg: 'images/fleet-top/e175-top.webp',
-        model: 'Embraer 175', count: 2, category: 'main',
-        names: '«Воркута» (RA-02175), «Усинск» (RA-02176)',
+        model: 'Embraer 175', count: 3, category: 'main',
+        names: '«Воркута» (RA-02175), «Усинск» (RA-02176), «Сысола» (RA-02177)',
         seats: '78 / 76 мест (Бизнес)', range: '3 700 км', speed: '870 км/ч',
-        routes: 'Екатеринбург, Челябинск, Архангельск, Нарьян-Мар, Псков',
+        routes: 'Екатеринбург, Челябинск, Казань, Уфа, Самара, Псков',
         desc: 'Комфортные региональные лайнеры для вылетов за пределы Республики Коми.',
         details: 'Компоновка 2+2 без среднего кресла обеспечивает каждому пассажиру место у окна или у прохода. Оптимален для полётов на Урал и Северо-Запад.'
       },
@@ -274,10 +297,10 @@ const CITIES = {
         id: 'e145',
         img: 'e145.jpg',
         topImg: 'images/fleet-top/e145-top.webp',
-        model: 'Embraer 145', count: 4, category: 'main',
-        names: '«Усть-Цильма» (RA-02145), «Ижма» (RA-02146), «Кослан» (RA-02147), «Троицко-Печорск» (RA-02148)',
+        model: 'Embraer 145', count: 6, category: 'main',
+        names: '«Усть-Цильма» (RA-02145), «Ижма» (RA-02146), «Кослан» (RA-02147), «Троицко-Печорск» (RA-02148), «Койгородок» (RA-02149), «Объячево» (RA-02150)',
         seats: '50 мест (1+2)', range: '2 873 км', speed: '833 км/ч',
-        routes: 'Архангельск, Нарьян-Мар, Псков, Екатеринбург',
+        routes: 'Архангельск, Нарьян-Мар, Мурманск, Пермь, Н. Новгород, Вологда, Салехард, Сургут, Тюмень, Новый Уренгой',
         desc: 'Реактивные региональные самолёты для межрегиональных рейсов средней дальности.',
         details: 'Узкофюзеляжный реактивный самолёт с компоновкой 1+2 (без среднего кресла) и задним расположением двигателей для тихого салона.'
       },
@@ -299,7 +322,7 @@ const CITIES = {
         model: 'L-410 (Let 410)', count: 4, category: 'regional',
         names: '«Сосногорск» (RA-67611), «Емва» (RA-67612), «Микунь» (RA-67613), «Вуктыл» (RA-67614)',
         seats: '19 мест (1+2)', range: '1 520 км', speed: '405 км/ч',
-        routes: 'Полёты по республике и короткие ВПП',
+        routes: 'Усинск, Печора, Ухта, Киров и короткие ВПП',
         desc: 'Маневренные самолёты для местных воздушных линий Республики Коми.',
         details: 'Компактный двухмоторный самолёт с широкими окнами и компоновкой 1+2, способный садиться на небольшие аэродромы и грунтовые полосы.'
       }
@@ -356,11 +379,11 @@ const CITIES = {
       e145: 'Embraer 145', an24: 'Ан-24', let410: 'L-410'
     };
     const AIRCRAFT_TAILS = {
-      ssj100: [{ reg: 'RA-89140', name: 'Сыктывкар' }],
+      ssj100: [{ reg: 'RA-89140', name: 'Сыктывкар' }, { reg: 'RA-89142', name: 'Княжпогост' }, { reg: 'RA-89143', name: 'Визинга' }, { reg: 'RA-89144', name: 'Усть-Кулом' }],
       ssj100_biz: [{ reg: 'RA-89141', name: 'Ухта' }],
-      e175: [{ reg: 'RA-02175', name: 'Воркута' }],
+      e175: [{ reg: 'RA-02175', name: 'Воркута' }, { reg: 'RA-02177', name: 'Сысола' }],
       e175_biz: [{ reg: 'RA-02176', name: 'Усинск' }],
-      e145: [{ reg: 'RA-02145', name: 'Усть-Цильма' }, { reg: 'RA-02146', name: 'Ижма' }, { reg: 'RA-02147', name: 'Кослан' }, { reg: 'RA-02148', name: 'Троицко-Печорск' }],
+      e145: [{ reg: 'RA-02145', name: 'Усть-Цильма' }, { reg: 'RA-02146', name: 'Ижма' }, { reg: 'RA-02147', name: 'Кослан' }, { reg: 'RA-02148', name: 'Троицко-Печорск' }, { reg: 'RA-02149', name: 'Койгородок' }, { reg: 'RA-02150', name: 'Объячево' }],
       an24: [{ reg: 'RA-46511', name: 'Печора' }, { reg: 'RA-46512', name: 'Инта' }],
       let410: [{ reg: 'RA-67611', name: 'Сосногорск' }, { reg: 'RA-67612', name: 'Емва' }, { reg: 'RA-67613', name: 'Микунь' }, { reg: 'RA-67614', name: 'Вуктыл' }]
     };

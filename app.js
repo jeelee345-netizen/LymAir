@@ -311,7 +311,7 @@
           const tails = AIRCRAFT_TAILS[f.aircraft];
           const n = used[f.aircraft] || 0;
           used[f.aircraft] = n + 1;
-          const tail = tails[n % tails.length];
+          const tail = (f.reg && tails.find((t) => t.reg === f.reg)) || tails[n % tails.length];
           const ret = mirrorTemplate([f], to, from)[0];
           list.push({ ...f, from, to, tail, leg: 'out', pairId: f.id });
           list.push({ ...ret, tail, leg: 'ret', pairId: f.id });
@@ -325,7 +325,7 @@
       const di = dayInfo(offset);
       const now = Date.now();
       const badWx = hash01(di.key + '|wx') < 0.3;  // в ~30% суток над Коми туман или метель
-      const north = ['SCW', 'UCT', 'VKT', 'PEX', 'USK', 'NNM', 'ARH'];
+      const north = ['SCW', 'UCT', 'VKT', 'PEX', 'USK', 'NNM', 'ARH', 'MMK', 'SLY', 'NUX', 'SGC'];
       const hhmm = (ms, city) => {
         if (!Number.isFinite(ms) || !Number.isFinite(CITY_TZ[city])) return '—';
         return fromMin(ms / 60000 + CITY_TZ[city] * 60);
@@ -1088,7 +1088,7 @@
     }
 
     function initAirportPickers() {
-      const airportList = Array.isArray(AIRPORTS) ? AIRPORTS : [];
+      const airportList = (Array.isArray(AIRPORTS) ? AIRPORTS : []).filter((airport) => NETWORK_CODES.has(airport.code));
       const groupOrder = [
         'Коми и Север',
         'Москва и Северо-Запад',
@@ -1340,6 +1340,17 @@
 
     initHeroSlideshow();
     initAirportPickers();
+
+    // список аэропортов на табло строится по сети маршрутов
+    (function initBoardAirports() {
+      const sel = $('boardAirportSelect');
+      if (!sel) return;
+      const codes = [...NETWORK_CODES];
+      const label = (c) => `${(AIRPORTS.find((a) => a.code === c) || {}).city || CITIES[c]} (${c})`;
+      const rest = codes.filter((c) => c !== 'SCW').sort((x, y) => label(x).localeCompare(label(y), 'ru'));
+      sel.innerHTML = `<option value="ALL">Все аэропорты (${codes.length})</option>` +
+        ['SCW', ...rest].map((c) => `<option value="${c}"${c === 'SCW' ? ' selected' : ''}>${label(c)}</option>`).join('');
+    })();
     renderFlights();
     renderTariffsOverview();
     renderCheckinBox();
