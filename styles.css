@@ -1090,7 +1090,7 @@ button:active:not(:disabled) {
   animation: lymPop 0.26s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.seat-btn.bg-\[\#1D4ED8\] {
+.seat-btn.lym-seat-selected {
   animation: lymPop 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -2101,10 +2101,15 @@ select:focus-visible {
   max-width: none;
   object-fit: contain;
   opacity: 0;
-  transition: opacity .32s ease;
+  transition: opacity .32s ease, transform .55s cubic-bezier(.22, 1, .36, 1);
 }
 .fleet-aircraft-image-side { object-fit: cover; }
 .fleet-aircraft-image.is-visible { opacity: 1; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .fleet-aircraft-frame:hover .fleet-aircraft-image.is-visible {
+    transform: scale(1.035) translateX(1%) rotate(-1deg);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .fleet-aircraft-frame, .fleet-aircraft-image { transition: none !important; }
 }

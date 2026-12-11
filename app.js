@@ -171,7 +171,7 @@
                 <div class="text-[11px] font-medium text-[#1D4ED8] mb-2">${dur}</div>
                 <div class="w-full h-[2px] bg-[#D6E8FF] relative">
                   <span class="lym-route-icon absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 bg-white px-1">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2.2" stroke-linecap="square"><line x1="4" y1="12" x2="19" y2="12"/><polyline points="14,7 19,12 14,17"/></svg>
+                    <svg class="lym-route-plane" width="17" height="17" viewBox="0 0 24 24" fill="#1D4ED8" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" transform="rotate(90 12 12)"/></svg>
                   </span>
                 </div>
               </div>
@@ -198,7 +198,7 @@
         : '';
     }
 
-    function renderFlights() {
+    function renderFlights(animateRoute = false) {
       const container = $('flightsContainer');
       const outIts = getItineraries(state.from, state.to);
       if (state.from === state.to) {
@@ -248,6 +248,10 @@
         });
       }
 
+      if (animateRoute) {
+        container.querySelectorAll('.lym-route-plane').forEach((plane) => plane.classList.add('is-traveling'));
+      }
+
       container.querySelectorAll('.choose-flight-btn:not(:disabled)').forEach((btn) => {
         btn.addEventListener('click', () => {
           const leg = btn.dataset.leg;
@@ -281,6 +285,8 @@
     const MONTHS_SHORT = ['Янв', 'Фев', 'Мар', 'Апр', 'Мая', 'Июн', 'Июл', 'Авг', 'Сен', 'Окт', 'Ноя', 'Дек'];
     const BOARD_OFFSETS = { yesterday: -1, today: 0, tomorrow: 1 };
     let BOARD_SCHEDULE = null;
+    let boardStatusDate = null;
+    const previousBoardStatuses = new Map();
 
     function hash01(str) {                         // детерминированное «случайное» число 0..1: на один день картина стабильна
       let h = 2166136261;
@@ -411,6 +417,17 @@
       const q = state.boardQuery.trim().toLowerCase();
       const isArr = state.boardDir === 'arr';
       const boardItems = getBoardItemsForDate();
+      const currentDate = dayInfo(BOARD_OFFSETS[state.boardDate] ?? 0).key;
+      if (boardStatusDate !== currentDate) {
+        previousBoardStatuses.clear();
+        boardStatusDate = currentDate;
+      }
+      const changedStatuses = new Set();
+      boardItems.forEach((item) => {
+        const previous = previousBoardStatuses.get(item.id);
+        if (previous !== undefined && previous !== item.status) changedStatuses.add(item.id);
+        previousBoardStatuses.set(item.id, item.status);
+      });
       const matchesAirport = (item) => ap === 'ALL' || (isArr ? item.to === ap : item.from === ap);
 
       document.querySelectorAll('.board-tab-btn').forEach((btn) => {
@@ -495,7 +512,7 @@
               <div class="board-card-route">
                 <div class="board-card-identity">
                   <span class="board-flight-id">${item.id}</span>
-                  <span class="board-badge badge-${item.status}">${badgeText}</span>
+                  <span class="board-badge badge-${item.status} ${changedStatuses.has(item.id) ? 'is-status-changed' : ''}">${badgeText}</span>
                 </div>
                 <div class="board-route-cities">
                   <span>${CITIES[item.from]}</span><span class="board-route-arrow" aria-hidden="true">→</span><span>${CITIES[item.to]}</span>
@@ -670,6 +687,9 @@
 
     function renderFleet() {
       const items = state.fleetFilter === 'all' ? FLEET_DATA : FLEET_DATA.filter((a) => a.category === state.fleetFilter);
+      const previousFrames = new Map(
+        Array.from($('fleetContainer').querySelectorAll('.fleet-aircraft-frame'), (frame) => [frame.dataset.aircraft, frame])
+      );
       document.querySelectorAll('.fleet-filter-btn').forEach((btn) => {
         const active = btn.dataset.fleetFilter === state.fleetFilter;
         btn.className = active
@@ -714,12 +734,30 @@
         </div>
       `;}).join('');
 
+      $('fleetContainer').querySelectorAll('.fleet-aircraft-frame').forEach((frame) => {
+        const previous = previousFrames.get(frame.dataset.aircraft);
+        if (previous) {
+          previous.dataset.view = frame.dataset.view;
+          frame.replaceWith(previous);
+        }
+      });
+
+      void $('fleetContainer').offsetWidth;
       requestAnimationFrame(() => {
         $('fleetContainer').querySelectorAll('.fleet-aircraft-frame').forEach((frame) => {
           const showTop = frame.dataset.view === 'top';
           frame.classList.toggle('is-expanded', showTop);
-          frame.querySelector('.fleet-aircraft-image-side').classList.toggle('is-visible', !showTop);
-          frame.querySelector('.fleet-aircraft-image-top').classList.toggle('is-visible', showTop);
+          const side = frame.querySelector('.fleet-aircraft-image-side');
+          const top = frame.querySelector('.fleet-aircraft-image-top');
+          side.classList.toggle('is-visible', !showTop);
+          top.classList.toggle('is-visible', showTop);
+          if (showTop) {
+            side.setAttribute('aria-hidden', 'true');
+            top.removeAttribute('aria-hidden');
+          } else {
+            side.removeAttribute('aria-hidden');
+            top.setAttribute('aria-hidden', 'true');
+          }
         });
       });
 
@@ -903,7 +941,16 @@
       }
       $('seatGrid').innerHTML = gridHtml;
       $('seatGrid').querySelectorAll('.seat-btn:not(:disabled)').forEach((b) => {
-        b.addEventListener('click', () => { seg.seat = b.dataset.seat; renderModalStep1(); });
+        b.addEventListener('click', () => {
+          const previousSeat = seg.seat;
+          seg.seat = b.dataset.seat;
+          renderModalStep1();
+          const selected = Array.from($('seatGrid').querySelectorAll('.seat-btn')).find((seat) => seat.dataset.seat === seg.seat);
+          if (selected) {
+            if (seg.seat !== previousSeat) selected.classList.add('lym-seat-selected');
+            selected.focus();
+          }
+        });
       });
 
       const { baseTotal, seatExtras } = getOrderTotal();
@@ -1288,8 +1335,8 @@
     // Event Bindings
     $('mobileMenuBtn').addEventListener('click', () => $('mobileMenu').classList.toggle('hidden'));
     document.querySelectorAll('.mobile-nav-link').forEach((a) => a.addEventListener('click', () => $('mobileMenu').classList.add('hidden')));
-    $('fromSelect').addEventListener('change', (e) => { state.from = e.target.value; resetPicks(); renderFlights(); });
-    $('toSelect').addEventListener('change', (e) => { state.to = e.target.value; resetPicks(); renderFlights(); });
+    $('fromSelect').addEventListener('change', (e) => { state.from = e.target.value; resetPicks(); renderFlights(true); });
+    $('toSelect').addEventListener('change', (e) => { state.to = e.target.value; resetPicks(); renderFlights(true); });
     $('dateInput').addEventListener('change', (e) => {
       state.date = e.target.value;
       $('returnDateInput').min = state.date;
@@ -1325,7 +1372,7 @@
       $('fromSelect').value = state.from; $('toSelect').value = state.to;
       syncAirportPickers();
       resetPicks();
-      renderFlights();
+      renderFlights(true);
     });
     $('paxMinus').addEventListener('click', () => { if (state.passengers > 1) { state.passengers--; $('paxCount').textContent = state.passengers; renderFlights(); } });
     $('paxPlus').addEventListener('click', () => { if (state.passengers < 4) { state.passengers++; $('paxCount').textContent = state.passengers; renderFlights(); } });
@@ -1338,7 +1385,7 @@
       $('fromSelect').value = from; $('toSelect').value = to;
       syncAirportPickers();
       resetPicks();
-      renderFlights();
+      renderFlights(true);
     }));
 
     $('findBookingBtn').addEventListener('click', () => { renderCheckinBox(); showToast('Бронирование найдено'); });

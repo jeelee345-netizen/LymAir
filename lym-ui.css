@@ -737,3 +737,45 @@ html.in-lock, html.in-lock body { overflow: hidden !important; }
 #board-section .board-date-btn.active .d-sub {
   color: #10243A !important;
 }
+
+
+@keyframes lymRouteTravel {
+  from { transform: translateX(-36px); opacity: .35; }
+  to { transform: translateX(0); opacity: 1; }
+}
+.lym-route-plane.is-traveling {
+  animation: lymRouteTravel .7s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+@keyframes lymBoardStatusChange {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(57,127,184,0); }
+  40% { box-shadow: 0 0 0 5px rgba(57,127,184,.24); }
+}
+.board-badge.is-status-changed {
+  animation: lymBoardStatusChange 1s ease-out;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #searchBtn,
+  .quick-route,
+  .choose-flight-btn,
+  .fleet-pick-btn {
+    transition: transform .18s ease, background-color .18s ease, border-color .18s ease, box-shadow .18s ease;
+  }
+  #searchBtn:hover,
+  .quick-route:hover,
+  .choose-flight-btn:not(:disabled):hover,
+  .fleet-pick-btn:hover {
+    transform: translateY(-2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lym-route-plane.is-traveling,
+  .board-badge.is-status-changed,
+  .seat-btn.lym-seat-selected,
+  .lym-step-enter,
+  .board-details-anim {
+    animation: none !important;
+  }
+}
