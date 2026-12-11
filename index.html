@@ -14,6 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=lymair-snowflake-mark-v20-20261211" />
+  <link rel="stylesheet" href="lym-ui.css?v=lym-ui-1" />
 </head>
 <body class="min-h-screen flex flex-col">
   <!-- Splash Screen -->
@@ -841,7 +842,7 @@
 
   <!-- PERSONAL ACCOUNT MODAL -->
   <div id="profileModal" class="hidden fixed inset-0 z-40 bg-[#111827]/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-    <div class="bg-[#EFF6FF] w-full max-w-lg rounded-3xl shadow-2xl border border-[#D6E8FF] overflow-hidden my-auto max-h-[90vh] flex flex-col">
+    <div class="bg-[#EFF6FF] w-full max-w-lg rounded-3xl shadow-2xl border border-[#D6E8FF] overflow-hidden my-auto max-h-[90vh] flex flex-col" id="profileDialog">
       <div class="bg-white px-5 py-3.5 border-b border-[#D6E8FF] flex items-center justify-between shrink-0">
         <div class="font-display text-lg text-[#111827]">ЛИЧНЫЙ КАБИНЕТ ПАССАЖИРА</div>
         <button id="closeProfileModal" type="button" aria-label="Закрыть" class="w-8 h-8 rounded-xl bg-[#F0F7FF] hover:bg-[#D6E8FF] text-[#111827] font-bold flex items-center justify-center">✕</button>
@@ -853,6 +854,7 @@
   <script src="data.js?v=lymair-splash-polish-v16-20261211"></script>
   <script src="i18n.js?v=lymair-i18n-v8"></script>
   <script src="app.js?v=lymair-splash-polish-v16-20261211"></script>
+  <script src="auth.js?v=lym-auth-1"></script>
   <!-- Top Greeting Popup -->
   <div id="lymGreetingBanner" role="status" aria-live="polite" class="lym-greeting-banner">
     <span id="lymGreetingIcon" class="lym-greeting-icon" aria-hidden="true">☀️</span>

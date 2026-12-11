@@ -1,0 +1,303 @@
+/* =====================================================================
+   LymAir UI layer — «чистый премиум-минимализм»
+   Подключается ПОСЛЕ styles.css и переопределяет тему целиком:
+   палитра, типографика, кнопки (читаемые), карточки, поля, кабинет.
+   Меняйте цвета в блоке :root — всё остальное подхватится.
+   ===================================================================== */
+
+:root {
+  --u-bg: #F6F7F9;
+  --u-surface: #FFFFFF;
+  --u-soft: #EEF1F5;
+  --u-soft-2: #F3F5F8;
+  --u-line: #E2E6EC;
+  --u-line-strong: #CBD2DB;
+  --u-ink: #0E1A26;
+  --u-muted: #566475;
+  --u-accent: #17794F;        /* белый текст на нём: контраст ≈ 5.6 */
+  --u-accent-dark: #0F5C3B;   /* ≈ 8.3 */
+  --u-accent-soft: #E6F3EC;
+  --u-on-dark-accent: #8FD9B2;
+  --u-warn-bg: #FFF6E0;
+  --u-warn-ink: #7A4B00;
+  --u-danger: #B42318;
+  --u-radius: 16px;
+  --u-shadow: 0 1px 2px rgba(14,26,38,.05), 0 10px 28px rgba(14,26,38,.06);
+  --u-shadow-lg: 0 24px 60px rgba(14,26,38,.18);
+  --lym-ink: var(--u-ink);
+  --lym-muted: var(--u-muted);
+  --lym-line: var(--u-line);
+  --lym-accent: var(--u-accent);
+  --lym-accent-dark: var(--u-accent-dark);
+  --lym-green: var(--u-accent);
+  --bg-snow: var(--u-bg);
+}
+
+/* ---------- основа ---------- */
+html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+body, h1, h2, h3, h4, .font-display, button, input, select, textarea {
+  font-family: 'Inter', 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif !important;
+  letter-spacing: 0 !important;
+}
+body { background-color: var(--u-bg) !important; color: var(--u-ink) !important; }
+.font-display { font-weight: 800; letter-spacing: -0.015em !important; }
+h2.font-display { letter-spacing: -0.02em !important; }
+#checkin-section, #fleet-section, #about-section, #news-section { background-color: transparent !important; }
+:focus-visible { outline: 2px solid var(--u-accent) !important; outline-offset: 2px !important; }
+
+/* ---------- переназначение «старых» утилитных цветов ---------- */
+.bg-\[\#D6E8FF\] { background-color: var(--u-soft) !important; }
+.bg-\[\#F0F7FF\] { background-color: var(--u-soft-2) !important; }
+.bg-\[\#EFF6FF\] { background-color: var(--u-bg) !important; }
+.border-\[\#D6E8FF\], .border-\[\#93C5FD\], .border-\[\#BFDBFE\] { border-color: var(--u-line) !important; }
+.text-\[\#1D4ED8\], .hover\:text-\[\#1D4ED8\]:hover { color: var(--u-accent-dark) !important; }
+.text-\[\#93C5FD\], .text-\[\#60A5FA\] { color: var(--u-on-dark-accent) !important; }
+.text-\[\#64748B\], .text-slate-500 { color: var(--u-muted) !important; }
+.hover\:bg-\[\#BFDBFE\]:hover, .hover\:bg-\[\#D6E8FF\]:hover { background-color: #E4E9F0 !important; }
+.ring-\[\#1D4ED8\]\/15, .ring-\[\#1D4ED8\]\/30 { --tw-ring-color: rgba(23,121,79,.28) !important; }
+
+/* ---------- КНОПКИ: единая читаемая система ---------- */
+/* основные (зелёные): белый текст на тёмно-зелёном, контраст ≥ 5.5 */
+#searchBtn, .choose-flight-btn, #findBookingBtn, #completeCheckinBtn,
+button.bg-\[\#1D4ED8\], button.bg-\[\#009B3A\], a.bg-\[\#1D4ED8\], a.bg-\[\#009B3A\],
+#checkin-section button.bg-\[\#009B3A\], #issueTicketBtn, .lym-btn-primary {
+  background: var(--u-accent) !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 1px 2px rgba(14,26,38,.12), 0 6px 16px rgba(23,121,79,.22) !important;
+  text-shadow: none !important;
+}
+#searchBtn:hover, .choose-flight-btn:hover, #findBookingBtn:hover, #completeCheckinBtn:hover,
+button.bg-\[\#1D4ED8\]:hover, button.bg-\[\#009B3A\]:hover, #issueTicketBtn:hover, .lym-btn-primary:hover:not(:disabled) {
+  background: var(--u-accent-dark) !important; color: #FFFFFF !important; transform: translateY(-1px);
+}
+#searchBtn svg, .choose-flight-btn svg, #findBookingBtn svg { stroke: currentColor !important; }
+#searchBtn { min-height: 52px; font-size: 15px !important; padding-left: 28px !important; padding-right: 28px !important; }
+.choose-flight-btn { min-height: 44px; }
+/* тёмные кнопки */
+button.bg-\[\#111827\], a.bg-\[\#111827\], #profileOpenBtn {
+  background: var(--u-ink) !important; color: #FFFFFF !important; border-radius: 12px !important;
+}
+button.bg-\[\#111827\]:hover, #profileOpenBtn:hover { background: #1B2B3C !important; }
+/* светлые кнопки: тёмный текст */
+button.bg-\[\#D6E8FF\], button.bg-white, button.bg-\[\#F0F7FF\] { color: var(--u-ink) !important; }
+/* кнопки на тёмных подложках */
+.bg-white\/15, .bg-white\/10, .bg-white\/20 { color: #FFFFFF !important; }
+button:disabled, .lym-btn:disabled { opacity: .55; cursor: not-allowed; transform: none !important; }
+
+/* переключатели «в одну сторону / туда и обратно» */
+#tripOneWayBtn, #tripRoundBtn { border-radius: 10px !important; font-weight: 700 !important; box-shadow: none !important; }
+#tripOneWayBtn.bg-\[\#111827\], #tripRoundBtn.bg-\[\#111827\] { background: var(--u-ink) !important; color: #fff !important; }
+
+/* быстрые маршруты — нейтральные «пилюли» */
+.quick-route {
+  background: var(--u-soft-2) !important; color: var(--u-ink) !important;
+  border: 1px solid var(--u-line) !important; font-weight: 600 !important; font-size: 12px !important;
+}
+.quick-route:hover { background: var(--u-accent-soft) !important; border-color: var(--u-accent) !important; color: var(--u-accent-dark) !important; }
+
+/* переключатель языка */
+.lym-language-switch button { color: var(--u-muted) !important; font-weight: 700 !important; }
+.lym-language-switch button.is-active, .lym-language-switch button[aria-pressed="true"], .lym-language-switch button.active {
+  background: var(--u-ink) !important; color: #fff !important;
+}
+
+/* ---------- шапка ---------- */
+header.sticky {
+  background: rgba(255,255,255,.86) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(14px); backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid var(--u-line) !important;
+  box-shadow: none !important;
+}
+header nav a, header nav button { white-space: nowrap; font-size: 13.5px !important; font-weight: 600 !important; color: var(--u-ink) !important; }
+header nav a:hover { color: var(--u-accent) !important; }
+header .text-\[\#1D4ED8\] { color: var(--u-accent) !important; }
+#profileOpenBtn { padding: 9px 16px !important; font-weight: 700 !important; }
+
+/* ---------- главный экран ---------- */
+#search-section { background: linear-gradient(135deg, #0B1621 0%, #0F2A2B 60%, #11402F 100%) !important; }
+#search-section > div.absolute.inset-0 {
+  background: linear-gradient(90deg, rgba(8,18,28,.82) 0%, rgba(8,24,30,.55) 55%, rgba(8,30,24,.25) 100%) !important;
+}
+#search-section h1 { letter-spacing: -0.03em !important; font-weight: 800; }
+#search-section .relative.z-10 > .bg-white {
+  border-radius: 24px !important; box-shadow: var(--u-shadow-lg) !important; border: 1px solid rgba(255,255,255,.6);
+}
+#search-section .relative.z-10 > .bg-white .bg-\[\#F0F7FF\],
+#search-section .relative.z-10 > .bg-white .bg-\[\#D6E8FF\] {
+  background: var(--u-soft-2) !important; border: 1px solid var(--u-line) !important; border-radius: 14px !important;
+  transition: border-color .15s, box-shadow .15s, background-color .15s;
+}
+#search-section .relative.z-10 > .bg-white .bg-\[\#F0F7FF\]:hover,
+#search-section .relative.z-10 > .bg-white .bg-\[\#F0F7FF\]:focus-within { background: #fff !important; border-color: var(--u-accent) !important; box-shadow: 0 0 0 3px rgba(23,121,79,.14); }
+#search-section label { color: var(--u-muted) !important; font-weight: 700; letter-spacing: .04em !important; }
+#swapBtn { background: #fff !important; border: 1px solid var(--u-line-strong) !important; color: var(--u-accent-dark) !important; box-shadow: var(--u-shadow); }
+#swapBtn:hover { background: var(--u-accent-soft) !important; }
+
+/* ---------- карточки и секции ---------- */
+#flightsContainer > div, #board-section > div, .board-card, #tariffsOverviewGrid > div, .lym-news-card {
+  background: var(--u-surface) !important; border: 1px solid var(--u-line) !important; border-radius: 20px !important;
+  box-shadow: var(--u-shadow) !important;
+}
+#flightsContainer > div:hover, .board-card:hover { border-color: var(--u-line-strong) !important; box-shadow: 0 2px 4px rgba(14,26,38,.05), 0 18px 40px rgba(14,26,38,.09) !important; }
+#board-section > div > div:first-child, .board-tabs { border-color: var(--u-line) !important; }
+#tariffs-section { background: var(--u-surface) !important; border-color: var(--u-line) !important; }
+#resultsCount { background: var(--u-accent-soft) !important; color: var(--u-accent-dark) !important; border: 0 !important; font-weight: 700; }
+#toast { background: var(--u-ink) !important; color: #fff !important; border-color: rgba(255,255,255,.12) !important; border-radius: 14px !important; }
+
+/* табло */
+.board-tab-btn { color: var(--u-muted) !important; }
+.board-tab-btn:hover, .board-tab-btn.active { color: var(--u-ink) !important; }
+.board-tab-btn.active::after { background: var(--u-accent) !important; }
+.board-date-btn { background: var(--u-surface) !important; border: 1px solid var(--u-line) !important; color: var(--u-ink) !important; }
+.board-date-btn:hover { border-color: var(--u-accent) !important; }
+.board-date-btn.active { background: var(--u-ink) !important; border-color: var(--u-ink) !important; color: #FFFFFF !important; }
+.board-date-btn.active .d-top, .board-date-btn.active .d-sub { color: #FFFFFF !important; opacity: 1; }
+.badge-in_air, .badge-boarding { background: var(--u-accent) !important; color: #fff !important; }
+.badge-arrived { background: var(--u-accent-soft) !important; color: var(--u-accent-dark) !important; }
+
+/* ---------- модальные окна ---------- */
+#profileModal > div, #bookingModal > div, [id$="Modal"] > div { border-radius: 24px !important; box-shadow: var(--u-shadow-lg) !important; border: 1px solid var(--u-line) !important; }
+#profileModal { background: rgba(14,26,38,.55) !important; }
+#profileDialog { max-width: 640px !important; background: var(--u-bg) !important; }
+
+/* =====================================================================
+   Регистрация, вход и личный кабинет
+   ===================================================================== */
+#profileModalBody { padding: 18px !important; }
+.lym-tabs { display: flex; gap: 4px; padding: 4px; background: var(--u-soft); border-radius: 14px; margin-bottom: 14px; }
+.lym-tab {
+  flex: 1; min-height: 42px; padding: 8px 10px; border: 0; border-radius: 11px; background: transparent;
+  color: var(--u-muted); font-weight: 700; font-size: 13px; cursor: pointer; transition: background .15s, color .15s;
+}
+.lym-tab:hover { color: var(--u-ink); }
+.lym-tab.is-active { background: var(--u-surface); color: var(--u-ink); box-shadow: 0 1px 3px rgba(14,26,38,.12); }
+
+.lym-card {
+  background: var(--u-surface); border: 1px solid var(--u-line); border-radius: 18px; padding: 18px; margin-bottom: 12px;
+  box-shadow: 0 1px 2px rgba(14,26,38,.04);
+}
+.lym-h3 { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; margin: 0 0 6px; color: var(--u-ink); }
+.lym-lead { font-size: 13px; line-height: 1.55; color: var(--u-muted); margin: 0 0 14px; }
+.lym-group { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--u-accent-dark); margin: 4px 0 10px; }
+.lym-card > .lym-group:not(:first-child) { margin-top: 18px; }
+.lym-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
+.lym-span-2 { grid-column: span 2; }
+@media (max-width: 520px) { .lym-grid { grid-template-columns: 1fr; } .lym-span-2 { grid-column: auto; } }
+
+.lym-field { margin-bottom: 12px; min-width: 0; }
+.lym-field label { display: block; font-size: 12px; font-weight: 700; color: var(--u-ink); margin-bottom: 5px; }
+.lym-req { color: var(--u-danger); }
+.lym-input {
+  width: 100%; min-height: 46px; padding: 10px 14px; border: 1px solid var(--u-line-strong); border-radius: 12px;
+  background: #fff; color: var(--u-ink); font-size: 14px; font-weight: 500; transition: border-color .15s, box-shadow .15s;
+}
+.lym-input::placeholder { color: #8A95A3; font-weight: 400; }
+.lym-input:hover { border-color: #AEB8C4; }
+.lym-input:focus { outline: none !important; border-color: var(--u-accent); box-shadow: 0 0 0 3px rgba(23,121,79,.18); }
+.lym-input.is-invalid { border-color: var(--u-danger); box-shadow: 0 0 0 3px rgba(180,35,24,.12); }
+select.lym-input { appearance: none; -webkit-appearance: none; padding-right: 36px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23566475' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center; }
+.lym-hint { font-size: 11.5px; color: var(--u-muted); margin-top: 5px; line-height: 1.4; }
+.lym-hint-block { margin: 0 0 12px; }
+.lym-err { font-size: 12px; font-weight: 600; color: var(--u-danger); min-height: 0; margin-top: 4px; }
+.lym-err:empty { display: none; }
+.lym-err-form { margin: 0 0 10px; padding: 10px 12px; background: #FEF3F2; border-radius: 10px; }
+
+.lym-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 10px 20px;
+  border-radius: 12px; border: 1px solid transparent; font-size: 14px; font-weight: 700; cursor: pointer;
+  transition: background-color .15s, transform .15s, border-color .15s; text-align: center;
+}
+.lym-btn-block { display: flex; width: 100%; margin-top: 6px; }
+.lym-btn-ghost { background: #fff !important; color: var(--u-ink) !important; border: 1px solid var(--u-line-strong) !important; box-shadow: none !important; }
+.lym-btn-ghost:hover:not(:disabled) { background: var(--u-soft-2) !important; }
+.lym-btn-small { min-height: 36px; padding: 6px 14px; font-size: 12.5px; background: var(--u-ink) !important; color: #fff !important; border-radius: 10px; }
+.lym-btn-small:hover { background: #1B2B3C !important; }
+.lym-btn-danger { background: var(--u-danger) !important; color: #fff !important; }
+.lym-btn-danger:hover { background: #912018 !important; }
+.lym-link {
+  background: none; border: 0; padding: 6px 2px; color: var(--u-accent-dark); font-weight: 700; font-size: 13px;
+  text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
+.lym-link:hover { color: var(--u-ink); }
+.lym-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; margin-top: 12px; }
+
+.lym-radio-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+@media (max-width: 520px) { .lym-radio-row { grid-template-columns: 1fr; } }
+.lym-radio { position: relative; display: block; cursor: pointer; }
+.lym-radio input { position: absolute; opacity: 0; inset: 0; }
+.lym-radio span { display: block; padding: 12px 14px; border: 1px solid var(--u-line-strong); border-radius: 12px; font-size: 13px; font-weight: 600; color: var(--u-ink); background: #fff; }
+.lym-radio input:checked + span { border-color: var(--u-accent); background: var(--u-accent-soft); box-shadow: 0 0 0 2px rgba(23,121,79,.25); }
+.lym-radio input:focus-visible + span { outline: 2px solid var(--u-accent); outline-offset: 2px; }
+.lym-check { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.45; color: var(--u-ink); margin: 6px 0; cursor: pointer; }
+.lym-check input { width: 18px; height: 18px; margin-top: 1px; flex: none; }
+
+.lym-demo { border: 1px dashed #D9A441; background: var(--u-warn-bg); color: var(--u-warn-ink); border-radius: 12px; padding: 12px 14px; font-size: 12.5px; line-height: 1.5; margin-bottom: 14px; }
+.lym-demo-tag { display: inline-block; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; background: #F3D58A; color: #5C3900; padding: 2px 8px; border-radius: 999px; margin-bottom: 6px; }
+.lym-demo-code { font-size: 18px; letter-spacing: .18em; font-variant-numeric: tabular-nums; }
+.lym-code { text-align: center; font-size: 26px !important; font-weight: 800 !important; letter-spacing: .5em; font-variant-numeric: tabular-nums; padding-left: calc(14px + .5em) !important; min-height: 58px; }
+
+.lym-badge { display: inline-block; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+.lym-badge-ok { background: var(--u-accent-soft); color: var(--u-accent-dark); }
+.lym-badge-warn { background: var(--u-warn-bg); color: var(--u-warn-ink); }
+.lym-badge-muted { background: var(--u-soft); color: var(--u-muted); }
+
+/* шапка кабинета */
+.lym-hero { display: flex; align-items: center; gap: 14px; padding: 16px; margin-bottom: 12px; border-radius: 20px; color: #fff;
+  background: linear-gradient(135deg, #0B1621 0%, #0F2A2B 55%, #11402F 100%); }
+.lym-avatar { width: 52px; height: 52px; flex: none; border-radius: 16px; display: grid; place-items: center; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.22); font-weight: 800; font-size: 18px; color: #fff; }
+.lym-hero-main { flex: 1; min-width: 0; }
+.lym-hero-name { font-weight: 800; font-size: 16px; line-height: 1.25; overflow-wrap: anywhere; }
+.lym-hero-sub { font-size: 12px; color: #C9D8D2; margin-top: 3px; overflow-wrap: anywhere; }
+.lym-hero-miles { text-align: right; flex: none; }
+.lym-hero-miles-n { font-size: 26px; font-weight: 800; line-height: 1; color: var(--u-on-dark-accent); font-variant-numeric: tabular-nums; }
+.lym-hero-miles-l { font-size: 11px; color: #C9D8D2; margin-top: 3px; }
+.lym-tabs-4 .lym-tab { font-size: 12.5px; padding: 8px 4px; }
+@media (max-width: 460px) { .lym-tabs-4 .lym-tab { font-size: 11.5px; } .lym-hero { flex-wrap: wrap; } }
+
+.lym-ver-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--u-line); }
+.lym-ver-row:first-of-type { border-top: 0; }
+.lym-ver-row > div:first-child { flex: 1; min-width: 0; }
+.lym-ver-l { font-size: 11px; font-weight: 700; color: var(--u-muted); text-transform: uppercase; letter-spacing: .05em; }
+.lym-ver-v { font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
+
+.lym-order-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+.lym-order-ref { font-weight: 800; font-size: 14px; }
+.lym-order-meta { font-size: 12px; color: var(--u-muted); margin-top: 2px; }
+.lym-seg { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--u-soft-2); margin-top: 6px; }
+.lym-seg-r { font-weight: 700; font-size: 13px; }
+.lym-seg-d { font-size: 12px; color: var(--u-muted); margin-top: 2px; }
+.lym-empty { text-align: center; padding: 28px 18px; }
+.lym-empty-t { font-size: 17px; font-weight: 800; margin-bottom: 6px; }
+
+.lym-tier { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; margin-bottom: 10px; }
+.lym-tier-n { font-size: 20px; font-weight: 800; }
+.lym-tier-s { font-size: 12px; color: var(--u-muted); margin-top: 2px; }
+.lym-tier-b { font-size: 28px; font-weight: 800; color: var(--u-accent-dark); font-variant-numeric: tabular-nums; }
+.lym-progress { height: 8px; border-radius: 999px; background: var(--u-soft); overflow: hidden; margin-bottom: 10px; }
+.lym-progress span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--u-accent), #3FAE7A); }
+.lym-pay { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.lym-pay-btn { min-height: 46px; border-radius: 12px; border: 1px solid var(--u-line-strong); background: #fff; color: var(--u-ink); font-weight: 700; font-size: 13px; cursor: pointer; }
+.lym-pay-btn:hover { background: var(--u-soft-2); }
+.lym-pay-btn.is-active { border-color: var(--u-accent); background: var(--u-accent-soft); color: var(--u-accent-dark); box-shadow: 0 0 0 2px rgba(23,121,79,.22); }
+.lym-danger { border-color: #F3C4BF; }
+.lym-danger .lym-group { color: var(--u-danger); }
+
+@media (prefers-reduced-motion: reduce) { * { transition-duration: .01ms !important; animation-duration: .01ms !important; scroll-behavior: auto !important; } }
+
+/* ---------- узкие экраны: шапка без горизонтальной прокрутки ---------- */
+@media (max-width: 480px) {
+  header .flex.items-center.gap-2 { gap: 6px !important; }
+  header a .text-\[10px\], header a .text-\[11px\], header a div > div + div { display: none; }
+  .lym-language-switch button { padding-left: 7px !important; padding-right: 7px !important; min-width: 0 !important; font-size: 11px !important; }
+  #profileOpenBtn { padding: 9px 11px !important; }
+  header .max-w-6xl, header > div { padding-left: 12px !important; padding-right: 12px !important; }
+}
+#mobileMenuBtn { background: var(--u-soft) !important; border: 1px solid var(--u-line) !important; color: var(--u-ink) !important; }
+#mobileMenu { background: #fff !important; border-color: var(--u-line) !important; }
+header.sticky { border-bottom-color: var(--u-line) !important; }
+header.sticky::after, header .komi-flag-ribbon { opacity: .9; }

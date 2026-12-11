@@ -1327,9 +1327,11 @@
     $('emailInput').addEventListener('input', (e) => { state.email = e.target.value; });
     document.querySelectorAll('.pay-method-btn').forEach((b) => b.addEventListener('click', () => { state.paymentMethod = b.dataset.pay; renderModalStep2(); }));
     $('issueTicketBtn').addEventListener('click', () => {
-      const { milesDiscount } = getOrderTotal();
+      const orderSnap = getOrderTotal();
+      const { milesDiscount } = orderSnap;
       if (state.paymentMethod === 'miles') state.miles = Math.max(0, state.miles - milesDiscount) + 180;
       else state.miles += 180;
+      if (window.lymAuth) window.lymAuth.onTicketIssued(orderSnap);
       renderCheckinBox();
       openBookingModal(3);
       showToast('Билет оплачен! Посадочный талон сформирован (+180 миль)');
