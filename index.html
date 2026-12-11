@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="theme.js?v=lymair-night-v1"></script>
   <title>LymAir — Региональные авиалинии Республики Коми</title>
   <meta name="description" content="LymAir — вымышленная региональная авиакомпания Республики Коми: поиск рейсов, бронирование, онлайн-регистрация, тарифы и флот." />
   <meta name="theme-color" content="#10243A" />
@@ -15,6 +16,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=lymair-fleet-carousel-v1" />
   <link rel="stylesheet" href="lym-ui.css?v=lym-ui-motion-v1" />
+  <link rel="stylesheet" href="night.css?v=lymair-night-v1" />
 </head>
 <body class="min-h-screen flex flex-col">
   <!-- Splash Screen -->
@@ -132,6 +134,9 @@
 
       <!-- Right: Personal Account Icon & Mobile Menu -->
       <div class="flex items-center gap-2">
+        <button class="lym-theme-toggle" type="button" aria-label="Ночная тема" title="Ночная тема" aria-pressed="false">
+          <span class="lym-theme-moon" aria-hidden="true">☾</span><span class="lym-theme-sun" aria-hidden="true">☀</span>
+        </button>
         <button id="profileOpenBtn" type="button" title="Личный кабинет пассажира" aria-label="Личный кабинет пассажира" class="relative flex items-center gap-2 px-3 py-2 rounded-xl bg-[#111827] hover:bg-[#1F2937] text-[#F0F7FF] text-xs font-bold transition shadow-sm">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="8" r="4"/>
