@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#10243A" />
   <meta name="description" content="Страница поддержки LymAir. Официальные каналы связи появятся здесь после запуска." />
   <title>Поддержка — LymAir</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%88%EF%B8%8F%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/png" href="images/lymair-emblem.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -17,8 +17,9 @@
     .support-header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.94); backdrop-filter: blur(12px); border-bottom: 1px solid #E1E9F1; }
     .support-header-row { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
     .support-brand { display: inline-flex; align-items: center; gap: 12px; color: #10243A; text-decoration: none; }
-    .support-mark { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid #C9DDED; border-radius: 14px; background: #EFF6FF; color: #397FB8; font-size: 24px; font-weight: 800; }
-    .support-brand-name { display: block; font: 800 22px/1 Manrope, Inter, sans-serif; letter-spacing: -.04em; }
+    .support-mark { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid #C9DDED; border-radius: 14px; background: #fff; }
+    .support-mark img { width: 34px; height: 34px; }
+    .support-brand-name { display: block; width: 112px; height: auto; }
     .support-brand-subtitle { display: block; margin-top: 5px; color: #64768A; font-size: 11px; }
     .support-home-link { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 0 16px; border: 1px solid #D7E3EE; border-radius: 12px; background: #fff; color: #10243A; font-size: 13px; font-weight: 700; text-decoration: none; transition: .18s ease; }
     .support-home-link:hover { border-color: #397FB8; color: #286895; transform: translateY(-1px); }
@@ -99,9 +100,9 @@
   <header class="support-header">
     <div class="support-shell support-header-row">
       <a class="support-brand" href="index.html" aria-label="LymAir — главная страница">
-        <span class="support-mark" aria-hidden="true">✳</span>
+        <span class="support-mark"><img src="images/lymair-emblem.png" alt="" aria-hidden="true" /></span>
         <span>
-          <span class="support-brand-name">Lym<span style="color:#397FB8">Air</span></span>
+          <img class="support-brand-name" src="images/lymair-wordmark.png" alt="" aria-hidden="true" />
           <span class="support-brand-subtitle">Региональные авиалинии • Коми</span>
         </span>
       </a>

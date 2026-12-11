@@ -157,7 +157,7 @@
               <div class="font-bold ${it.overnight ? 'text-[#B45309]' : 'text-[#1D4ED8]'}">Пересадка в ${CITIES[it.via].replace('Сыктывкар', 'Сыктывкаре')}: ${fmtDur(it.layover)}${it.overnight ? ' • с ночёвкой' : ''}</div>
             </div>`;
       return `
-          <div class="bg-white rounded-2xl p-5 border ${isPicked ? 'border-[#1D4ED8] ring-2 ring-[#1D4ED8]/30' : 'border-[#D6E8FF]'} shadow-sm hover:border-[#1D4ED8] transition space-y-4">
+          <div class="lym-flight-card bg-white rounded-2xl p-5 border ${isPicked ? 'border-[#1D4ED8] ring-2 ring-[#1D4ED8]/30' : 'border-[#D6E8FF]'} shadow-sm hover:border-[#1D4ED8] transition space-y-4">
             <div class="flex items-center justify-between gap-2">
               <span class="text-xs font-bold px-3 py-1 rounded-full bg-[#D6E8FF] text-[#111827]">${tag}</span>
               <span class="text-lg font-extrabold text-[#111827] whitespace-nowrap">${formatRub(total)}</span>
@@ -170,7 +170,7 @@
               <div class="flex-1 px-4 flex flex-col items-center">
                 <div class="text-[11px] font-medium text-[#1D4ED8] mb-2">${dur}</div>
                 <div class="w-full h-[2px] bg-[#D6E8FF] relative">
-                  <span class="lym-route-icon absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 bg-white px-1">
+                  <span class="lym-route-icon">
                     <svg class="lym-route-plane" width="17" height="17" viewBox="0 0 24 24" fill="#1D4ED8" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" transform="rotate(90 12 12)"/></svg>
                   </span>
                 </div>
@@ -593,13 +593,14 @@
       const f = sg[0].flight;
       const tObj = TARIFFS[state.tariff] || TARIFFS.light;
       const pnr = `LYM${f.id.replace('LY-', '')}`;
+      const safePassengerName = escapeHtml(state.passengerName);
       $('checkinPnrInput').value = pnr;
       $('checkinSurnameInput').value = state.passengerName.trim().split(/\s+/)[0] || 'Сидоров';
       $('checkinResultBox').innerHTML = `
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <div class="font-bold text-[#111827]">Бронирование ${pnr} • ${sg.map((x) => x.flight.id).join(' + ')} (${CITIES[f.from]} → ${CITIES[sg.filter((x) => x.tripLeg === 'out').slice(-1)[0].flight.to]})</div>
-            <div class="text-[11px] text-[#1D4ED8] mt-0.5">Пассажир: ${state.passengerName} • Место ${sg[0].seat} • Тариф «${tObj.name}»${sg.slice(1).map((x) => ` • ${x.flight.id}: место ${x.seat}`).join('')}</div>
+            <div class="text-[11px] text-[#1D4ED8] mt-0.5">Пассажир: ${safePassengerName} • Место ${sg[0].seat} • Тариф «${tObj.name}»${sg.slice(1).map((x) => ` • ${x.flight.id}: место ${x.seat}`).join('')}</div>
           </div>
           <button id="completeCheckinBtn" type="button" class="shrink-0 px-4 py-2 rounded-xl ${state.checkedIn ? 'bg-[#111827] text-white' : 'bg-[#009B3A] text-white'} font-bold text-xs transition">
             ${state.checkedIn ? 'Открыть талон' : 'Подтвердить регистрацию'}
@@ -1040,6 +1041,16 @@
       if (step === 3) renderModalStep3();
     }
 
+    function escapeHtml(value) {
+      return String(value == null ? '' : value).replace(/[&<>"']/g, (char) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      })[char]);
+    }
+
     function renderProfileModal() {
       const body = $('profileModalBody');
       const dot = $('profileDot');
@@ -1333,6 +1344,18 @@
     }
 
     // Event Bindings
+    const brandMark = document.querySelector('.lym-brand-mark');
+    const brandSnowflake = brandMark && brandMark.querySelector('img');
+    const brandLink = brandMark && brandMark.closest('a');
+    if (brandMark && brandSnowflake && brandLink) {
+      brandLink.addEventListener('click', (event) => {
+        if (!brandMark.contains(event.target) && event.detail !== 0) return;
+        brandSnowflake.classList.remove('is-spinning');
+        void brandSnowflake.offsetWidth;
+        brandSnowflake.classList.add('is-spinning');
+      });
+    }
+
     $('mobileMenuBtn').addEventListener('click', () => $('mobileMenu').classList.toggle('hidden'));
     document.querySelectorAll('.mobile-nav-link').forEach((a) => a.addEventListener('click', () => $('mobileMenu').classList.add('hidden')));
     $('fromSelect').addEventListener('change', (e) => { state.from = e.target.value; resetPicks(); renderFlights(true); });
@@ -1416,6 +1439,7 @@
     });
 
     $('profileOpenBtn').addEventListener('click', () => { $('profileModal').classList.remove('hidden'); renderProfileModal(); });
+    $('loyaltyProfileBtn').addEventListener('click', () => $('profileOpenBtn').click());
     $('closeProfileModal').addEventListener('click', () => $('profileModal').classList.add('hidden'));
 
     initHeroSlideshow();
@@ -1435,6 +1459,8 @@
     renderTariffsOverview();
     renderCheckinBox();
     renderFleet();
+    $('aboutFleetCount').textContent = FLEET_DATA.reduce((total, aircraft) => total + aircraft.count, 0);
+    $('aboutFleetTypes').textContent = FLEET_DATA.length;
 
     // ---- Онлайн-табло ----
           document.querySelectorAll('.board-tab-btn').forEach((b) => b.addEventListener('click', () => { state.boardDir = b.dataset.boardDir; state.expandedBoardId = null; renderFlightBoard(); }));
@@ -1589,3 +1615,5 @@
         clearTimeout(greetingTimer);
       });
     }
+
+    window.dispatchEvent(new Event('lymair:app-ready'));

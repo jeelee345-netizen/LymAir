@@ -89,7 +89,57 @@
     'Все (20)': 'All (20)',
     'По Коми (6)': 'Komi (6)',
     'За пределы (14)': 'International (14)',
+    'ПРОГРАММА ЛОЯЛЬНОСТИ': 'LOYALTY PROGRAMME',
+    'Знакомьтесь с демонстрационной программой баллов и вариантами карт участника.': 'Explore the demonstration points programme and membership card designs.',
+    'Открыть личный кабинет': 'Open your account',
+    'Демонстрационная версия: баланс условный. У гостей он сбрасывается после перезагрузки, в демо-кабинете хранится только на этом устройстве. Реальные баллы, оплата и выпуск карт не подключены.': 'Demonstration only: the balance is illustrative. For guests it resets on reload; demo account balances are stored only on this device. Real points, payments and card issuance are not available.',
+    'Начисление': 'Earning points',
+    'В демоверсии после оформления билета начисляется 180 баллов.': 'In the demo, 180 points are credited after a ticket is issued.',
+    'Использование': 'Using points',
+    'При выборе баллов скидка ограничена стоимостью заказа: 1 балл = 1 ₽.': 'When using points, the discount is limited to the order total: 1 point = 1 ruble.',
+    'Ваш баланс': 'Your balance',
+    'При доступном входе демонстрационный баланс отображается в личном кабинете.': 'When account access is available, the demonstration balance appears in your account.',
+    'Варианты карт': 'Card designs',
+    'Условия уровней и привилегии пока не настроены.': 'Tier terms and benefits have not been configured.',
+    'Обратная сторона карты': 'Card reverse',
+    'Цифровая карта — концепция': 'Digital card concept',
+    'Это макеты: номера, QR-коды, адрес сайта и надпись о круглосуточной поддержке приведены для примера. Добавление в Wallet и сканирование карт не подключены.': 'These are mockups: the numbers, QR codes, website address and 24-hour support claim are examples. Adding cards to Wallet and scanning them are not available.',
+    'Макет карты LymAir Club Classic': 'LymAir Club Classic card mockup',
+    'Макет карты LymAir Club Silver': 'LymAir Club Silver card mockup',
+    'Макет карты LymAir Club Emerald Platinum': 'LymAir Club Emerald Platinum card mockup',
+    'Макет обратной стороны карты LymAir Club': 'LymAir Club card reverse mockup',
+    'Концепция цифровой карты LymAir Club на телефоне': 'LymAir Club digital card concept on a phone',
+    'О программе LymAir Club': 'About LymAir Club',
+    'НА БОРТУ LYMAIR': 'ON BOARD LYMAIR',
+    'Комфорт начинается в салоне': 'Comfort begins on board',
+    'Пространство для спокойного путешествия — от посадки до прибытия.': 'A welcoming space for your journey, from boarding to arrival.',
+    'С ЗАБОТОЙ О ПАССАЖИРАХ': 'DESIGNED FOR PASSENGERS',
+    'Устраивайтесь поудобнее': 'Make yourself comfortable',
+    'Кресла, освещение и место для ручной клади создают комфортную обстановку на борту.': 'Seats, lighting and space for hand luggage create a comfortable onboard atmosphere.',
+    'Кресла с подлокотниками': 'Seats with armrests',
+    'Багажные полки в салоне': 'Overhead luggage compartments',
+    'Выбор места при бронировании': 'Choose your seat when booking',
+    'Изображения иллюстративны. Интерьер и компоновка зависят от типа самолёта.': 'Images are illustrative. Interiors and seating layouts vary by aircraft type.',
+    'ВИД ИЗ ИЛЛЮМИНАТОРА': 'A VIEW FROM THE WINDOW',
+    'Над облаками': 'Above the clouds',
+    'Крыло, двигатель и простор за окном — особенный взгляд на путешествие.': 'The wing, engine and sky beyond the window offer a special view of the journey.',
+    'Иллюстрация карточки безопасности': 'Safety card illustration',
+    'Демонстрационное изображение не проверено и не является инструкцией для полёта. На борту следуйте указаниям экипажа и официальной инструкции конкретного самолёта.': 'This demonstration image has not been verified and is not an in-flight safety instruction. Follow the crew’s directions and the official safety card for your aircraft.',
+    'Показать иллюстрацию': 'Show illustration',
+    'Открыть иллюстрацию карточки безопасности в полном размере': 'Open the safety card illustration at full size',
     'О КОМПАНИИ LYMAIR': 'ABOUT LYMAIR',
+    'БАЗОВЫЙ АЭРОПОРТ · SCW': 'HOME AIRPORT · SCW',
+    'НАШ ФЛОТ · SCW': 'OUR FLEET · SCW',
+    'SSJ-100 «Сыктывкар»': 'SSJ-100 “Syktyvkar”',
+    'Самолёт LymAir в аэропорту Сыктывкар.': 'A LymAir aircraft at Syktyvkar Airport.',
+    'Самолёт SSJ-100 «Сыктывкар» в аэропорту Сыктывкар': 'The SSJ-100 “Syktyvkar” at Syktyvkar Airport',
+    'Сыктывкар — наша база': 'Syktyvkar is our home base',
+    'Аэропорт Сыктывкар — отправная точка маршрутов LymAir по Республике Коми и за её пределы.': 'Syktyvkar Airport is the starting point for LymAir routes across the Komi Republic and beyond.',
+    'LymAir — проект региональной авиакомпании с базой в Сыктывкаре. На сайте доступны поиск рейсов по Республике Коми и другим городам России, онлайн-табло, регистрация и сведения о флоте.': 'LymAir is a regional airline project based in Syktyvkar. The website offers flight search across the Komi Republic and other Russian cities, flight information, check-in and fleet details.',
+    'Бортов во флоте': 'Aircraft in the fleet',
+    'Типов самолётов': 'Aircraft types',
+    'Базовый аэропорт': 'Home airport',
+    'Год основания': 'Founded',
     'Базовый аэропорт: Сыктывкар (SCW)': 'Home airport: Syktyvkar (SCW)',
     'СЕРВИС НА БОРТУ': 'IN-FLIGHT SERVICE',
     'Напитки на борту': 'Onboard drinks',
@@ -97,7 +147,7 @@
     'Комфорт в полёте': 'Comfort onboard',
     'Пледы в салоне и отдельный порядок обслуживания для пассажиров с детьми.': 'Blankets and dedicated assistance are available for passengers travelling with children.',
     'Электронные услуги': 'Electronic services',
-    'Онлайн-регистрация и программа накопления бонусных баллов по результатам перелёта.': 'Online check-in and a mileage rewards programme based on completed flights.',
+    'Онлайн-регистрация и демонстрационная программа бонусных баллов.': 'Online check-in and a demonstration points programme.',
     'Поиск рейсов': 'Flight search',
     'Вернуться на главную': 'Back to home',
     'На главную': 'Home',
@@ -236,7 +286,7 @@
       node.textContent = dictionary[original];
     }
 
-    ['placeholder', 'title', 'aria-label'].forEach((attribute) => {
+    ['placeholder', 'title', 'aria-label', 'alt'].forEach((attribute) => {
       const value = node.getAttribute(attribute);
       if (value && dictionary[value]) node.setAttribute(attribute, dictionary[value]);
     });
@@ -244,7 +294,7 @@
 
   function applyTranslations() {
     const dictionary = getDictionary(state.language);
-    document.querySelectorAll('button, a, label, span, strong, h1, h2, h3, p, option, div, kbd').forEach((node) => applyToNode(node, dictionary));
+    document.querySelectorAll('button, a, label, span, strong, h1, h2, h3, p, option, div, kbd, img').forEach((node) => applyToNode(node, dictionary));
   }
 
   function restoreRussianText() {

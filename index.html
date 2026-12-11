@@ -9,86 +9,93 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="LymAir — Региональные авиалинии Республики Коми" />
   <meta property="og:description" content="Поиск рейсов, бронирование, онлайн-регистрация, тарифы и флот авиакомпании LymAir." />
-  <link rel="icon" type="image/svg+xml" href="images/lymair-snowflake.svg" />
+  <link rel="icon" type="image/png" href="images/lymair-emblem.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=lymair-motion-v1" />
+  <link rel="stylesheet" href="styles.css?v=lymair-airport-plane-v1" />
   <link rel="stylesheet" href="lym-ui.css?v=lym-ui-motion-v1" />
 </head>
 <body class="min-h-screen flex flex-col">
-  <!-- Intro / заставка -->
-  <div id="lymIntro" role="status" aria-live="polite" aria-label="Загрузка LymAir">
-    <div class="in-bg" aria-hidden="true">
-      <img class="in-slide is-active" src="https://images.unsplash.com/photo-1525302220185-c387a117886e?fm=jpg&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&amp;ixlib=rb-4.1.0&amp;q=60&amp;w=2400" alt="" decoding="async" fetchpriority="high" />
-      <img class="in-slide" src="https://commons.wikimedia.org/wiki/Special:FilePath/Cordon_of_the_Yugyd-Va_National_Park.jpg?width=2000" alt="" decoding="async" />
-      <img class="in-slide" src="https://commons.wikimedia.org/wiki/Special:FilePath/Ugid_Va.jpg?width=2000" alt="" decoding="async" />
-      <img class="in-slide" src="https://commons.wikimedia.org/wiki/Special:FilePath/%D0%AE%D0%B3%D1%8B%D0%B4-%D0%92%D0%B0.jpg?width=1800" alt="" decoding="async" />
-      <img class="in-slide" src="https://commons.wikimedia.org/wiki/Special:FilePath/Ust-Vymsky_District,_Komi_Republic,_Russia_-_panoramio_(4).jpg?width=2000" alt="" decoding="async" />
+  <!-- Splash Screen -->
+  <div id="lymSplash" role="status" aria-label="Загрузка LymAir">
+    <div class="lym-splash-background" aria-hidden="true">
+      <img class="lym-splash-bg-slide is-active" src="https://images.unsplash.com/photo-1525302220185-c387a117886e?fm=jpg&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&amp;ixlib=rb-4.1.0&amp;q=60&amp;w=2400" alt="" fetchpriority="high" decoding="async" />
+      <img class="lym-splash-bg-slide" src="https://commons.wikimedia.org/wiki/Special:FilePath/Cordon_of_the_Yugyd-Va_National_Park.jpg?width=2000" alt="" loading="eager" decoding="async" />
+      <img class="lym-splash-bg-slide" src="https://commons.wikimedia.org/wiki/Special:FilePath/Ugid_Va.jpg?width=2000" alt="" loading="eager" decoding="async" />
+      <img class="lym-splash-bg-slide" src="https://commons.wikimedia.org/wiki/Special:FilePath/%D0%AE%D0%B3%D1%8B%D0%B4-%D0%92%D0%B0.jpg?width=1800" alt="" loading="eager" decoding="async" />
+      <img class="lym-splash-bg-slide" src="https://commons.wikimedia.org/wiki/Special:FilePath/Ust-Vymsky_District,_Komi_Republic,_Russia_-_panoramio_(4).jpg?width=2000" alt="" loading="eager" decoding="async" />
     </div>
-    <div class="in-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
-    <button id="lymIntroSkip" class="in-skip" type="button" aria-label="Пропустить заставку"><span>Пропустить</span><kbd>Esc</kbd></button>
-    <div class="in-center">
-      <div class="in-mark" aria-hidden="true"><span class="in-ring"></span><img src="images/lymair-snowflake.svg" width="46" height="46" alt="" /></div>
-      <div class="in-word" aria-label="LymAir"><span style="--i:0">L</span><span style="--i:1">y</span><span style="--i:2">m</span><span style="--i:3" class="a">A</span><span style="--i:4" class="a">i</span><span style="--i:5" class="a">r</span></div>
-      <p class="in-tag">Региональные авиалинии • Республика Коми</p>
-    </div>
-    <div class="in-route" id="lymIntroRoute">
-      <div class="in-route-top"><span id="lymIntroStatus">Взлёт из Сыктывкара…</span><span class="in-pct"><b id="lymIntroPct">0</b>%</span></div>
-      <div class="in-line" aria-hidden="true">
-        <div class="in-line-fill" id="lymIntroFill"></div>
-        <div class="in-plane" id="lymIntroPlane"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></div>
+    <div class="lym-splash-overlay" aria-hidden="true"></div>
+    <button id="lymSplashSkip" type="button" aria-label="Пропустить заставку">Пропустить</button>
+    <div class="lym-splash-center">
+      <div class="lym-splash-logo" aria-label="LymAir">
+        <img src="images/lymair-emblem.png" alt="" aria-hidden="true" />
       </div>
-      <div class="in-route-ends"><span><b>SCW</b> Сыктывкар</span><span>Ваш рейс</span></div>
+      <div class="lym-splash-brand"><img src="images/lymair-wordmark.png" alt="LymAir" /></div>
+      <div class="lym-splash-sub">Региональные авиалинии • Республика Коми</div>
+    </div>
+    <div class="lym-splash-loader">
+      <div class="lym-splash-meta">
+        <span id="lymSplashStatus">Подготовка к взлёту…</span>
+        <span id="lymSplashPct">0%</span>
+      </div>
+      <div class="lym-splash-track">
+        <div id="lymSplashFill" class="lym-splash-fill"></div>
+        <div id="lymSplashPlane" class="lym-splash-plane" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+          </svg>
+        </div>
+      </div>
+      <div class="lym-splash-runway">
+        <span>ВПП • СТАРТ</span>
+        <span>ПОСАДКА • ГОТОВО</span>
+      </div>
     </div>
   </div>
   <script>
     (function () {
-      var el = document.getElementById('lymIntro');
-      if (!el) return;
-      var root = document.documentElement;
-      var seen = false;
-      try { seen = sessionStorage.getItem('lymIntroSeen') === '1'; } catch (e) {}
-      if (seen) { el.parentNode.removeChild(el); return; }   // в этой сессии заставку уже показывали
-      root.classList.add('in-lock');
-      var slides = el.querySelectorAll('.in-slide');
-      var pct = document.getElementById('lymIntroPct');
-      var fill = document.getElementById('lymIntroFill');
-      var route = document.getElementById('lymIntroRoute');
-      var status = document.getElementById('lymIntroStatus');
-      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var MIN = reduce ? 700 : 2600, MAX = 5000;
-      var t0 = Date.now(), idx = 0, done = false, raf, slideTimer;
-      function finish() {
-        if (done) return; done = true;
-        cancelAnimationFrame(raf); clearInterval(slideTimer);
-        try { sessionStorage.setItem('lymIntroSeen', '1'); } catch (e) {}
-        el.classList.add('is-done');
-        document.removeEventListener('keydown', onKey);
-        setTimeout(function () { root.classList.remove('in-lock'); if (el.parentNode) el.parentNode.removeChild(el); }, 800);
-      }
-      function onKey(ev) { if (ev.key === 'Escape' || ev.key === 'Enter') finish(); }
-      document.addEventListener('keydown', onKey);
-      document.getElementById('lymIntroSkip').addEventListener('click', finish);
-      slideTimer = setInterval(function () {
-        if (slides.length < 2) return;
-        slides[idx].classList.remove('is-active'); idx = (idx + 1) % slides.length; slides[idx].classList.add('is-active');
-      }, 2200);
-      function ease(x) { return 1 - Math.pow(1 - x, 2.4); }
-      function tick() {
-        var el_ = Date.now() - t0;
-        var loaded = document.readyState === 'complete';
-        var p = ease(Math.min(1, el_ / MIN)) * (loaded ? 100 : 92);
-        if (loaded && el_ >= MIN) p = 100;
-        p = Math.round(p);
-        pct.textContent = p;
-        fill.style.width = p + '%';
-        route.style.setProperty('--p', p + '%');
-        status.textContent = p < 25 ? 'Взлёт из Сыктывкара…' : p < 80 ? 'Подготовка расписания и рейсов…' : p < 100 ? 'Заходим на посадку…' : 'Готово к работе';
-        if (p >= 100 || el_ >= MAX) { setTimeout(finish, 280); return; }
-        raf = requestAnimationFrame(tick);
-      }
-      raf = requestAnimationFrame(tick);
+      var splash = document.getElementById('lymSplash');
+      if (!splash) return;
+      var slides = splash.querySelectorAll('.lym-splash-bg-slide');
+      var index = 0;
+      var progress = document.getElementById('lymSplashPct');
+      var status = document.getElementById('lymSplashStatus');
+      var started = Date.now();
+      var finished = false;
+      var progressTimer;
+      var slideTimer;
+      var finish = function () {
+        if (finished) return;
+        finished = true;
+        window.clearInterval(progressTimer);
+        window.clearInterval(slideTimer);
+        splash.classList.add('is-done');
+        window.setTimeout(function () {
+          if (splash.parentNode) splash.parentNode.removeChild(splash);
+        }, 600);
+      };
+      var skip = document.getElementById('lymSplashSkip');
+      if (skip) skip.addEventListener('click', finish);
+      window.addEventListener('lymair:app-ready', finish);
+      slideTimer = window.setInterval(function () {
+        if (!splash.parentNode || splash.classList.contains('is-done') || slides.length < 2) return;
+        slides[index].classList.remove('is-active');
+        index = (index + 1) % slides.length;
+        slides[index].classList.add('is-active');
+      }, 1800);
+      progressTimer = window.setInterval(function () {
+        var amount = Math.min(100, Math.round((Date.now() - started) / 3400 * 100));
+        if (progress) progress.textContent = amount + '%';
+        if (status) {
+          status.textContent = amount < 24 ? 'Взлёт из Сыктывкара…'
+            : amount < 78 ? 'Подготовка расписания и рейсов…'
+            : amount < 96 ? 'Завершение загрузки…' : 'Готово к работе';
+        }
+        if (amount >= 100) window.clearInterval(progressTimer);
+      }, 50);
+      window.setTimeout(finish, 4500);
     })();
   </script>
 
@@ -104,12 +111,10 @@
       <!-- Brand -->
       <a href="#top" class="flex items-center gap-3 shrink-0">
         <div class="lym-brand-mark w-10 h-10 rounded-xl flex items-center justify-center">
-          <img src="images/lymair-snowflake.svg" width="28" height="28" alt="" aria-hidden="true" />
+          <img src="images/lymair-emblem.png" alt="" aria-hidden="true" class="w-8 h-8" />
         </div>
         <div>
-          <div class="font-display text-2xl tracking-wide leading-none text-[#111827]">
-            Lym<span class="text-[#1D4ED8]">Air</span>
-          </div>
+          <img class="lym-brand-wordmark" src="images/lymair-wordmark.png" alt="LymAir" />
           <div class="text-[11px] text-[#1D4ED8] font-medium">Региональные авиалинии • Коми</div>
         </div>
       </a>
@@ -150,6 +155,7 @@
       <a href="#tariffs-section" class="mobile-nav-link block py-1.5 text-[#111827]">Тарифы</a>
       <a href="#news-section" class="mobile-nav-link block py-1.5 text-[#111827]">Новости</a>
       <a href="#fleet-section" class="mobile-nav-link block py-1.5 text-[#111827]">Наш флот</a>
+      <a href="#loyalty-section" class="mobile-nav-link block py-1.5 text-[#111827]">LymAir Club</a>
       <a href="#about-section" class="mobile-nav-link block py-1.5 text-[#111827]">О компании</a>
       <a href="support.html" class="mobile-nav-link block py-1.5 text-[#111827]">Поддержка</a>
     </div>
@@ -498,7 +504,7 @@
     <section id="news-section" class="lym-news-section max-w-6xl mx-auto px-4 sm:px-6 py-12">
       <div class="lym-news-card">
         <div class="lym-news-media">
-          <img src="tu204.jpg" alt="Ту-204 в фирменной ливрее авиакомпании LymAir" width="1248" height="832" loading="eager" decoding="async" />
+          <img src="images/fleet-tu204-green.webp" alt="Ту-204 в фирменной ливрее авиакомпании LymAir" width="1248" height="832" loading="eager" decoding="async" />
           <div class="lym-news-photo-label">ТУ-204 · ЛИВРЕЯ LYMAIR</div>
         </div>
         <div class="lym-news-content">
@@ -506,7 +512,7 @@
           <div class="lym-news-status"><span></span> Размещение подтверждено</div>
           <h2>LymAir разместила заказ на Ту-204</h2>
           <p class="lym-news-lead">Авиакомпания объявляет о размещении заказа на один самолёт Ту-204.</p>
-          <p class="lym-news-copy">Проектная визуализация магистрального самолёта Ту-204 в фирменной бело-синей ливрее LymAir с символикой Республики Коми на киле.</p>
+          <p class="lym-news-copy">Проектная визуализация магистрального самолёта Ту-204 в фирменной бело-зелёной ливрее LymAir.</p>
           <div class="lym-news-facts">
             <div><span>КОЛИЧЕСТВО</span><strong>01 самолёт</strong></div>
             <div><span>ТИП ВОЗДУШНОГО СУДНА</span><strong>Ту-204</strong></div>
@@ -532,34 +538,139 @@
       <div id="fleetContainer" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
     </section>
 
+    <section id="loyalty-section" class="lym-club max-w-6xl mx-auto px-4 sm:px-6 py-12" aria-labelledby="loyalty-heading">
+      <div class="lym-club-hero">
+        <p class="lym-club-eyebrow">ПРОГРАММА ЛОЯЛЬНОСТИ</p>
+        <h2 id="loyalty-heading">LymAir Club</h2>
+        <p>Знакомьтесь с демонстрационной программой баллов и вариантами карт участника.</p>
+        <button id="loyaltyProfileBtn" class="lym-club-profile" type="button"><span>Открыть личный кабинет</span><span aria-hidden="true">→</span></button>
+      </div>
+      <div class="lym-club-note" role="note">Демонстрационная версия: баланс условный. У гостей он сбрасывается после перезагрузки, в демо-кабинете хранится только на этом устройстве. Реальные баллы, оплата и выпуск карт не подключены.</div>
+      <div class="lym-club-steps">
+        <article>
+          <span class="lym-club-step-number">01</span>
+          <h3>Начисление</h3>
+          <p>В демоверсии после оформления билета начисляется 180 баллов.</p>
+        </article>
+        <article>
+          <span class="lym-club-step-number">02</span>
+          <h3>Использование</h3>
+          <p>При выборе баллов скидка ограничена стоимостью заказа: 1 балл = 1 ₽.</p>
+        </article>
+        <article>
+          <span class="lym-club-step-number">03</span>
+          <h3>Ваш баланс</h3>
+          <p>При доступном входе демонстрационный баланс отображается в личном кабинете.</p>
+        </article>
+      </div>
+      <div class="lym-club-card-heading">
+        <h3>Варианты карт</h3>
+        <p>Условия уровней и привилегии пока не настроены.</p>
+      </div>
+      <div class="lym-club-cards">
+        <figure><img src="images/club-classic.webp" alt="Макет карты LymAir Club Classic" width="1344" height="756" loading="lazy" decoding="async" /><figcaption>Classic</figcaption></figure>
+        <figure><img src="images/club-silver.webp" alt="Макет карты LymAir Club Silver" width="1344" height="756" loading="lazy" decoding="async" /><figcaption>Silver</figcaption></figure>
+        <figure><img src="images/club-emerald-platinum.webp" alt="Макет карты LymAir Club Emerald Platinum" width="1344" height="756" loading="lazy" decoding="async" /><figcaption>Emerald Platinum</figcaption></figure>
+      </div>
+      <div class="lym-club-extra">
+        <figure><img src="images/club-card-back.webp" alt="Макет обратной стороны карты LymAir Club" width="1344" height="756" loading="lazy" decoding="async" /><figcaption><span>Обратная сторона карты</span></figcaption></figure>
+        <figure><img src="images/club-digital-concept.webp" alt="Концепция цифровой карты LymAir Club на телефоне" width="864" height="1152" loading="lazy" decoding="async" /><figcaption><span>Цифровая карта — концепция</span></figcaption></figure>
+      </div>
+      <p class="lym-club-illustration-note">Это макеты: номера, QR-коды, адрес сайта и надпись о круглосуточной поддержке приведены для примера. Добавление в Wallet и сканирование карт не подключены.</p>
+    </section>
+
+    <section id="cabin-section" class="lym-cabin-section max-w-6xl mx-auto px-4 sm:px-6 py-12" aria-labelledby="cabin-heading">
+      <div class="lym-cabin-heading">
+        <p class="lym-cabin-eyebrow">НА БОРТУ LYMAIR</p>
+        <h2 id="cabin-heading">Комфорт начинается в салоне</h2>
+        <p>Пространство для спокойного путешествия — от посадки до прибытия.</p>
+      </div>
+      <div class="lym-cabin-card">
+        <div class="lym-cabin-gallery">
+          <img src="images/cabin-seats.webp" alt="Кресла в салоне самолёта LymAir" width="1248" height="831" loading="lazy" decoding="async" />
+          <img src="images/cabin-interior.webp" alt="Вид на салон и багажные полки" width="1402" height="736" loading="lazy" decoding="async" />
+        </div>
+        <div class="lym-cabin-copy">
+          <p class="lym-cabin-eyebrow">С ЗАБОТОЙ О ПАССАЖИРАХ</p>
+          <h3>Устраивайтесь поудобнее</h3>
+          <p>Кресла, освещение и место для ручной клади создают комфортную обстановку на борту.</p>
+          <ul class="lym-cabin-features">
+            <li><span>Кресла с подлокотниками</span></li>
+            <li><span>Багажные полки в салоне</span></li>
+            <li><span>Выбор места при бронировании</span></li>
+          </ul>
+          <p class="lym-cabin-note">Изображения иллюстративны. Интерьер и компоновка зависят от типа самолёта.</p>
+          <a class="lym-cabin-link" href="#search-section"><span>Выбрать рейс</span><span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <figure class="lym-window-card">
+        <div class="lym-window-image">
+          <img src="images/window-engine-view.webp" alt="Вид из иллюминатора на крыло, двигатель и облака" width="1247" height="832" loading="lazy" decoding="async" />
+        </div>
+        <figcaption class="lym-window-copy">
+          <p class="lym-cabin-eyebrow">ВИД ИЗ ИЛЛЮМИНАТОРА</p>
+          <h3>Над облаками</h3>
+          <p>Крыло, двигатель и простор за окном — особенный взгляд на путешествие.</p>
+          <p class="lym-photo-credit">Фото: Alexey Petrov / alexey_viper.livejournal.com</p>
+        </figcaption>
+      </figure>
+      <div class="lym-safety-card">
+        <p class="lym-cabin-eyebrow">SUKHOI SUPERJET 100</p>
+        <h3>Иллюстрация карточки безопасности</h3>
+        <p class="lym-safety-warning">Демонстрационное изображение не проверено и не является инструкцией для полёта. На борту следуйте указаниям экипажа и официальной инструкции конкретного самолёта.</p>
+        <details>
+          <summary><span>Показать иллюстрацию</span></summary>
+          <a href="images/ssj100-safety-illustration.webp" target="_blank" rel="noopener noreferrer" aria-label="Открыть иллюстрацию карточки безопасности в полном размере">
+            <img src="images/ssj100-safety-illustration.webp" alt="Демонстрационная карточка безопасности Sukhoi Superjet 100" width="864" height="1152" loading="lazy" decoding="async" />
+          </a>
+        </details>
+      </div>
+    </section>
+
     <!-- ABOUT & SERVICE SECTION -->
     <section id="about-section" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 space-y-6">
+      <div class="lym-airport-card">
+        <img src="images/syktyvkar-airport-level.webp" alt="Здание аэропорта Сыктывкар" width="786" height="516" loading="lazy" decoding="async" />
+        <div class="lym-airport-copy">
+          <p class="lym-cabin-eyebrow">БАЗОВЫЙ АЭРОПОРТ · SCW</p>
+          <h3>Сыктывкар — наша база</h3>
+          <p>Аэропорт Сыктывкар — отправная точка маршрутов LymAir по Республике Коми и за её пределы.</p>
+        </div>
+      </div>
+      <div class="lym-airport-card lym-airport-aircraft">
+        <div class="lym-airport-copy">
+          <p class="lym-cabin-eyebrow">НАШ ФЛОТ · SCW</p>
+          <h3>SSJ-100 «Сыктывкар»</h3>
+          <p>Самолёт LymAir в аэропорту Сыктывкар.</p>
+        </div>
+        <img src="images/ssj100-syktyvkar-airport.webp" alt="Самолёт SSJ-100 «Сыктывкар» в аэропорту Сыктывкар" width="1350" height="736" loading="lazy" decoding="async" />
+      </div>
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <!-- Solid Graphite Description Card (no background symbols) -->
-        <div class="lg:col-span-7 bg-[#111827] text-[#F0F7FF] rounded-3xl p-6 sm:p-8 shadow-md flex flex-col justify-between space-y-6">
+        <div class="lym-about-description lg:col-span-7 bg-[#111827] text-[#F0F7FF] rounded-3xl p-6 sm:p-8 shadow-md flex flex-col justify-between space-y-6">
           <div class="space-y-3">
             <div class="text-xs font-bold uppercase tracking-wider text-[#60A5FA]">Базовый аэропорт: Сыктывкар (SCW)</div>
             <h2 class="font-display text-3xl tracking-wide">О КОМПАНИИ LYMAIR</h2>
             <p class="text-sm leading-relaxed text-[#F0F7FF]/90">
-              Региональная авиакомпания, созданная для надёжных перелётов над пармой, реками и снежными просторами Республики Коми. Мы связываем отдалённые города и сёла с крупными центрами в любую погоду.
+              LymAir — проект региональной авиакомпании с базой в Сыктывкаре. На сайте доступны поиск рейсов по Республике Коми и другим городам России, онлайн-табло, регистрация и сведения о флоте.
             </p>
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-white/15">
             <div>
-              <div class="font-display text-3xl text-[#60A5FA]">20</div>
+              <div id="aboutFleetCount" class="font-display text-3xl text-[#60A5FA]">20</div>
               <div class="text-[11px] font-bold">Бортов во флоте</div>
             </div>
             <div>
-              <div class="font-display text-3xl text-[#60A5FA]">96%</div>
-              <div class="text-[11px] font-bold">Пунктуальность</div>
+              <div id="aboutFleetTypes" class="font-display text-3xl text-[#60A5FA]">5</div>
+              <div class="text-[11px] font-bold">Типов самолётов</div>
             </div>
             <div>
-              <div class="font-display text-3xl text-[#60A5FA]">12</div>
-              <div class="text-[11px] font-bold">Направлений</div>
+              <div class="font-display text-3xl text-[#60A5FA]">SCW</div>
+              <div class="text-[11px] font-bold">Базовый аэропорт</div>
             </div>
             <div>
               <div class="font-display text-3xl text-[#60A5FA]">2026</div>
-              <div class="text-[11px] font-bold">Декабрь • Сыктывкар</div>
+              <div class="text-[11px] font-bold">Год основания</div>
             </div>
           </div>
         </div>
@@ -592,7 +703,8 @@
               </div>
               <div>
                 <div class="font-bold text-sm text-[#111827]">Электронные услуги</div>
-                <div class="text-[#1D4ED8]/85 mt-0.5">Онлайн-регистрация и программа накопления бонусных баллов по результатам перелёта.</div>
+                <div class="text-[#1D4ED8]/85 mt-0.5">Онлайн-регистрация и демонстрационная программа бонусных баллов.</div>
+                <a href="#loyalty-section" class="inline-block mt-1 font-bold text-[#1D4ED8] hover:underline">О программе LymAir Club</a>
               </div>
             </div>
           </div>
@@ -611,13 +723,14 @@
     </div>
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs">
       <div>
-        <div class="font-display text-xl text-white">Lym<span class="text-[#60A5FA]">Air</span></div>
+        <div class="lym-logo-lockup"><img src="images/lymair-logo.png" alt="LymAir" /></div>
         <div class="text-[#93C5FD] mt-1">Региональные авиалинии Республики Коми • Основана в декабре 2026</div>
       </div>
       <div class="flex flex-wrap items-center gap-4">
         <a href="#search-section" class="hover:text-white transition">Поиск рейсов</a>
         <a href="#checkin-section" class="hover:text-white transition">Онлайн-регистрация</a>
         <a href="#fleet-section" class="hover:text-white transition">Флот</a>
+        <a href="#loyalty-section" class="hover:text-white transition">LymAir Club</a>
         <a href="support.html" class="px-3.5 py-2 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white font-bold transition">Поддержка</a>
       </div>
     </div>
@@ -754,7 +867,7 @@
             <!-- Full Komi Flag Header -->
             <div>
               <div class="bg-[#0039A6] text-white px-5 pt-4 pb-3 flex items-center justify-between">
-                <div class="font-display text-lg tracking-wide">Lym<span class="text-[#BFDBFE]">Air</span></div>
+                <div class="lym-logo-lockup lym-logo-lockup--compact"><img src="images/lymair-logo.png" alt="LymAir" /></div>
                 <div id="passFlightNum" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-white/20 text-white">LY-011</div>
               </div>
               <div class="bg-[#009B3A] text-white px-5 py-4 flex items-center justify-between">
@@ -846,9 +959,9 @@
     </div>
   </div>
 
-  <script src="data.js?v=lymair-splash-polish-v16-20261211"></script>
-  <script src="i18n.js?v=lymair-i18n-v8"></script>
-  <script src="app.js?v=lymair-motion-v1"></script>
+  <script src="data.js?v=lymair-green-fleet-v1"></script>
+  <script src="i18n.js?v=lymair-airport-plane-v1"></script>
+  <script src="app.js?v=lymair-club-v1"></script>
   <script src="auth.js?v=lym-auth-1"></script>
   <!-- Top Greeting Popup -->
   <div id="lymGreetingBanner" role="status" aria-live="polite" class="lym-greeting-banner">
