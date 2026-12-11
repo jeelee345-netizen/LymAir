@@ -2120,7 +2120,7 @@ select:focus-visible {
   display: block;
 }
 
-header a > .lym-brand-mark {
+header a > div.lym-brand-mark {
   background: linear-gradient(145deg, #173B58, #10243A) !important;
   border-color: rgba(168, 232, 250, .62) !important;
 }
