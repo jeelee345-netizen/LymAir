@@ -31,6 +31,8 @@
 [data-theme="dark"] #mobileMenu a { color: #d6e8df !important; }
 [data-theme="dark"] header nav a:hover { color: #82dbac !important; }
 [data-theme="dark"] header .text-\[\#1D4ED8\] { color: #9dcdb5 !important; }
+[data-theme="dark"] .lym-brand-wordmark,
+[data-theme="dark"] .support-brand-name { filter: brightness(0) invert(1); }
 [data-theme="dark"] #mobileMenu { background: #172a2c !important; }
 [data-theme="dark"] #mobileMenu a { border-color: #304941; }
 [data-theme="dark"] #mobileMenuBtn,

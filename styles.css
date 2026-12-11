@@ -1730,6 +1730,11 @@ button:active:not(:disabled) {
   border: 1px solid #D2E2EF;
 }
 
+.lym-brand-mark img,
+.support-mark img {
+  border-radius: 22%;
+}
+
 .lym-brand-wordmark {
   display: block;
   width: 112px;
