@@ -17,84 +17,78 @@
   <link rel="stylesheet" href="lym-ui.css?v=lym-ui-1" />
 </head>
 <body class="min-h-screen flex flex-col">
-  <!-- Splash Screen -->
-  <div id="lymSplash" role="status" aria-label="Загрузка LymAir">
-    <div class="lym-splash-background" aria-hidden="true">
-      <img class="lym-splash-bg-slide is-active" src="https://images.unsplash.com/photo-1525302220185-c387a117886e?fm=jpg&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&amp;ixlib=rb-4.1.0&amp;q=60&amp;w=2400" alt="" fetchpriority="high" decoding="async" />
-      <img class="lym-splash-bg-slide" src="https://commons.wikimedia.org/wiki/Special:FilePath/Cordon_of_the_Yugyd-Va_National_Park.jpg?width=2000" alt="" loading="eager" decoding="async" />
-      <img class="lym-splash-bg-slide" src="https://commons.wikimedia.org/wiki/Special:FilePath/Ugid_Va.jpg?width=2000" alt="" loading="eager" decoding="async" />
-      <img class="lym-splash-bg-slide" src="https://commons.wikimedia.org/wiki/Special:FilePath/%D0%AE%D0%B3%D1%8B%D0%B4-%D0%92%D0%B0.jpg?width=1800" alt="" loading="eager" decoding="async" />
-      <img class="lym-splash-bg-slide" src="https://commons.wikimedia.org/wiki/Special:FilePath/Ust-Vymsky_District,_Komi_Republic,_Russia_-_panoramio_(4).jpg?width=2000" alt="" loading="eager" decoding="async" />
+  <!-- Intro / заставка -->
+  <div id="lymIntro" role="status" aria-live="polite" aria-label="Загрузка LymAir">
+    <div class="in-bg" aria-hidden="true">
+      <img class="in-slide is-active" src="https://images.unsplash.com/photo-1525302220185-c387a117886e?fm=jpg&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&amp;ixlib=rb-4.1.0&amp;q=60&amp;w=2400" alt="" decoding="async" fetchpriority="high" />
+      <img class="in-slide" src="https://commons.wikimedia.org/wiki/Special:FilePath/Cordon_of_the_Yugyd-Va_National_Park.jpg?width=2000" alt="" decoding="async" />
+      <img class="in-slide" src="https://commons.wikimedia.org/wiki/Special:FilePath/Ugid_Va.jpg?width=2000" alt="" decoding="async" />
+      <img class="in-slide" src="https://commons.wikimedia.org/wiki/Special:FilePath/%D0%AE%D0%B3%D1%8B%D0%B4-%D0%92%D0%B0.jpg?width=1800" alt="" decoding="async" />
+      <img class="in-slide" src="https://commons.wikimedia.org/wiki/Special:FilePath/Ust-Vymsky_District,_Komi_Republic,_Russia_-_panoramio_(4).jpg?width=2000" alt="" decoding="async" />
     </div>
-    <div class="lym-splash-overlay" aria-hidden="true"></div>
-    <button id="lymSplashSkip" type="button" aria-label="Пропустить заставку">Пропустить</button>
-    <div class="lym-splash-center">
-      <div class="lym-splash-logo" aria-label="LymAir">
-        <img src="images/lymair-snowflake.svg" width="68" height="68" alt="" aria-hidden="true" />
-      </div>
-      <div class="lym-splash-brand">Lym<span>Air</span></div>
-      <div class="lym-splash-sub">Региональные авиалинии • Республика Коми</div>
+    <div class="in-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+    <button id="lymIntroSkip" class="in-skip" type="button" aria-label="Пропустить заставку"><span>Пропустить</span><kbd>Esc</kbd></button>
+    <div class="in-center">
+      <div class="in-mark" aria-hidden="true"><span class="in-ring"></span><img src="images/lymair-snowflake.svg" width="46" height="46" alt="" /></div>
+      <div class="in-word" aria-label="LymAir"><span style="--i:0">L</span><span style="--i:1">y</span><span style="--i:2">m</span><span style="--i:3" class="a">A</span><span style="--i:4" class="a">i</span><span style="--i:5" class="a">r</span></div>
+      <p class="in-tag">Региональные авиалинии • Республика Коми</p>
     </div>
-    <div class="lym-splash-loader">
-      <div class="lym-splash-meta">
-        <span id="lymSplashStatus">Подготовка к взлёту…</span>
-        <span id="lymSplashPct">0%</span>
+    <div class="in-route" id="lymIntroRoute">
+      <div class="in-route-top"><span id="lymIntroStatus">Взлёт из Сыктывкара…</span><span class="in-pct"><b id="lymIntroPct">0</b>%</span></div>
+      <div class="in-line" aria-hidden="true">
+        <div class="in-line-fill" id="lymIntroFill"></div>
+        <div class="in-plane" id="lymIntroPlane"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></div>
       </div>
-      <div class="lym-splash-track">
-        <div id="lymSplashFill" class="lym-splash-fill"></div>
-        <div id="lymSplashPlane" class="lym-splash-plane" aria-hidden="true">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
-          </svg>
-        </div>
-      </div>
-      <div class="lym-splash-runway">
-        <span>ВПП • СТАРТ</span>
-        <span>ПОСАДКА • ГОТОВО</span>
-      </div>
+      <div class="in-route-ends"><span><b>SCW</b> Сыктывкар</span><span>Ваш рейс</span></div>
     </div>
   </div>
   <script>
     (function () {
-      var splash = document.getElementById('lymSplash');
-      if (!splash) return;
-      var slides = splash.querySelectorAll('.lym-splash-bg-slide');
-      var index = 0;
-      var progress = document.getElementById('lymSplashPct');
-      var status = document.getElementById('lymSplashStatus');
-      var started = Date.now();
-      var finished = false;
-      var progressTimer;
-      var slideTimer;
-      var finish = function () {
-        if (finished) return;
-        finished = true;
-        window.clearInterval(progressTimer);
-        window.clearInterval(slideTimer);
-        splash.classList.add('is-done');
-        window.setTimeout(function () {
-          if (splash.parentNode) splash.parentNode.removeChild(splash);
-        }, 600);
-      };
-      var skip = document.getElementById('lymSplashSkip');
-      if (skip) skip.addEventListener('click', finish);
-      slideTimer = window.setInterval(function () {
-        if (!splash.parentNode || splash.classList.contains('is-done') || slides.length < 2) return;
-        slides[index].classList.remove('is-active');
-        index = (index + 1) % slides.length;
-        slides[index].classList.add('is-active');
-      }, 1800);
-      progressTimer = window.setInterval(function () {
-        var amount = Math.min(100, Math.round((Date.now() - started) / 3400 * 100));
-        if (progress) progress.textContent = amount + '%';
-        if (status) {
-          status.textContent = amount < 24 ? 'Взлёт из Сыктывкара…'
-            : amount < 78 ? 'Подготовка расписания и рейсов…'
-            : amount < 96 ? 'Завершение загрузки…' : 'Готово к работе';
-        }
-        if (amount >= 100) window.clearInterval(progressTimer);
-      }, 50);
-      window.setTimeout(finish, 4500);
+      var el = document.getElementById('lymIntro');
+      if (!el) return;
+      var root = document.documentElement;
+      var seen = false;
+      try { seen = sessionStorage.getItem('lymIntroSeen') === '1'; } catch (e) {}
+      if (seen) { el.parentNode.removeChild(el); return; }   // в этой сессии заставку уже показывали
+      root.classList.add('in-lock');
+      var slides = el.querySelectorAll('.in-slide');
+      var pct = document.getElementById('lymIntroPct');
+      var fill = document.getElementById('lymIntroFill');
+      var route = document.getElementById('lymIntroRoute');
+      var status = document.getElementById('lymIntroStatus');
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var MIN = reduce ? 700 : 2600, MAX = 5000;
+      var t0 = Date.now(), idx = 0, done = false, raf, slideTimer;
+      function finish() {
+        if (done) return; done = true;
+        cancelAnimationFrame(raf); clearInterval(slideTimer);
+        try { sessionStorage.setItem('lymIntroSeen', '1'); } catch (e) {}
+        el.classList.add('is-done');
+        document.removeEventListener('keydown', onKey);
+        setTimeout(function () { root.classList.remove('in-lock'); if (el.parentNode) el.parentNode.removeChild(el); }, 800);
+      }
+      function onKey(ev) { if (ev.key === 'Escape' || ev.key === 'Enter') finish(); }
+      document.addEventListener('keydown', onKey);
+      document.getElementById('lymIntroSkip').addEventListener('click', finish);
+      slideTimer = setInterval(function () {
+        if (slides.length < 2) return;
+        slides[idx].classList.remove('is-active'); idx = (idx + 1) % slides.length; slides[idx].classList.add('is-active');
+      }, 2200);
+      function ease(x) { return 1 - Math.pow(1 - x, 2.4); }
+      function tick() {
+        var el_ = Date.now() - t0;
+        var loaded = document.readyState === 'complete';
+        var p = ease(Math.min(1, el_ / MIN)) * (loaded ? 100 : 92);
+        if (loaded && el_ >= MIN) p = 100;
+        p = Math.round(p);
+        pct.textContent = p;
+        fill.style.width = p + '%';
+        route.style.setProperty('--p', p + '%');
+        status.textContent = p < 25 ? 'Взлёт из Сыктывкара…' : p < 80 ? 'Подготовка расписания и рейсов…' : p < 100 ? 'Заходим на посадку…' : 'Готово к работе';
+        if (p >= 100 || el_ >= MAX) { setTimeout(finish, 280); return; }
+        raf = requestAnimationFrame(tick);
+      }
+      raf = requestAnimationFrame(tick);
     })();
   </script>
 

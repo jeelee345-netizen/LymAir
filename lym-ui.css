@@ -301,3 +301,98 @@ select.lym-input { appearance: none; -webkit-appearance: none; padding-right: 36
 #mobileMenu { background: #fff !important; border-color: var(--u-line) !important; }
 header.sticky { border-bottom-color: var(--u-line) !important; }
 header.sticky::after, header .komi-flag-ribbon { opacity: .9; }
+
+/* =====================================================================
+   Заставка (intro): северное сияние, стеклянный знак, побуквенное
+   появление названия, маршрут-прогресс. Уважает prefers-reduced-motion.
+   ===================================================================== */
+html.in-lock, html.in-lock body { overflow: hidden !important; }
+#lymIntro {
+  position: fixed; inset: 0; z-index: 9999; overflow: hidden; color: #fff;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: radial-gradient(120% 90% at 50% 0%, #10303A 0%, #08141F 55%, #050C14 100%);
+  transition: opacity .7s cubic-bezier(.22,1,.36,1), transform .8s cubic-bezier(.22,1,.36,1), filter .7s, visibility .8s;
+}
+#lymIntro.is-done { opacity: 0; transform: scale(1.04); filter: blur(10px); visibility: hidden; pointer-events: none; }
+
+/* фон: фото Коми под тёмной вуалью с медленным «наездом» */
+#lymIntro .in-bg { position: absolute; inset: 0; }
+#lymIntro .in-bg::after {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(80% 70% at 50% 45%, rgba(5,12,20,.2) 0%, rgba(5,12,20,.78) 100%);
+}
+#lymIntro .in-slide {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0;
+  transform: scale(1.06); filter: saturate(.8) contrast(1.05);
+  transition: opacity 1.6s ease;
+}
+#lymIntro .in-slide.is-active { opacity: .42; animation: in-kb 9s ease-out forwards; }
+@keyframes in-kb { from { transform: scale(1.06); } to { transform: scale(1.16); } }
+
+/* северное сияние */
+#lymIntro .in-aurora { position: absolute; inset: -20%; mix-blend-mode: screen; opacity: .55; pointer-events: none; }
+#lymIntro .in-aurora i { position: absolute; border-radius: 50%; filter: blur(80px); animation: in-drift 14s ease-in-out infinite alternate; }
+#lymIntro .in-aurora i:nth-child(1) { width: 55vmax; height: 24vmax; left: 4%; top: 6%; background: rgba(46,229,157,.55); }
+#lymIntro .in-aurora i:nth-child(2) { width: 45vmax; height: 20vmax; right: 0; top: 18%; background: rgba(26,167,161,.5); animation-duration: 17s; animation-delay: -4s; }
+#lymIntro .in-aurora i:nth-child(3) { width: 38vmax; height: 18vmax; left: 30%; top: 2%; background: rgba(91,108,255,.38); animation-duration: 20s; animation-delay: -9s; }
+@keyframes in-drift { from { transform: translate3d(-6%, -3%, 0) rotate(-4deg); } to { transform: translate3d(8%, 5%, 0) rotate(5deg); } }
+
+/* кнопка «Пропустить» */
+#lymIntro .in-skip {
+  position: absolute; top: max(20px, env(safe-area-inset-top)); right: 20px; z-index: 3;
+  display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 8px 10px 8px 16px;
+  border-radius: 999px; border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.1);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  color: #fff; font-size: 13px; font-weight: 700; cursor: pointer; transition: background .2s, border-color .2s;
+}
+#lymIntro .in-skip:hover { background: rgba(255,255,255,.2); border-color: rgba(255,255,255,.4); }
+#lymIntro .in-skip kbd { font: 600 11px/1 'Inter', system-ui, sans-serif; padding: 4px 7px; border-radius: 7px; background: rgba(255,255,255,.16); color: rgba(255,255,255,.85); }
+@media (hover: none) { #lymIntro .in-skip kbd { display: none; } #lymIntro .in-skip { padding-right: 16px; } }
+
+/* центр: знак, название, подпись */
+#lymIntro .in-center { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 20px; }
+#lymIntro .in-mark {
+  position: relative; width: 92px; height: 92px; border-radius: 28px; display: grid; place-items: center;
+  background: linear-gradient(145deg, rgba(255,255,255,.2), rgba(255,255,255,.05));
+  border: 1px solid rgba(255,255,255,.28);
+  -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+  box-shadow: 0 20px 60px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.35), 0 0 60px rgba(46,229,157,.25);
+  animation: in-pop .9s cubic-bezier(.22,1,.36,1) both, in-float 5s ease-in-out 1s infinite;
+}
+#lymIntro .in-mark img { filter: drop-shadow(0 0 12px rgba(143,217,178,.7)); }
+#lymIntro .in-ring { position: absolute; inset: -2px; border-radius: 30px; border: 1.5px solid rgba(143,217,178,.6); animation: in-ring 2.6s ease-out .8s infinite; }
+@keyframes in-pop { from { opacity: 0; transform: translateY(14px) scale(.8); } to { opacity: 1; transform: none; } }
+@keyframes in-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes in-ring { from { opacity: .8; transform: scale(1); } to { opacity: 0; transform: scale(1.55); } }
+
+#lymIntro .in-word { margin-top: 28px; display: flex; font-size: clamp(54px, 11vw, 104px); line-height: 1; font-weight: 800; letter-spacing: -.045em; }
+#lymIntro .in-word span {
+  display: inline-block; opacity: 0; transform: translateY(40%); filter: blur(10px);
+  animation: in-rise .85s cubic-bezier(.22,1,.36,1) forwards; animation-delay: calc(.35s + var(--i) * 80ms);
+}
+#lymIntro .in-word .a { background: linear-gradient(180deg, #A8F0C8 0%, #3FD18F 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@keyframes in-rise { to { opacity: 1; transform: none; filter: blur(0); } }
+#lymIntro .in-tag {
+  margin: 18px 0 0; font-size: 12px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: rgba(255,255,255,.78);
+  opacity: 0; animation: in-fade .9s ease 1.2s forwards;
+}
+@keyframes in-fade { to { opacity: 1; } }
+
+/* маршрут-прогресс */
+#lymIntro .in-route { --p: 0%; position: absolute; z-index: 2; left: 50%; bottom: max(40px, env(safe-area-inset-bottom)); width: min(560px, 86vw); transform: translateX(-50%); opacity: 0; animation: in-fade .8s ease .9s forwards; }
+#lymIntro .in-route-top { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; font-weight: 600; color: rgba(255,255,255,.85); margin-bottom: 14px; }
+#lymIntro .in-pct { font-variant-numeric: tabular-nums; color: #fff; font-size: 13px; }
+#lymIntro .in-pct b { font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+#lymIntro .in-line { position: relative; height: 4px; border-radius: 999px; background: rgba(255,255,255,.16); }
+#lymIntro .in-line-fill { height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #1AA7A1, #5EE0A0); box-shadow: 0 0 18px rgba(94,224,160,.65); }
+#lymIntro .in-plane { position: absolute; top: 50%; left: var(--p); width: 34px; height: 34px; margin: -17px 0 0 -17px; display: grid; place-items: center; transform: rotate(90deg); color: #fff; filter: drop-shadow(0 0 10px rgba(143,217,178,.9)); }
+#lymIntro .in-route-ends { display: flex; justify-content: space-between; margin-top: 14px; font-size: 12px; font-weight: 500; color: rgba(255,255,255,.62); }
+#lymIntro .in-route-ends b { color: #fff; font-weight: 800; letter-spacing: .06em; margin-right: 4px; }
+
+@media (max-width: 480px) { #lymIntro .in-mark { width: 80px; height: 80px; border-radius: 24px; } #lymIntro .in-tag { letter-spacing: .16em; font-size: 11px; } }
+@media (prefers-reduced-motion: reduce) {
+  #lymIntro .in-slide.is-active { animation: none; }
+  #lymIntro .in-aurora i, #lymIntro .in-ring, #lymIntro .in-mark { animation: none !important; }
+  #lymIntro .in-word span, #lymIntro .in-tag, #lymIntro .in-route { animation: none !important; opacity: 1 !important; transform: none !important; filter: none !important; }
+  #lymIntro .in-route { transform: translateX(-50%) !important; }
+}
