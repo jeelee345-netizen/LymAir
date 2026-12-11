@@ -8,7 +8,7 @@
       passengerName: 'Сидоров Леонид Алексеевич', birthDate: '1992-05-14', docNumber: '8714 523910',
       phone: '+7 (912) 555-01-42', email: 'sidorov@komi.ru',
       paymentMethod: 'sbp', checkedIn: false, fleetFilter: 'all', expandedFleetId: null, fleetLayoutChoice: { ssj100: 'ssj100_biz', e175: 'e175_biz' },
-      boardDir: 'dep', boardDate: 'today', boardAirport: 'SCW', boardHideCompleted: false, boardSort: 'asc', boardQuery: '', expandedBoardId: null, boardSpinDeg: 0,
+      boardDir: 'dep', boardDate: 'today', boardAirport: 'SCW', boardHideCompleted: false, boardSort: 'asc', boardQuery: '', boardStatus: 'all', expandedBoardId: null, boardSpinDeg: 0,
       profileLoggedIn: false, miles: 2450,
       pastFlights: [
         { id: 'LY-013', from: 'SCW', to: 'DME', date: '18 ноя 2026', seat: '7A', tariff: 'Стандарт', milesEarned: 220 },
@@ -410,6 +410,8 @@
       const ap = state.boardAirport;
       const q = state.boardQuery.trim().toLowerCase();
       const isArr = state.boardDir === 'arr';
+      const boardItems = getBoardItemsForDate();
+      const matchesAirport = (item) => ap === 'ALL' || (isArr ? item.to === ap : item.from === ap);
 
       document.querySelectorAll('.board-tab-btn').forEach((btn) => {
         btn.classList.toggle('active', btn.dataset.boardDir === state.boardDir);
@@ -430,12 +432,35 @@
         sortSel.options[1].textContent = isArr ? 'Время прибытия по убыванию' : 'Время отправления по убыванию';
       }
 
-      let filtered = getBoardItemsForDate().filter((item) => {
-        if (ap !== 'ALL') {
-          if (!isArr && item.from !== ap) return false;
-          if (isArr && item.to !== ap) return false;
-        }
+      const airportItems = boardItems.filter(matchesAirport);
+      const statusFilters = [
+        { id: 'all', label: 'Все рейсы', matches: () => true },
+        { id: 'scheduled', label: 'По расписанию', matches: (item) => item.status === 'scheduled' },
+        { id: 'delayed', label: 'Задержаны', matches: (item) => item.status === 'delayed' },
+        { id: 'cancelled', label: 'Отменены', matches: (item) => item.status === 'cancelled' },
+        { id: 'active', label: 'Посадка / в пути', matches: (item) => item.status === 'boarding' || item.status === 'in_air' }
+      ];
+      const filterContainer = $('boardStatusFilters');
+      if (filterContainer) {
+        filterContainer.innerHTML = statusFilters.map((filter) => {
+          const count = airportItems.filter(filter.matches).length;
+          const active = state.boardStatus === filter.id;
+          return `<button type="button" class="board-status-filter ${active ? 'active' : ''}" data-board-status="${filter.id}" aria-pressed="${active}">
+            <span>${filter.label}</span><span class="board-status-count">${count}</span>
+          </button>`;
+        }).join('');
+        filterContainer.querySelectorAll('[data-board-status]').forEach((button) => {
+          button.addEventListener('click', () => {
+            state.boardStatus = button.dataset.boardStatus;
+            state.expandedBoardId = null;
+            renderFlightBoard();
+          });
+        });
+      }
+
+      let filtered = airportItems.filter((item) => {
         if (state.boardHideCompleted && item.status === 'arrived') return false;
+        if (!statusFilters.find((filter) => filter.id === state.boardStatus)?.matches(item)) return false;
         if (!q) return true;
         const hay = `${item.id} ${item.from} ${item.to} ${CITIES[item.from]} ${CITIES[item.to]} ${item.aircraft} ${item.reg}`.toLowerCase();
         return hay.includes(q);
@@ -449,44 +474,50 @@
 
       const container = $('boardContainer');
       if (filtered.length === 0) {
-        container.innerHTML = `<div class="bg-white border border-[#D6E8FF] rounded-2xl p-6 text-center text-xs font-bold text-[#111827]">По выбранным параметрам рейсов нет — измените дату, аэропорт или фильтр.</div>`;
+        const statusFilter = statusFilters.find((filter) => filter.id === state.boardStatus);
+        container.innerHTML = `<div class="bg-white border border-[#D6E8FF] rounded-2xl p-6 text-center text-xs font-bold text-[#111827]">Рейсов${statusFilter && statusFilter.id !== 'all' ? ` со статусом «${statusFilter.label.toLowerCase()}»` : ''} по выбранным параметрам не найдено. Измените дату, аэропорт, поиск или фильтр статуса.</div>`;
         return;
       }
 
       container.innerHTML = filtered.map((item) => {
         const sched = isArr ? item.schedArr : item.schedDep;
         const actual = isArr ? item.actualArr : item.actualDep;
-        const planLabel = isArr ? 'Прибытие по плану:' : 'Отправление по плану:';
         const factLabel = isArr
-          ? (item.status === 'arrived' ? 'Прибытие по факту:' : 'Расчётное прибытие:')
-          : (item.status === 'in_air' || item.status === 'arrived' ? 'Отправление по факту:' : 'Расчётное отправление:');
+          ? (item.status === 'arrived' ? 'Факт' : 'Расчёт')
+          : (item.status === 'in_air' || item.status === 'arrived' ? 'Факт' : 'Расчёт');
         const isOpen = state.expandedBoardId === item.id;
         const inFlight = item.progress > 0 && item.progress < 100;
         const badgeText = (!isArr && item.status === 'in_air') ? 'Отправлен • в воздухе' : item.statusLabel;
 
         return `
-          <div data-board-card="${item.id}" class="board-card">
-            <div class="flex items-start justify-between gap-3">
-              <div class="space-y-1.5 min-w-0 flex-1">
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="text-sm font-extrabold text-[#111827]">${item.id}</span>
+          <button type="button" data-board-card="${item.id}" class="board-card board-card-${item.status}" aria-expanded="${isOpen}" aria-label="${item.id}, ${CITIES[item.from]} — ${CITIES[item.to]}, ${badgeText}, ${actual}">
+            <div class="board-card-summary">
+              <div class="board-card-route">
+                <div class="board-card-identity">
+                  <span class="board-flight-id">${item.id}</span>
                   <span class="board-badge badge-${item.status}">${badgeText}</span>
                 </div>
-                <div class="text-sm font-bold text-[#111827]">
-                  ${CITIES[item.from]} <span class="text-[#1D4ED8]">→</span> ${CITIES[item.to]}
-                </div>
-                <div class="text-xs text-[#64748B] space-y-0.5 pt-0.5">
-                  <div>${planLabel} <span class="font-bold text-[#111827]">${sched}</span></div>
-                  <div>${factLabel} <span class="font-bold ${item.status === 'cancelled' ? 'text-[#991B1B]' : (actual !== sched ? 'text-[#92400E]' : 'text-[#111827]')}">${actual}</span></div>
+                <div class="board-route-cities">
+                  <span>${CITIES[item.from]}</span><span class="board-route-arrow" aria-hidden="true">→</span><span>${CITIES[item.to]}</span>
                 </div>
               </div>
-              <svg class="board-chevron ${isOpen ? 'open' : ''} shrink-0 mt-1" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <div class="board-card-times">
+                <div class="board-time-cell">
+                  <span class="board-time-label">План</span>
+                  <strong>${sched}</strong>
+                </div>
+                <div class="board-time-cell">
+                  <span class="board-time-label">${factLabel}</span>
+                  <strong class="${item.status === 'cancelled' ? 'is-cancelled' : (actual !== sched ? 'is-delayed' : '')}">${actual}</strong>
+                </div>
+              </div>
+              <svg class="board-chevron ${isOpen ? 'open' : ''}" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="6 9 12 15 18 9"/>
               </svg>
             </div>
 
             ${isOpen ? `
-              <div class="board-details-anim mt-3 pt-3 border-t border-[#D6E8FF] space-y-2 text-xs">
+              <div class="board-details-anim board-details">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <span class="font-bold text-[#111827]">${item.aircraft}</span>
                   <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-[#F0F7FF] border border-[#D6E8FF] text-[#1D4ED8]">${item.reg} • Выход ${item.gate}</span>
@@ -506,7 +537,7 @@
                 ${item.reason ? `<div class="text-[11px] font-semibold ${item.status === 'cancelled' ? 'text-[#991B1B] bg-[#FEE2E2]/50' : 'text-[#92400E] bg-[#FEF3C7]/60'} rounded-lg px-2.5 py-1.5">Причина: ${item.reason}</div>` : ''}
               </div>
             ` : ''}
-          </div>
+          </button>
         `;
       }).join('');
 

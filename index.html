@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=lymair-snowflake-mark-v20-20261211" />
-  <link rel="stylesheet" href="lym-ui.css?v=lym-ui-1" />
+  <link rel="stylesheet" href="lym-ui.css?v=lym-ui-board-v2" />
 </head>
 <body class="min-h-screen flex flex-col">
   <!-- Intro / заставка -->
@@ -356,10 +356,10 @@
 
     <!-- ONLINE FLIGHT BOARD SECTION -->
     <section id="board-section" class="max-w-6xl mx-auto px-4 sm:px-6 pb-12 pt-4">
-      <div class="bg-[#F0F7FF] rounded-3xl border border-[#D6E8FF] shadow-sm overflow-hidden">
+      <div class="bg-[#F0F7FF] rounded-3xl border border-[#D6E8FF] shadow-sm overflow-hidden lym-board-shell">
         <!-- Top White Control Panel -->
-        <div class="bg-white p-5 sm:p-7 space-y-4 border-b border-[#D6E8FF]">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="bg-white p-5 sm:p-7 space-y-4 border-b border-[#D6E8FF] lym-board-header">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 lym-board-heading">
             <h2 class="font-display text-2xl sm:text-3xl text-[#111827]">Онлайн-табло</h2>
             <div class="flex items-center gap-2.5">
               <span class="text-xs text-[#64748B]">Последнее обновление: <strong id="boardUpdatedAt" class="text-[#111827]">13:26:58</strong></span>
@@ -434,7 +434,8 @@
         </div>
 
         <!-- Bottom Light List Area -->
-        <div class="p-4 sm:p-6 space-y-3">
+        <div class="p-4 sm:p-6 space-y-3 lym-board-list">
+          <div id="boardStatusFilters" class="board-status-filters" role="group" aria-label="Фильтр рейсов по статусу"></div>
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px]">
             <span class="text-[#1D4ED8]">В табло указано местное время отправления и прибытия</span>
             <select id="boardSortSelect" class="bg-transparent font-bold text-[#111827] focus:outline-none cursor-pointer self-start sm:self-auto">
@@ -847,7 +848,7 @@
 
   <script src="data.js?v=lymair-splash-polish-v16-20261211"></script>
   <script src="i18n.js?v=lymair-i18n-v8"></script>
-  <script src="app.js?v=lymair-splash-polish-v16-20261211"></script>
+  <script src="app.js?v=lymair-board-v2"></script>
   <script src="auth.js?v=lym-auth-1"></script>
   <!-- Top Greeting Popup -->
   <div id="lymGreetingBanner" role="status" aria-live="polite" class="lym-greeting-banner">

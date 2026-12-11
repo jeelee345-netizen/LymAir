@@ -396,3 +396,344 @@ html.in-lock, html.in-lock body { overflow: hidden !important; }
   #lymIntro .in-word span, #lymIntro .in-tag, #lymIntro .in-route { animation: none !important; opacity: 1 !important; transform: none !important; filter: none !important; }
   #lymIntro .in-route { transform: translateX(-50%) !important; }
 }
+
+
+.board-status-filters {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 2px 6px;
+  scrollbar-width: thin;
+}
+.board-status-filter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex: 0 0 auto;
+  min-height: 36px;
+  padding: 6px 11px;
+  border: 1px solid #D6E8FF;
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: #45596F;
+  font-size: 11px;
+  font-weight: 700;
+  transition: background .16s ease, color .16s ease, border-color .16s ease;
+}
+.board-status-filter:hover { border-color: #93C5FD; color: #10243A; }
+.board-status-filter.active { border-color: #315F9C; background: #315F9C; color: #FFFFFF; }
+.board-status-count {
+  display: inline-grid;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  place-items: center;
+  border-radius: 999px;
+  background: #EDF4FA;
+  color: #315F9C;
+  font-size: 10px;
+  line-height: 1;
+}
+.board-status-filter.active .board-status-count { background: rgba(255,255,255,.2); color: #FFFFFF; }
+
+
+/* Flight board: compact controls and a clear, glanceable schedule */
+#board-section .lym-board-shell {
+  overflow: hidden;
+  border: 1px solid #E1E9F1 !important;
+  border-radius: 22px !important;
+  background: #FFFFFF !important;
+  box-shadow: 0 10px 32px rgba(16,36,58,.045) !important;
+}
+#board-section .lym-board-header {
+  display: grid;
+  gap: 16px !important;
+  padding: clamp(18px, 2.4vw, 26px) !important;
+  border-bottom: 1px solid #E8EEF4 !important;
+  background: #FFFFFF !important;
+}
+#board-section .lym-board-heading h2 {
+  font-size: clamp(24px, 3vw, 30px) !important;
+  letter-spacing: -.04em !important;
+}
+#board-section .lym-board-heading > div {
+  gap: 10px;
+}
+#board-section #boardUpdatedAt {
+  font-variant-numeric: tabular-nums;
+}
+#board-section #boardRefreshBtn {
+  min-height: 34px;
+  border: 1px solid #E1E9F1 !important;
+  border-radius: 10px !important;
+  background: #FFFFFF !important;
+  color: #315F9C !important;
+}
+#board-section #boardRefreshBtn:hover {
+  background: #F4F8FB !important;
+  border-color: #C8D9E7 !important;
+}
+
+#board-section .board-tabs {
+  width: fit-content;
+  gap: 3px;
+  padding: 3px;
+  border: 0 !important;
+  border-radius: 11px;
+  background: #F2F6F9;
+}
+#board-section .board-tab-btn,
+#board-section .board-tab-btn.active {
+  min-width: 82px;
+  padding: 8px 14px !important;
+  border: 0 !important;
+  border-radius: 8px;
+  background: transparent !important;
+  color: #627488 !important;
+  font-size: 12px;
+}
+#board-section .board-tab-btn.active {
+  background: #FFFFFF !important;
+  color: #10243A !important;
+  box-shadow: 0 1px 3px rgba(16,36,58,.12);
+}
+#board-section .board-tab-btn::after { display: none !important; }
+
+#board-section .board-date-grid {
+  width: min(100%, 480px);
+  gap: 4px;
+  padding: 4px;
+  border-radius: 13px;
+  background: #F2F6F9;
+}
+#board-section .board-date-btn,
+#board-section .board-date-btn.active {
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 0 !important;
+  border-radius: 10px !important;
+  background: transparent !important;
+  color: #52677D !important;
+}
+#board-section .board-date-btn:hover { background: #E8EFF5 !important; }
+#board-section .board-date-btn.active {
+  background: #FFFFFF !important;
+  color: #10243A !important;
+  box-shadow: 0 1px 3px rgba(16,36,58,.12);
+}
+#board-section .board-date-btn .d-top { font-size: 10px; }
+#board-section .board-date-btn .d-sub { font-size: 11px; }
+
+#board-section .lym-board-header .grid > div {
+  min-height: 42px;
+  border: 1px solid #E1E9F1 !important;
+  border-radius: 11px !important;
+  background: #FFFFFF !important;
+}
+#board-section #boardAirportSelect { color: #334A61 !important; }
+#board-section .lym-board-header .flex.items-center.gap-3.pt-1 {
+  gap: 9px;
+  padding-top: 0;
+}
+#board-section .board-switch { background: #CED8E2 !important; }
+#board-section .board-switch.on { background: #397FB8 !important; }
+#board-section .lym-board-header label {
+  color: #52677D !important;
+  font-size: 11px;
+}
+
+#board-section .lym-board-list {
+  display: grid;
+  gap: 12px !important;
+  padding: 16px clamp(16px, 2.4vw, 26px) 24px !important;
+  background: #FFFFFF !important;
+}
+#board-section .board-status-filters {
+  gap: 6px;
+  padding: 0 0 2px;
+  scrollbar-width: none;
+}
+#board-section .board-status-filter,
+#board-section .board-status-filter.active {
+  min-height: 32px;
+  padding: 5px 10px;
+  border-color: transparent !important;
+  background: #F3F6F8 !important;
+  color: #53677B !important;
+  font-size: 10px;
+}
+#board-section .board-status-filter:hover { background: #EAF0F5 !important; }
+#board-section .board-status-filter.active {
+  border-color: #D8E4ED !important;
+  background: #EAF2F8 !important;
+  color: #244F73 !important;
+}
+#board-section .board-status-count,
+#board-section .board-status-filter.active .board-status-count {
+  min-width: 18px;
+  height: 18px;
+  background: rgba(49,95,156,.1) !important;
+  color: #315F9C !important;
+  font-size: 9px;
+}
+#board-section .lym-board-list > .flex.flex-col {
+  min-height: 24px;
+  color: #728397 !important;
+}
+#board-section .lym-board-list > .flex.flex-col > span {
+  color: #728397 !important;
+}
+#board-section #boardSortSelect {
+  color: #435970 !important;
+  font-size: 11px;
+}
+
+#board-section #boardContainer {
+  display: grid;
+  gap: 8px;
+}
+#board-section .board-card {
+  display: block;
+  width: 100%;
+  padding: 13px 15px !important;
+  border: 1px solid #E7EDF2 !important;
+  border-radius: 13px !important;
+  background: #FFFFFF !important;
+  color: #10243A;
+  text-align: left;
+  box-shadow: none !important;
+  cursor: pointer;
+}
+#board-section .board-card:hover {
+  transform: none !important;
+  border-color: #C9D9E6 !important;
+  background: #FBFCFD !important;
+  box-shadow: 0 3px 10px rgba(16,36,58,.04) !important;
+}
+#board-section .board-card:focus-visible {
+  outline: 3px solid rgba(57,127,184,.3);
+  outline-offset: 2px;
+}
+#board-section .board-card-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(210px, .7fr) 18px;
+  align-items: center;
+  gap: 18px;
+}
+#board-section .board-card-identity {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#board-section .board-flight-id {
+  color: #10243A;
+  font-size: 13px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+#board-section .board-badge {
+  padding: 2px 8px;
+  font-size: 10px;
+}
+#board-section .board-route-cities {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 5px;
+  color: #334A61;
+  font-size: 12px;
+  font-weight: 700;
+}
+#board-section .board-route-arrow {
+  color: #397FB8;
+  font-size: 14px;
+}
+#board-section .board-card-times {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+#board-section .board-time-cell {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  min-width: 0;
+}
+#board-section .board-time-label {
+  overflow: hidden;
+  color: #8493A2;
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#board-section .board-time-cell strong {
+  color: #243A50;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+#board-section .board-time-cell strong.is-delayed { color: #A45B13; }
+#board-section .board-time-cell strong.is-cancelled { color: #A33B3B; }
+#board-section .board-chevron {
+  justify-self: end;
+  width: 16px;
+  height: 16px;
+  color: #8797A7;
+}
+#board-section .board-chevron.open { color: #397FB8; }
+#board-section .board-details {
+  display: grid;
+  gap: 9px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #E8EEF4;
+  color: #53677B;
+  text-align: left;
+}
+#board-section .board-card[aria-expanded="true"] {
+  border-color: #CAD9E5 !important;
+  background: #FCFDFE !important;
+}
+
+@media (max-width: 640px) {
+  #board-section .lym-board-header { gap: 14px !important; }
+  #board-section .lym-board-heading {
+    align-items: flex-start;
+  }
+  #board-section .lym-board-heading > div {
+    width: 100%;
+    justify-content: space-between;
+  }
+  #board-section .lym-board-heading > div > span { font-size: 10px; }
+  #board-section .lym-board-heading > div > span:first-child { flex: 1; }
+  #board-section .lym-board-list > .flex.flex-col {
+    align-items: flex-start;
+  }
+  #board-section .board-card { padding: 12px !important; }
+  #board-section .board-card-summary {
+    grid-template-columns: minmax(0, 1fr) 16px;
+    gap: 10px 8px;
+  }
+  #board-section .board-card-route { grid-column: 1; }
+  #board-section .board-card-times {
+    grid-column: 1;
+    gap: 18px;
+  }
+  #board-section .board-chevron { grid-column: 2; grid-row: 1 / span 2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #board-section .board-card,
+  #board-section .board-status-filter,
+  #board-section .board-date-btn,
+  #board-section .board-tab-btn {
+    transition: none !important;
+  }
+}
+
+#board-section .board-date-btn.active .d-top,
+#board-section .board-date-btn.active .d-sub {
+  color: #10243A !important;
+}
