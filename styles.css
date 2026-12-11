@@ -2705,6 +2705,18 @@ header a > div.lym-brand-mark {
   font-size: 13px;
   font-weight: 800;
 }
+.lym-club-cards figcaption p {
+  margin-top: 8px;
+  color: #52665d;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.lym-club-terms {
+  margin-top: 16px;
+  color: #52665d;
+  font-size: 13px;
+  line-height: 1.6;
+}
 .lym-club-extra {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2741,6 +2753,50 @@ header a > div.lym-brand-mark {
   box-shadow: 0 12px 32px rgba(20, 42, 36, .06);
 }
 .lym-airport-card img { display: block; width: 100%; height: auto; }
+.lym-airport-carousel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+.lym-airport-carousel-header h3 {
+  color: #142a24;
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-size: clamp(23px, 3vw, 30px);
+}
+.lym-airport-carousel-controls { display: flex; align-items: center; gap: 10px; }
+.lym-airport-carousel-controls button {
+  width: 40px;
+  height: 40px;
+  border: 1px solid #cde2d6;
+  border-radius: 12px;
+  background: #fff;
+  color: #17684d;
+  font-size: 20px;
+}
+.lym-airport-carousel-controls button:hover:not(:disabled) { background: #e5f4eb; }
+.lym-airport-carousel-controls button:disabled { opacity: .4; cursor: default; }
+.lym-airport-carousel-controls button:focus-visible,
+.lym-airport-carousel-track:focus-visible { outline: 3px solid #3cb371; outline-offset: 3px; }
+.lym-airport-carousel-controls span { color: #52665d; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.lym-airport-carousel-track {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+}
+.lym-airport-carousel-track .lym-airport-card {
+  flex: 0 0 100%;
+  min-width: 0;
+  border-radius: 22px;
+  scroll-snap-align: start;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lym-airport-carousel-track { scroll-behavior: auto; }
+}
 .lym-airport-copy h3 {
   margin: 8px 0 12px;
   color: #142a24;

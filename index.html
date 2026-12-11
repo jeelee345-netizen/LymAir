@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=lymair-airport-plane-v1" />
+  <link rel="stylesheet" href="styles.css?v=lymair-fleet-carousel-v1" />
   <link rel="stylesheet" href="lym-ui.css?v=lym-ui-motion-v1" />
 </head>
 <body class="min-h-screen flex flex-col">
@@ -565,13 +565,40 @@
       </div>
       <div class="lym-club-card-heading">
         <h3>Варианты карт</h3>
-        <p>Условия уровней и привилегии пока не настроены.</p>
+        <p>Условия утверждены. Начисление по уровням и привилегии пока не подключены.</p>
       </div>
       <div class="lym-club-cards">
-        <figure><img src="images/club-classic.webp" alt="Макет карты LymAir Club Classic" width="1344" height="756" loading="lazy" decoding="async" /><figcaption>Classic</figcaption></figure>
-        <figure><img src="images/club-silver.webp" alt="Макет карты LymAir Club Silver" width="1344" height="756" loading="lazy" decoding="async" /><figcaption>Silver</figcaption></figure>
-        <figure><img src="images/club-emerald-platinum.webp" alt="Макет карты LymAir Club Emerald Platinum" width="1344" height="756" loading="lazy" decoding="async" /><figcaption>Emerald Platinum</figcaption></figure>
+        <figure>
+          <img src="images/club-classic.webp" alt="Макет карты LymAir Club Classic" width="1344" height="756" loading="lazy" decoding="async" />
+          <figcaption>
+            <strong>Classic</strong>
+            <p>После регистрации</p>
+            <p>180 баллов за перелёт</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <img src="images/club-silver.webp" alt="Макет карты LymAir Club Silver" width="1344" height="756" loading="lazy" decoding="async" />
+          <figcaption>
+            <strong>Silver</strong>
+            <p>5 перелётов за календарный год</p>
+            <p>225 баллов за перелёт</p>
+            <p>Бесплатный выбор стандартного места</p>
+            <p>Приоритетная регистрация при её наличии</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <img src="images/club-emerald-platinum.webp" alt="Макет карты LymAir Club Emerald Platinum" width="1344" height="756" loading="lazy" decoding="async" />
+          <figcaption>
+            <strong>Emerald Platinum</strong>
+            <p>15 перелётов за календарный год</p>
+            <p>270 баллов за перелёт</p>
+            <p>Бесплатный выбор места</p>
+            <p>Приоритетная регистрация и посадка при их наличии</p>
+            <p>Дополнительное место багажа до 23 кг</p>
+          </figcaption>
+        </figure>
       </div>
+      <p class="lym-club-terms">Учитываются оплаченные и выполненные сегменты LymAir. Статус действует до конца года получения и весь следующий год; для продления необходимо снова выполнить условие за календарный год.</p>
       <div class="lym-club-extra">
         <figure><img src="images/club-card-back.webp" alt="Макет обратной стороны карты LymAir Club" width="1344" height="756" loading="lazy" decoding="async" /><figcaption><span>Обратная сторона карты</span></figcaption></figure>
         <figure><img src="images/club-digital-concept.webp" alt="Концепция цифровой карты LymAir Club на телефоне" width="864" height="1152" loading="lazy" decoding="async" /><figcaption><span>Цифровая карта — концепция</span></figcaption></figure>
@@ -637,13 +664,57 @@
           <p>Аэропорт Сыктывкар — отправная точка маршрутов LymAir по Республике Коми и за её пределы.</p>
         </div>
       </div>
-      <div class="lym-airport-card lym-airport-aircraft">
-        <div class="lym-airport-copy">
-          <p class="lym-cabin-eyebrow">НАШ ФЛОТ · SCW</p>
-          <h3>SSJ-100 «Сыктывкар»</h3>
-          <p>Самолёт LymAir в аэропорту Сыктывкар.</p>
+      <div class="lym-airport-carousel">
+        <div class="lym-airport-carousel-header">
+          <h3 id="fleetPhotosHeading">Флот в кадре</h3>
+          <div class="lym-airport-carousel-controls">
+            <button id="fleetPhotoPrev" type="button" aria-label="Предыдущее фото" aria-controls="fleetPhotoTrack" disabled>←</button>
+            <span id="fleetPhotoCount" aria-live="polite">1 / 5</span>
+            <button id="fleetPhotoNext" type="button" aria-label="Следующее фото" aria-controls="fleetPhotoTrack">→</button>
+          </div>
         </div>
-        <img src="images/ssj100-syktyvkar-airport.webp" alt="Самолёт SSJ-100 «Сыктывкар» в аэропорту Сыктывкар" width="1350" height="736" loading="lazy" decoding="async" />
+        <div id="fleetPhotoTrack" class="lym-airport-carousel-track" role="region" aria-labelledby="fleetPhotosHeading" tabindex="0">
+          <article class="lym-airport-card lym-airport-aircraft">
+            <div class="lym-airport-copy">
+              <p class="lym-cabin-eyebrow">НАШ ФЛОТ · SCW</p>
+              <h3>SSJ-100 «Сыктывкар»</h3>
+              <p>Самолёт LymAir в аэропорту Сыктывкар.</p>
+            </div>
+            <img src="images/ssj100-syktyvkar-airport.webp" alt="Самолёт SSJ-100 «Сыктывкар» в аэропорту Сыктывкар" width="1350" height="736" loading="lazy" decoding="async" />
+          </article>
+          <article class="lym-airport-card lym-airport-aircraft">
+            <div class="lym-airport-copy">
+              <p class="lym-cabin-eyebrow">НАШ ФЛОТ</p>
+              <h3>Embraer 145 «Усть-Цильма»</h3>
+              <p>Самолёт LymAir в полёте.</p>
+            </div>
+            <img src="images/gallery-e145.webp" alt="Embraer 145 «Усть-Цильма» в полёте" width="1408" height="704" loading="lazy" decoding="async" />
+          </article>
+          <article class="lym-airport-card lym-airport-aircraft">
+            <div class="lym-airport-copy">
+              <p class="lym-cabin-eyebrow">НАШ ФЛОТ</p>
+              <h3>Ан-24 «Печора»</h3>
+              <p>Самолёт LymAir в полёте.</p>
+            </div>
+            <img src="images/gallery-an24.webp" alt="Ан-24 «Печора» в полёте" width="1236" height="800" loading="lazy" decoding="async" />
+          </article>
+          <article class="lym-airport-card lym-airport-aircraft">
+            <div class="lym-airport-copy">
+              <p class="lym-cabin-eyebrow">НАШ ФЛОТ</p>
+              <h3>L-410 «Сосногорск»</h3>
+              <p>Самолёт LymAir на взлётно-посадочной полосе.</p>
+            </div>
+            <img src="images/gallery-let410.webp" alt="L-410 «Сосногорск» на взлётно-посадочной полосе" width="1575" height="640" loading="lazy" decoding="async" />
+          </article>
+          <article class="lym-airport-card lym-airport-aircraft">
+            <div class="lym-airport-copy">
+              <p class="lym-cabin-eyebrow">НАШ ФЛОТ</p>
+              <h3>Embraer 175 «Воркута»</h3>
+              <p>Самолёт LymAir в полёте.</p>
+            </div>
+            <img src="images/gallery-e175.webp" alt="Embraer 175 «Воркута» в полёте" width="1248" height="831" loading="lazy" decoding="async" />
+          </article>
+        </div>
       </div>
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <!-- Solid Graphite Description Card (no background symbols) -->
@@ -960,8 +1031,8 @@
   </div>
 
   <script src="data.js?v=lymair-green-fleet-v1"></script>
-  <script src="i18n.js?v=lymair-airport-plane-v1"></script>
-  <script src="app.js?v=lymair-club-v1"></script>
+  <script src="i18n.js?v=lymair-fleet-carousel-v1"></script>
+  <script src="app.js?v=lymair-fleet-carousel-v1"></script>
   <script src="auth.js?v=lym-auth-1"></script>
   <!-- Top Greeting Popup -->
   <div id="lymGreetingBanner" role="status" aria-live="polite" class="lym-greeting-banner">

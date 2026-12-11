@@ -1356,6 +1356,36 @@
       });
     }
 
+    const fleetPhotoTrack = $('fleetPhotoTrack');
+    const fleetPhotoSlides = fleetPhotoTrack.querySelectorAll('.lym-airport-aircraft');
+    const fleetPhotoPrev = $('fleetPhotoPrev');
+    const fleetPhotoNext = $('fleetPhotoNext');
+    function currentFleetPhotoIndex() {
+      return Math.max(0, Math.min(fleetPhotoSlides.length - 1, Math.round(fleetPhotoTrack.scrollLeft / fleetPhotoTrack.clientWidth)));
+    }
+    function updateFleetPhotoControls() {
+      const index = currentFleetPhotoIndex();
+      fleetPhotoPrev.disabled = index === 0;
+      fleetPhotoNext.disabled = index === fleetPhotoSlides.length - 1;
+      const count = `${index + 1} / ${fleetPhotoSlides.length}`;
+      if ($('fleetPhotoCount').textContent !== count) $('fleetPhotoCount').textContent = count;
+    }
+    function scrollFleetPhoto(direction) {
+      const next = Math.max(0, Math.min(fleetPhotoSlides.length - 1, currentFleetPhotoIndex() + direction));
+      fleetPhotoTrack.scrollTo({ left: next * fleetPhotoTrack.clientWidth });
+    }
+    fleetPhotoPrev.addEventListener('click', () => scrollFleetPhoto(-1));
+    fleetPhotoNext.addEventListener('click', () => scrollFleetPhoto(1));
+    fleetPhotoTrack.addEventListener('scroll', updateFleetPhotoControls, { passive: true });
+    fleetPhotoTrack.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        scrollFleetPhoto(event.key === 'ArrowLeft' ? -1 : 1);
+      }
+    });
+    window.addEventListener('resize', updateFleetPhotoControls);
+    updateFleetPhotoControls();
+
     $('mobileMenuBtn').addEventListener('click', () => $('mobileMenu').classList.toggle('hidden'));
     document.querySelectorAll('.mobile-nav-link').forEach((a) => a.addEventListener('click', () => $('mobileMenu').classList.add('hidden')));
     $('fromSelect').addEventListener('change', (e) => { state.from = e.target.value; resetPicks(); renderFlights(true); });
