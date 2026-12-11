@@ -730,6 +730,19 @@
             <p class="text-sm leading-relaxed text-[#F0F7FF]/90">
               LymAir — проект региональной авиакомпании с базой в Сыктывкаре. На сайте доступны поиск рейсов по Республике Коми и другим городам России, онлайн-табло, регистрация и сведения о флоте.
             </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <h3 class="font-bold text-sm">Маршрутная сеть</h3>
+                <p class="text-xs leading-relaxed text-[#D6E8FF]/90">В расписании проекта представлены рейсы по Коми и направления в другие регионы России.</p>
+                <a href="#search-section" class="inline-block mt-1 text-xs font-bold text-[#D6E8FF] hover:underline">Посмотреть рейсы</a>
+              </div>
+              <div>
+                <h3 class="font-bold text-sm">Самолёты</h3>
+                <p class="text-xs leading-relaxed text-[#D6E8FF]/90">Во флоте проекта представлены SSJ-100, Embraer 175 и 145, Ан-24 и L-410.</p>
+                <a href="#fleet-section" class="inline-block mt-1 text-xs font-bold text-[#D6E8FF] hover:underline">Подробнее о флоте</a>
+              </div>
+            </div>
+            <p class="text-xs leading-relaxed text-[#D6E8FF]/90">LymAir — вымышленный проект: реальные перевозки и оплата билетов не осуществляются.</p>
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-white/15">
             <div>
@@ -761,7 +774,7 @@
               </div>
               <div>
                 <div class="font-bold text-sm text-[#111827]">Напитки на борту</div>
-                <div class="text-[#1D4ED8]/85 mt-0.5">Горячий чай и вода предоставляются пассажирам на каждом рейсе.</div>
+                <div class="text-[#1D4ED8]/85 mt-0.5">Чай и питьевая вода включены в базовый тариф; в других тарифах также предусмотрено питание.</div>
               </div>
             </div>
             <div class="flex items-start gap-3">
@@ -770,7 +783,16 @@
               </div>
               <div>
                 <div class="font-bold text-sm text-[#111827]">Комфорт в полёте</div>
-                <div class="text-[#1D4ED8]/85 mt-0.5">Пледы в салоне и отдельный порядок обслуживания для пассажиров с детьми.</div>
+                <div class="text-[#1D4ED8]/85 mt-0.5">Пледы предусмотрены в тарифах «Премиум» и «Бизнес»; интерьер зависит от типа самолёта. Для пассажиров с детьми предусмотрен отдельный порядок обслуживания.</div>
+                <a href="#cabin-section" class="inline-block mt-1 font-bold text-[#1D4ED8] hover:underline">О салоне</a>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded-xl bg-[#D6E8FF] flex items-center justify-center shrink-0" aria-hidden="true">▣</div>
+              <div>
+                <div class="font-bold text-sm text-[#111827]">Ручная кладь и багаж</div>
+                <div class="text-[#1D4ED8]/85 mt-0.5">Размер ручной клади — до 55 × 40 × 25 см; норма багажа зависит от тарифа.</div>
+                <a href="#tariffs-section" class="inline-block mt-1 font-bold text-[#1D4ED8] hover:underline">Условия тарифов</a>
               </div>
             </div>
             <div class="flex items-start gap-3">
@@ -1036,7 +1058,7 @@
   </div>
 
   <script src="data.js?v=lymair-green-fleet-v1"></script>
-  <script src="i18n.js?v=lymair-fleet-carousel-v1"></script>
+  <script src="i18n.js?v=lymair-about-v1"></script>
   <script src="app.js?v=lymair-fleet-carousel-v1"></script>
   <script src="auth.js?v=lym-auth-1"></script>
   <!-- Top Greeting Popup -->
